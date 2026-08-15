@@ -139,6 +139,9 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
+      {/* transition sombre → crème */}
+      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--black-deep), var(--cream))' }} />
+
       {/* ── 2. MANIFESTO — section crème (alternance lumière/obscurité comme TEDxSaclay) ── */}
       <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--cream)' }}>
         <div style={{ maxWidth: '68rem', margin: '0 auto' }}>
@@ -165,6 +168,9 @@ export default function HomeClient({ settings, speakers }: Props) {
           <div className="mt-14 h-px" style={{ background: 'linear-gradient(90deg, var(--ink-faint), transparent)' }} />
         </div>
       </section>
+
+      {/* transition crème → sombre */}
+      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--cream), var(--black-deep))' }} />
 
       {/* ── 3. SPEAKERS — fond sombre ── */}
       <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--black-deep)' }}>
@@ -265,6 +271,9 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
+      {/* transition sombre → crème */}
+      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--black-deep), var(--cream))' }} />
+
       {/* ── 4. EXPERIENCE — retour crème, 2 colonnes éditoriales ── */}
       <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--cream)' }}>
         <div style={{ maxWidth: '80rem', margin: '0 auto' }}>
@@ -341,8 +350,11 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
+      {/* transition crème → sombre */}
+      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--cream), var(--black-deep))' }} />
+
       {/* ── 5. PARTNERS — fond sombre ── */}
-      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--black-deep)', borderTop: '1px solid var(--border-subtle)' }}>
+      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--black-deep)' }}>
         <div style={{ maxWidth: '56rem', margin: '0 auto', textAlign: 'center' }}>
           <div className="eyebrow mb-12" style={{ color: 'var(--grey-600)' }}>Partenaires institutionnels</div>
           <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16">
