@@ -29,13 +29,13 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         onClick={() => setOpen(!open)}
         className="w-full text-left py-6 flex items-center justify-between gap-4 group"
       >
-        <h3 className="text-lg font-semibold text-white group-hover:text-[#e62b1e] transition-colors duration-200">
+        <h3 className="text-lg font-semibold text-white group-hover:text-[var(--ted-red)] transition-colors duration-200">
           {question}
         </h3>
         <motion.span
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          className="text-[#e62b1e] text-2xl font-light shrink-0 w-8 h-8 flex items-center justify-center rounded-full border border-[#e62b1e]/25"
+          className="text-[var(--ted-red)] text-2xl font-light shrink-0 w-8 h-8 flex items-center justify-center rounded-full border border-[var(--ted-red)]/25"
         >
           +
         </motion.span>
@@ -119,27 +119,27 @@ export default function PracticalInfo() {
             <TiltCard intensity={3}>
               <div className="nuclear-card rounded-3xl p-0 overflow-hidden">
                 <div className="grid lg:grid-cols-[minmax(0,340px)_1fr]">
-                  <div className="relative order-2 lg:order-1 border-t lg:border-t-0 lg:border-r border-[#e62b1e]/12 min-h-[220px] lg:min-h-[300px]">
+                  <div className="relative order-2 lg:order-1 border-t lg:border-t-0 lg:border-r border-[var(--ted-red)]/12 min-h-[220px] lg:min-h-[300px]">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_60%_at_50%_-10%,rgba(230,43,30,0.22),transparent_55%)] pointer-events-none" />
                     <div className="absolute inset-0 bg-gradient-to-br from-[#1f0a0a]/90 via-black/80 to-black pointer-events-none" />
                     <div className="relative z-10 h-full flex flex-col items-center justify-center px-8 py-10 lg:py-12">
                       <div className="relative w-full max-w-[210px]">
                         <div
-                          className="absolute -right-2 -top-2 h-full w-full rounded-lg border border-[#e62b1e]/20 bg-black/60 rotate-[2deg] shadow-lg"
+                          className="absolute -right-2 -top-2 h-full w-full rounded-lg border border-[var(--ted-red)]/20 bg-black/60 rotate-[2deg] shadow-lg"
                           aria-hidden
                         />
                         <div
-                          className="absolute -right-1 -top-1 h-full w-full rounded-lg border border-[#e62b1e]/15 bg-black/50 -rotate-1 shadow-md"
+                          className="absolute -right-1 -top-1 h-full w-full rounded-lg border border-[var(--ted-red)]/15 bg-black/50 -rotate-1 shadow-md"
                           aria-hidden
                         />
-                        <div className="relative rounded-lg border border-[#e62b1e]/35 bg-gradient-to-b from-[#140808] to-black p-8 shadow-[0_0_48px_-12px_rgba(230,43,30,0.35)] flex flex-col items-center text-center">
-                          <FileText className="w-12 h-12 text-[#e62b1e] mb-5 drop-shadow-[0_0_20px_rgba(230,43,30,0.35)]" aria-hidden />
+                        <div className="relative rounded-lg border border-[var(--ted-red)]/35 bg-gradient-to-b from-[#140808] to-black p-8 shadow-[0_0_48px_-12px_rgba(230,43,30,0.35)] flex flex-col items-center text-center">
+                          <FileText className="w-12 h-12 text-[var(--ted-red)] mb-5 drop-shadow-[0_0_20px_rgba(230,43,30,0.35)]" aria-hidden />
                           <p className="text-[0.65rem] uppercase tracking-[0.28em] text-[#fecaca]/85 mb-3">Booklet</p>
                           <p className="font-semibold text-white text-base leading-snug tracking-tight">
                             TEDx IMT
-                            <span className="block text-[#e62b1e]/95 mt-1">× EULiST</span>
+                            <span className="block text-[var(--ted-red)]/95 mt-1">× EULiST</span>
                           </p>
-                          <span className="mt-6 inline-block h-px w-12 bg-gradient-to-r from-transparent via-[#e62b1e]/50 to-transparent" aria-hidden />
+                          <span className="mt-6 inline-block h-px w-12 bg-gradient-to-r from-transparent via-[var(--ted-red)]/50 to-transparent" aria-hidden />
                           <p className="mt-4 text-[0.7rem] text-white/40 font-mono tabular-nums">PDF</p>
                         </div>
                       </div>
@@ -147,7 +147,7 @@ export default function PracticalInfo() {
                   </div>
 
                   <div className="order-1 lg:order-2 p-8 md:p-10 lg:p-12 flex flex-col justify-center">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#e62b1e]/30 bg-[#e62b1e]/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#fecaca] w-fit mb-5">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[var(--ted-red)]/30 bg-[var(--ted-red)]/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#fecaca] w-fit mb-5">
                       EULiST network
                     </span>
                     <h2 id="eulist-booklet-heading" className="text-2xl md:text-3xl font-bold text-white mb-4 tracking-tight">
@@ -160,7 +160,7 @@ export default function PracticalInfo() {
                     <MagneticWrapper className="sm:w-auto w-full">
                       <a
                         href={EULIST_BOOKLET_PDF_URL}
-                        className="btn-nuclear-primary inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-base sm:w-auto w-full"
+                        className="btn-primary inline-flex items-center justify-center gap-2 sm:w-auto w-full"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -179,27 +179,27 @@ export default function PracticalInfo() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                <Calendar className="w-8 h-8 text-[#e62b1e] shrink-0" />
+                <Calendar className="w-8 h-8 text-[var(--ted-red)] shrink-0" />
                 Schedule
               </h2>
               <div className="space-y-6">
-                <div className="rounded-2xl p-6 border border-[#e62b1e]/15 bg-black/35">
+                <div className="rounded-2xl p-6 border border-[var(--ted-red)]/15 bg-black/35">
                   <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-[#e62b1e]" />
+                    <Clock className="w-5 h-5 text-[var(--ted-red)]" />
                     Morning
                   </h3>
                   <p className="text-white/70 italic">No public program in the morning (tbc).</p>
                 </div>
-                <div className="rounded-2xl p-6 border border-[#e62b1e]/15 bg-black/35">
+                <div className="rounded-2xl p-6 border border-[var(--ted-red)]/15 bg-black/35">
                   <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-[#e62b1e]" />
+                    <Clock className="w-5 h-5 text-[var(--ted-red)]" />
                     Afternoon &amp; evening
                   </h3>
                   <StaggerContainer className="space-y-3 text-white/80 text-sm md:text-base" staggerDelay={0.08}>
                     {schedule.map((item, i) => (
                       <StaggerItem key={i}>
                         <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 border-b border-white/5 pb-3 last:border-0 hover:bg-white/[0.02] rounded-lg transition-colors px-2 -mx-2">
-                          <span className="text-[#e62b1e]/90 font-mono tabular-nums shrink-0">{item.time}</span>
+                          <span className="text-[var(--ted-red)]/90 font-mono tabular-nums shrink-0">{item.time}</span>
                           <span>{item.event}</span>
                         </div>
                       </StaggerItem>
@@ -216,7 +216,7 @@ export default function PracticalInfo() {
             <TiltCard intensity={3}>
               <div className="nuclear-card rounded-3xl p-8 md:p-10">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                  <MapPin className="w-8 h-8 text-[#e62b1e] shrink-0" />
+                  <MapPin className="w-8 h-8 text-[var(--ted-red)] shrink-0" />
                   Venue &amp; access
                 </h2>
                 <div className="grid md:grid-cols-2 gap-8">
@@ -230,7 +230,7 @@ export default function PracticalInfo() {
                       <p>Exact address TBC</p>
                     </div>
                   </div>
-                  <div className="rounded-2xl p-6 border border-[#e62b1e]/15 bg-black/35">
+                  <div className="rounded-2xl p-6 border border-[var(--ted-red)]/15 bg-black/35">
                     <h4 className="font-semibold text-white mb-4">Getting here</h4>
                     <div className="space-y-3 text-white/75 text-sm leading-relaxed">
                       <p>
@@ -258,7 +258,7 @@ export default function PracticalInfo() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                <MessageCircle className="w-8 h-8 text-[#e62b1e] shrink-0" />
+                <MessageCircle className="w-8 h-8 text-[var(--ted-red)] shrink-0" />
                 FAQ
               </h2>
               <div>
@@ -277,7 +277,7 @@ export default function PracticalInfo() {
                 <h2 className="text-2xl font-bold text-white mb-4">More questions?</h2>
                 <p className="text-white/70 mb-8 leading-relaxed">Reach us via the contact page — we&apos;re happy to help.</p>
                 <MagneticWrapper>
-                  <Link href="/contact" className="btn-nuclear-primary inline-flex items-center gap-2 px-10 py-4 rounded-full text-base">
+                  <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                     <MessageCircle className="w-5 h-5" />
                     Contact us
                   </Link>

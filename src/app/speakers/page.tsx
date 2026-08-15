@@ -72,7 +72,7 @@ export default async function Speakers() {
                       </div>
                     )}
                     <h3 className="font-display font-semibold text-white text-xl mb-1 leading-tight">{speaker.name}</h3>
-                    <p className="text-[#e62b1e] text-sm font-medium mb-3">{speaker.title}</p>
+                    <p className="text-[var(--ted-red)] text-sm font-medium mb-3">{speaker.title}</p>
                     {speaker.theme && (
                       <span className="text-xs text-white/40 uppercase tracking-widest mb-3 block">{speaker.theme}</span>
                     )}

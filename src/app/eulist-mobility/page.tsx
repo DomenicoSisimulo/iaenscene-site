@@ -51,7 +51,7 @@ export default function EulistMobilityPage() {
 
         <div className="nuclear-card rounded-3xl p-8 md:p-10 mb-10">
           <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <GraduationCap className="w-6 h-6 text-[#e62b1e] shrink-0" />
+            <GraduationCap className="w-6 h-6 text-[var(--ted-red)] shrink-0" />
             What the form is for
           </h2>
           <p className="text-white/75 text-sm leading-relaxed mb-4">
@@ -61,7 +61,7 @@ export default function EulistMobilityPage() {
             right opportunities within EULiST mobility.
           </p>
           <p className="text-white/75 text-sm leading-relaxed flex items-start gap-2">
-            <Sparkles className="w-4 h-4 text-[#e62b1e] shrink-0 mt-0.5" />
+            <Sparkles className="w-4 h-4 text-[var(--ted-red)] shrink-0 mt-0.5" />
             The link is intentionally inactive until the registration window — see the status below.
           </p>
         </div>
@@ -69,8 +69,8 @@ export default function EulistMobilityPage() {
         <div className="nuclear-card rounded-3xl p-8 md:p-10 text-center">
           {!unlocked ? (
             <>
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-[#e62b1e]/35 bg-[#e62b1e]/10 mb-6 mx-auto">
-                <Lock className="w-8 h-8 text-[#e62b1e]" aria-hidden />
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-[var(--ted-red)]/35 bg-[var(--ted-red)]/10 mb-6 mx-auto">
+                <Lock className="w-8 h-8 text-[var(--ted-red)]" aria-hidden />
               </div>
               <h2 className="text-xl font-bold text-white mb-2">Registration is closed</h2>
               <p className="text-white/65 text-sm mb-6 max-w-md mx-auto leading-relaxed">
@@ -97,7 +97,7 @@ export default function EulistMobilityPage() {
                 href={FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-nuclear-primary inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full text-base w-full sm:w-auto"
+                className="btn-primary inline-flex items-center justify-center gap-2 w-full sm:w-auto"
               >
                 <ExternalLink className="w-5 h-5" />
                 Open mobility form

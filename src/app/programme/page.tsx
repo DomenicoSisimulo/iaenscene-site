@@ -32,23 +32,23 @@ async function getSessions(): Promise<ProgrammeSession[]> {
 
 const slotAccent: Record<ProgrammeSession['type'], string> = {
   doors:    'border-white/10 bg-white/[0.025]',
-  opening:  'border-[#e62b1e]/20 bg-[#e62b1e]/[0.04]',
-  session:  'border-[#e62b1e]/25 bg-[#e62b1e]/[0.06]',
+  opening:  'border-[var(--ted-red)]/20 bg-[var(--ted-red)]/[0.04]',
+  session:  'border-[var(--ted-red)]/25 bg-[var(--ted-red)]/[0.06]',
   break:    'border-white/10 bg-white/[0.025]',
   lunch:    'border-white/10 bg-white/[0.025]',
-  closing:  'border-[#e62b1e]/20 bg-[#e62b1e]/[0.04]',
-  cocktail: 'border-[#e62b1e]/25 bg-[#e62b1e]/[0.06]',
+  closing:  'border-[var(--ted-red)]/20 bg-[var(--ted-red)]/[0.04]',
+  cocktail: 'border-[var(--ted-red)]/25 bg-[var(--ted-red)]/[0.06]',
   forum:    'border-amber-500/20 bg-amber-500/[0.05]',
 };
 
 const slotIconBg: Record<ProgrammeSession['type'], string> = {
   doors:    'bg-white/5 text-white/40',
-  opening:  'bg-[#e62b1e]/15 text-[#e62b1e]/80',
-  session:  'bg-[#e62b1e]/20 text-[#e62b1e]',
+  opening:  'bg-[var(--ted-red)]/15 text-[var(--ted-red)]/80',
+  session:  'bg-[var(--ted-red)]/20 text-[var(--ted-red)]',
   break:    'bg-white/5 text-white/40',
   lunch:    'bg-white/5 text-white/40',
-  closing:  'bg-[#e62b1e]/15 text-[#e62b1e]/80',
-  cocktail: 'bg-[#e62b1e]/20 text-[#e62b1e]',
+  closing:  'bg-[var(--ted-red)]/15 text-[var(--ted-red)]/80',
+  cocktail: 'bg-[var(--ted-red)]/20 text-[var(--ted-red)]',
   forum:    'bg-amber-500/15 text-amber-400',
 };
 
@@ -73,7 +73,7 @@ function SpeakerSlot({ index }: { index: number }) {
 
 const SECTION_META: Record<string, { color: string; accent: string; icon: string }> = {
   'Forum Entreprise': { color: '#f59e0b', accent: 'rgba(245,158,11,0.15)', icon: '🏢' },
-  'TEDx':             { color: '#e62b1e', accent: 'rgba(230,43,30,0.15)',  icon: '🎤' },
+  'TEDx':             { color: 'var(--ted-red)', accent: 'rgba(230,43,30,0.15)',  icon: '🎤' },
 };
 
 export default async function ProgrammePage() {
@@ -128,7 +128,7 @@ export default async function ProgrammePage() {
         {/* Sections */}
         <div className="space-y-16">
           {sectionOrder.map((section, sIdx) => {
-            const meta = SECTION_META[section] ?? { color: '#e62b1e', accent: 'rgba(230,43,30,0.15)', icon: '•' };
+            const meta = SECTION_META[section] ?? { color: 'var(--ted-red)', accent: 'rgba(230,43,30,0.15)', icon: '•' };
             const sectionSessions = grouped[section];
 
             return (
@@ -224,7 +224,7 @@ export default async function ProgrammePage() {
               <p className="text-white font-semibold text-sm">{venue}</p>
               <p className="text-white/45 text-sm mt-0.5">Forum Entreprise dès 08:00 · TEDx dès 09:00</p>
             </div>
-            <Link href="/practical-info" className="sm:ml-auto text-[#e62b1e] text-sm font-medium hover:text-[#ff3d2e] transition-colors flex items-center gap-1 shrink-0">
+            <Link href="/practical-info" className="sm:ml-auto text-[var(--ted-red)] text-sm font-medium hover:text-[#ff3d2e] transition-colors flex items-center gap-1 shrink-0">
               Lieu & accès <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
             </Link>
           </div>
@@ -232,16 +232,16 @@ export default async function ProgrammePage() {
 
         <ScrollReveal delay={0.15}>
           <div className="mt-14 text-center">
-            <div className="nuclear-card rounded-3xl border border-[#e62b1e]/15 p-10 md:p-14 relative overflow-hidden">
-              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[80%] h-40 bg-[#e62b1e]/10 blur-3xl pointer-events-none" />
+            <div className="nuclear-card rounded-3xl border border-[var(--ted-red)]/15 p-10 md:p-14 relative overflow-hidden">
+              <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[80%] h-40 bg-[var(--ted-red)]/10 blur-3xl pointer-events-none" />
               <div className="relative">
                 <div className="flex items-center justify-center gap-2 mb-4">
-                  <Clock className="w-5 h-5 text-[#e62b1e]" />
-                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#e62b1e]/80">Réservez votre place</span>
+                  <Clock className="w-5 h-5 text-[var(--ted-red)]" />
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[var(--ted-red)]/80">Réservez votre place</span>
                 </div>
                 <h2 className="font-bold text-2xl md:text-4xl text-white mb-3 tracking-tight">S&apos;inscrire à l&apos;événement</h2>
                 <p className="text-white/60 max-w-md mx-auto mb-8 leading-relaxed">Les places sont limitées. Inscrivez-vous dès maintenant pour le {dateDisplay}.</p>
-                <Link href="/register" className="btn-nuclear-primary inline-flex items-center gap-2 px-10 py-4 rounded-full text-base">
+                <Link href="/register" className="btn-primary inline-flex items-center gap-2">
                   S&apos;inscrire <ArrowLeft className="w-5 h-5 rotate-180" />
                 </Link>
               </div>
