@@ -54,8 +54,8 @@ export default function Footer() {
     <footer
       className="relative z-20 mt-16"
       style={{
-        background: 'var(--grey-900)',
-        borderTop: '1px solid var(--border-subtle)',
+        background: '#000000',
+        borderTop: '1px solid rgba(255,255,255,0.06)',
       }}
     >
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-16">

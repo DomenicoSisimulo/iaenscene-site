@@ -1,0 +1,14 @@
+[
+  {
+    "id": "task-20260728-161606-tedximtparis-audit",
+    "key": "20260728-161606-tedximtparis-audit",
+    "content": "Task completed: 20260728-161606-tedximtparis-audit",
+    "namespace": "tasks",
+    "type": "task-outcome",
+    "metadata": {
+      "success": true,
+      "quality": 0.85
+    },
+    "createdAt": 1785248603062
+  }
+]

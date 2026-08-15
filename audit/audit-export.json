@@ -1,0 +1,13 @@
+{
+  "status": {
+    "totalVectors": 0,
+    "totalSegments": 0,
+    "fileSizeBytes": 0,
+    "epoch": 0,
+    "profileId": 0,
+    "compactionState": "idle",
+    "deadSpaceRatio": 0,
+    "readOnly": false
+  },
+  "segments": []
+}

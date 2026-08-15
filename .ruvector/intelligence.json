@@ -1,0 +1,26 @@
+{
+  "patterns": {},
+  "memories": [],
+  "trajectories": [],
+  "errors": {},
+  "file_sequences": [],
+  "agents": {},
+  "edges": [],
+  "stats": {
+    "total_patterns": 0,
+    "total_memories": 0,
+    "total_trajectories": 0,
+    "total_errors": 0,
+    "session_count": 0,
+    "last_session": 0
+  },
+  "activeTrajectories": {
+    "traj_1786789567305_85t341s2v": {
+      "id": "traj_1786789567305_85t341s2v",
+      "context": "Visual design audit of tedximtparis.com against TEDxMontmartre all-black editorial style",
+      "agent": "claude-code",
+      "steps": [],
+      "startTime": 1786789567305
+    }
+  }
+}

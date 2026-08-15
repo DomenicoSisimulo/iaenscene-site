@@ -40,12 +40,12 @@ export default function Navigation() {
             ? {
                 paddingTop: '0.875rem',
                 paddingBottom: '0.875rem',
-                background: 'rgba(7,7,6,0.96)',
+                background: 'rgba(0,0,0,0.97)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
-                borderBottom: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid rgba(255,255,255,0.06)',
               }
-            : { paddingTop: '1.375rem', paddingBottom: '1.375rem' }
+            : { paddingTop: '1.375rem', paddingBottom: '1.375rem', background: 'rgba(0,0,0,0.6)' }
         }
       >
         <Link href="/" className="flex items-center" aria-label="TEDx IMT Paris — accueil">

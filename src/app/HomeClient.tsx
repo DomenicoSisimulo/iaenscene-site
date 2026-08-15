@@ -57,11 +57,12 @@ export default function HomeClient({ settings, speakers }: Props) {
   };
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--black-deep)', color: 'var(--off-white)' }}>
+    <div className="min-h-screen" style={{ background: '#000000', color: '#ffffff' }}>
       <Navigation />
 
       {/* ── 1. HERO ── */}
-      <section className="relative min-h-screen flex flex-col justify-end overflow-hidden pb-16 md:pb-24">
+      <section className="relative overflow-hidden" style={{ minHeight: '80dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        {/* Background photos */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           <div
             className="absolute inset-y-0 left-0 w-1/2 bg-cover bg-center"
@@ -71,52 +72,63 @@ export default function HomeClient({ settings, speakers }: Props) {
             className="absolute inset-y-0 right-0 w-1/2 bg-cover bg-center"
             style={{ backgroundImage: 'url(https://i.imgur.com/jWYW67W.jpeg)' }}
           />
-          <div className="absolute inset-0" style={{ background: 'rgba(7,7,6,0.60)' }} />
+          {/* Overlay noir 30% — comme Montmartre */}
+          <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.50)' }} />
           <div
             className="absolute bottom-0 left-0 right-0"
-            style={{ height: '70%', background: 'linear-gradient(to top, var(--black-deep) 0%, transparent 100%)' }}
+            style={{ height: '50%', background: 'linear-gradient(to top, #000000 0%, transparent 100%)' }}
           />
         </div>
 
-        <div className="relative z-10 px-6 md:px-12 lg:px-20" style={{ maxWidth: '76rem' }}>
-          <p
-            className="eyebrow mb-6 md:mb-8"
-            style={{ color: 'var(--grey-500)', animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.1s both' }}
-          >
-            TEDx IMT Paris · {eventDateDisplay} · {venue}
-          </p>
-
+        {/* Contenu hero centré */}
+        <div className="relative z-10 text-center px-4" style={{ maxWidth: '720px', paddingTop: '5rem', paddingBottom: '5rem' }}>
+          {/* Titre thème */}
           <h1
-            className="font-display font-normal mb-10 md:mb-12"
+            className="font-display font-normal mb-6"
             style={{
-              fontSize: 'clamp(4.5rem, 12vw, 10rem)',
-              lineHeight: 0.9,
-              letterSpacing: '-0.025em',
-              animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.25s both',
+              fontSize: 'clamp(4rem, 12vw, 9rem)',
+              lineHeight: 0.88,
+              letterSpacing: '-0.03em',
+              animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.15s both',
             }}
           >
-            <span style={{ display: 'block', color: 'var(--off-white)' }}>What</span>
-            <em style={{ display: 'block', color: 'var(--ted-red)', fontStyle: 'italic' }}>Connects</em>
-            <span style={{ display: 'block', color: 'var(--off-white)' }}>Us</span>
+            <span style={{ display: 'block', color: '#ffffff' }}>What</span>
+            <em style={{ display: 'block', color: '#eb0028', fontStyle: 'italic' }}>Connects</em>
+            <span style={{ display: 'block', color: '#ffffff' }}>Us</span>
           </h1>
 
+          {/* Tagline */}
+          <p
+            className="mb-10"
+            style={{
+              fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+              color: 'rgba(255,255,255,0.85)',
+              letterSpacing: '0.02em',
+              animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.3s both',
+            }}
+          >
+            {eventDateDisplay} · {venue}
+          </p>
+
+          {/* CTAs */}
           <div
-            className="flex flex-col sm:flex-row gap-4 mb-14 md:mb-16"
-            style={{ animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.4s both' }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+            style={{ animation: 'heroFadeUp 1s cubic-bezier(0.22,1,0.36,1) 0.45s both' }}
           >
             <Link href="/register" className="btn-primary">
-              Réserver ma place <ArrowRight className="w-3.5 h-3.5" />
+              Réserver ma place <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/programme" className="btn-outline">
               Voir le programme
             </Link>
           </div>
 
+          {/* Countdown */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.65 }}
-            className="flex flex-wrap gap-6 md:gap-10 items-baseline"
+            transition={{ duration: 1, delay: 0.7 }}
+            className="flex flex-wrap gap-8 justify-center mt-14"
           >
             {[
               { value: countdown.days, label: 'jours' },
@@ -124,146 +136,107 @@ export default function HomeClient({ settings, speakers }: Props) {
               { value: countdown.minutes, label: 'min' },
               { value: countdown.seconds, label: 'sec' },
             ].map(({ value, label }, i) => (
-              <div key={label} className="flex items-baseline gap-1.5">
+              <div key={label} className="flex flex-col items-center">
                 <span
-                  className="font-display tabular-nums"
-                  style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', color: 'var(--off-white)', fontWeight: 300 }}
+                  className="tabular-nums font-bold"
+                  style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#ffffff', lineHeight: 1 }}
                 >
                   {String(value).padStart(2, '0')}
                 </span>
-                <span className="eyebrow" style={{ fontSize: '0.5rem', color: 'var(--grey-600)' }}>{label}</span>
-                {i < 3 && <span style={{ color: 'var(--border-warm)', marginLeft: '0.2rem', opacity: 0.5 }}>·</span>}
+                <span style={{ fontSize: '0.6875rem', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.15em', textTransform: 'uppercase', marginTop: '4px' }}>
+                  {label}
+                </span>
+                {i < 3 && <span style={{ display: 'none' }}>·</span>}
               </div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* transition sombre → crème */}
-      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--black-deep), var(--cream))' }} />
-
-      {/* ── 2. MANIFESTO — section crème (alternance lumière/obscurité comme TEDxSaclay) ── */}
-      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--cream)' }}>
-        <div style={{ maxWidth: '68rem', margin: '0 auto' }}>
-          <div className="flex items-center gap-3 mb-8">
-            <div style={{ width: '1.5rem', height: '1px', background: 'var(--ted-red)' }} />
-            <span className="eyebrow" style={{ color: 'rgba(26,22,18,0.45)' }}>Le thème · 2027</span>
+      {/* ── 2. INTRO / THÈME — tout noir ── */}
+      <section style={{ background: '#000000', padding: '5rem 1rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#eb0028', marginBottom: '2rem' }}>
+            Le thème · 2027
+          </p>
+          <div className="grid md:grid-cols-2" style={{ gap: 'clamp(2rem, 5vw, 5rem)', alignItems: 'start' }}>
+            <h2
+              className="font-display font-light"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 5rem)', lineHeight: 0.95, letterSpacing: '-0.025em', color: '#ffffff' }}
+            >
+              Ce qui<br />
+              <em style={{ color: '#eb0028', fontStyle: 'italic' }}>nous</em>
+              <br />relie
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <p style={{ fontSize: '1.125rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.7)' }}>
+                À une époque de connectivité sans précédent, nous sommes paradoxalement plus isolés que jamais. Quels sont les fils invisibles qui nous unissent — à travers les cultures, les disciplines et les générations ?
+              </p>
+              <p style={{ fontSize: '1.125rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.7)' }}>
+                TEDx IMT Paris 2027 réunit penseurs, ingénieurs, artistes et entrepreneurs pour explorer les forces qui connectent — et parfois divisent — notre monde.
+              </p>
+            </div>
           </div>
-          <h2
-            className="font-display font-light mb-10 md:mb-14"
-            style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)', lineHeight: 0.93, letterSpacing: '-0.025em', color: 'var(--ink)' }}
-          >
-            Ce qui<br />
-            <em style={{ color: 'var(--ted-red)', fontStyle: 'italic' }}>nous</em>
-            <br />relie
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 md:gap-16">
-            <p className="text-body-lg leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-              À une époque de connectivité sans précédent, nous sommes paradoxalement plus isolés que jamais. Quels sont les fils invisibles qui nous unissent — à travers les cultures, les disciplines et les générations ?
-            </p>
-            <p className="text-body-lg leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-              TEDx IMT Paris 2027 réunit penseurs, ingénieurs, artistes et entrepreneurs pour explorer les forces qui connectent — et parfois divisent — notre monde.
-            </p>
-          </div>
-          <div className="mt-14 h-px" style={{ background: 'linear-gradient(90deg, var(--ink-faint), transparent)' }} />
         </div>
       </section>
 
-      {/* transition crème → sombre */}
-      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--cream), var(--black-deep))' }} />
-
-      {/* ── 3. SPEAKERS — fond sombre ── */}
-      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--black-deep)' }}>
-        <div style={{ maxWidth: '80rem', margin: '0 auto' }}>
-          <div className="flex items-end justify-between mb-12 md:mb-16">
+      {/* ── 3. SPEAKERS ── */}
+      <section style={{ background: '#000000', padding: '5rem 1rem' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '3rem' }}>
             <div>
-              <div className="eyebrow mb-4" style={{ color: 'var(--grey-600)' }}>Intervenants</div>
-              <h2
-                className="font-display font-light"
-                style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: 0.95, letterSpacing: '-0.02em', color: 'var(--off-white)' }}
-              >
+              <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#eb0028', marginBottom: '0.75rem' }}>
+                Intervenants
+              </p>
+              <h2 style={{ fontSize: 'clamp(1.875rem, 4vw, 2.5rem)', fontWeight: 700, color: '#ffffff', lineHeight: 1.1 }}>
                 Conférenciers
               </h2>
             </div>
             <Link
               href="/speakers"
-              className="hidden sm:flex items-center gap-1.5 text-xs tracking-widest uppercase transition-colors"
-              style={{ color: 'var(--grey-500)' }}
+              style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'rgba(255,255,255,0.55)', letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none' }}
             >
-              Tous les conférenciers →
+              Tous →
             </Link>
           </div>
 
           {speakers.length > 0 ? (
-            <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
-                {speakers.slice(0, 4).map((speaker, i) => (
-                  <div
-                    key={speaker.id}
-                    style={{
-                      borderLeft: i > 0 ? '1px solid var(--border-subtle)' : 'none',
-                      padding: '0 clamp(1rem, 2vw, 2rem)',
-                    }}
-                  >
-                    <div
-                      className="aspect-square relative overflow-hidden mb-4"
-                      style={{ background: 'var(--grey-900)' }}
-                    >
-                      {speaker.image_url ? (
-                        <Image src={speaker.image_url} alt={speaker.name} fill className="object-cover object-top" />
-                      ) : (
-                        <div className="absolute inset-0" style={{ background: 'var(--grey-800)' }} />
-                      )}
-                    </div>
-                    <p className="font-medium text-sm mb-0.5" style={{ color: 'var(--off-white)' }}>{speaker.name}</p>
-                    <p className="text-xs" style={{ color: 'var(--grey-500)' }}>{speaker.title}</p>
-                    {speaker.theme && (
-                      <p className="text-[0.6rem] tracking-widest uppercase mt-2" style={{ color: 'var(--ted-red)' }}>{speaker.theme}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2.5rem 1.5rem', justifyContent: 'center' }}>
+              {speakers.slice(0, 4).map((speaker) => (
+                <div key={speaker.id} style={{ maxWidth: '280px', flex: '1 1 200px', textAlign: 'center' }}>
+                  <div style={{ aspectRatio: '3/4', position: 'relative', overflow: 'hidden', marginBottom: '1rem', filter: 'grayscale(100%)', background: '#191919' }}>
+                    {speaker.image_url && (
+                      <Image src={speaker.image_url} alt={speaker.name} fill className="object-cover object-top" />
                     )}
                   </div>
-                ))}
-              </div>
-              <p className="mt-10 text-xs tracking-widest uppercase" style={{ color: 'var(--grey-600)' }}>
-                {speakers.length} conférencier{speakers.length > 1 ? 's' : ''} confirmé{speakers.length > 1 ? 's' : ''} — d&apos;autres à venir
-              </p>
-            </>
+                  <p style={{ fontSize: '1.125rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.25rem' }}>{speaker.name}</p>
+                  <p style={{ fontSize: '0.875rem', color: '#b4b4b4', fontStyle: 'italic' }}>{speaker.title}</p>
+                  {speaker.theme && (
+                    <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#eb0028', marginTop: '0.5rem' }}>{speaker.theme}</p>
+                  )}
+                </div>
+              ))}
+            </div>
           ) : (
-            <div
-              className="py-10 md:py-14"
-              style={{ borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}
-            >
-              <div className="grid md:grid-cols-[1fr_2fr] gap-8 md:gap-16 items-start">
+            /* Annonce intervenants */
+            <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '3rem' }}>
+              <div className="grid md:grid-cols-[1fr_2fr]" style={{ gap: 'clamp(2rem, 5vw, 4rem)', alignItems: 'start' }}>
                 <div>
-                  <div style={{ width: '1.5rem', height: '1px', background: 'var(--ted-red)', marginBottom: '1.5rem' }} />
+                  <div style={{ width: '2rem', height: '2px', background: '#eb0028', marginBottom: '1.5rem' }} />
                   <h3
                     className="font-display font-light"
-                    style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', lineHeight: 1.05, letterSpacing: '-0.02em', color: 'var(--off-white)' }}
+                    style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#ffffff' }}
                   >
                     Annonces à<br />l&apos;automne 2026
                   </h3>
                 </div>
-                <div className="space-y-5">
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--grey-400)' }}>
-                    Les conférenciers de TEDx IMT Paris 2027 seront révélés progressivement à partir de l&apos;automne 2026. Cinq axes thématiques guident notre sélection : métiers du social, réseaux et technologie, environnement, sciences et interdisciplinarité, culture et communication.
+                <div>
+                  <p style={{ fontSize: '1rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.6)', marginBottom: '1.5rem' }}>
+                    Les conférenciers de TEDx IMT Paris 2027 seront révélés progressivement à partir de l&apos;automne 2026. Cinq axes thématiques guident notre sélection.
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {['Social', 'Technologie', 'Environnement', 'Sciences', 'Culture'].map((theme) => (
-                      <span
-                        key={theme}
-                        className="text-[0.6rem] tracking-widest uppercase px-3 py-1"
-                        style={{ border: '1px solid var(--border-warm)', color: 'var(--grey-500)' }}
-                      >
-                        {theme}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href="/speakers"
-                    className="inline-flex items-center gap-1.5 text-xs tracking-widest uppercase"
-                    style={{ color: 'var(--grey-500)' }}
-                  >
-                    En savoir plus →
-                  </Link>
+                  <p style={{ fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', lineHeight: 2 }}>
+                    Social · Technologie · Environnement · Sciences · Culture
+                  </p>
                 </div>
               </div>
             </div>
@@ -271,78 +244,51 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
-      {/* transition sombre → crème */}
-      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--black-deep), var(--cream))' }} />
+      {/* ── 4. EXPERIENCE — liste bordure rouge gauche, style Montmartre ── */}
+      <section style={{ background: '#000000', padding: '5rem 1rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div className="grid md:grid-cols-[1fr_1.6fr]" style={{ gap: 'clamp(3rem, 6vw, 6rem)', alignItems: 'start' }}>
 
-      {/* ── 4. EXPERIENCE — retour crème, 2 colonnes éditoriales ── */}
-      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--cream)' }}>
-        <div style={{ maxWidth: '80rem', margin: '0 auto' }}>
-          <div className="grid md:grid-cols-[1fr_1.4fr] gap-12 md:gap-20 items-start">
-
+            {/* Gauche */}
             <div>
-              <div className="eyebrow mb-6" style={{ color: 'rgba(26,22,18,0.4)' }}>L&apos;expérience</div>
+              <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#eb0028', marginBottom: '1.25rem' }}>
+                L&apos;expérience
+              </p>
               <h2
-                className="font-display font-light mb-6"
-                style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: 0.95, letterSpacing: '-0.025em', color: 'var(--ink)' }}
+                className="font-display font-light"
+                style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 0.95, letterSpacing: '-0.025em', color: '#ffffff', marginBottom: '1.5rem' }}
               >
                 Une journée<br />à part entière
               </h2>
-              <p className="text-sm leading-relaxed mb-8" style={{ color: 'var(--ink-muted)' }}>
+              <p style={{ fontSize: '1rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.55)', marginBottom: '2rem' }}>
                 Le 22 février 2027, le Théâtre de Paris accueille une journée de conférences, de rencontres et d&apos;échanges inattendus.
               </p>
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 text-xs tracking-widest uppercase"
-                style={{ color: 'var(--ted-red)', borderBottom: '1px solid rgba(230,43,30,0.3)', paddingBottom: '2px' }}
-              >
-                Réserver ma place <ArrowRight className="w-3 h-3" />
+              <Link href="/register" className="btn-primary">
+                Réserver ma place <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div>
+            {/* Droite — liste style Montmartre : bordure rouge gauche */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', borderLeft: '2px solid #eb0028', paddingLeft: '1.5rem' }}>
               {[
                 {
-                  num: '01',
                   title: 'Des conférences qui inspirent',
                   body: "Des intervenants d'exception partagent des idées qui méritent d'être entendues — en direct, sur scène, à Paris.",
                 },
                 {
-                  num: '02',
                   title: 'Un réseau choisi',
                   body: "Des moments structurés pour rencontrer chercheurs, ingénieurs, artistes et entrepreneurs venus de toute l'Europe.",
                 },
                 {
-                  num: '03',
                   title: "Un lieu d'exception",
                   body: "Le Théâtre de Paris — une scène historique au cœur du 9e arrondissement, à la hauteur des idées qui s'y expriment.",
                 },
-              ].map((item, i) => (
-                <div
-                  key={item.num}
-                  style={{
-                    paddingTop: '1.75rem',
-                    paddingBottom: '1.75rem',
-                    borderTop: '1px solid var(--ink-faint)',
-                    borderBottom: i === 2 ? '1px solid var(--ink-faint)' : 'none',
-                  }}
-                >
-                  <div className="flex gap-6 items-start">
-                    <span
-                      className="font-display font-light shrink-0"
-                      style={{ fontSize: '0.75rem', color: 'var(--ink-accent)', letterSpacing: '0.05em', paddingTop: '0.15rem' }}
-                    >
-                      {item.num}
-                    </span>
-                    <div>
-                      <h3
-                        className="font-display font-normal mb-2"
-                        style={{ fontSize: '1.2rem', lineHeight: 1.15, color: 'var(--ink)', letterSpacing: '-0.01em' }}
-                      >
-                        {item.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>{item.body}</p>
-                    </div>
-                  </div>
+              ].map((item) => (
+                <div key={item.title}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.35rem', lineHeight: 1.2 }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ fontSize: '1rem', lineHeight: 1.6, color: 'rgba(255,255,255,0.55)' }}>{item.body}</p>
                 </div>
               ))}
             </div>
@@ -350,14 +296,16 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
-      {/* transition crème → sombre */}
-      <div aria-hidden style={{ height: '5rem', background: 'linear-gradient(to bottom, var(--cream), var(--black-deep))' }} />
-
-      {/* ── 5. PARTNERS — fond sombre ── */}
-      <section className="section-editorial px-6 md:px-12" style={{ background: 'var(--black-deep)' }}>
-        <div style={{ maxWidth: '56rem', margin: '0 auto', textAlign: 'center' }}>
-          <div className="eyebrow mb-12" style={{ color: 'var(--grey-600)' }}>Partenaires institutionnels</div>
-          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16">
+      {/* ── 5. PARTNERS — logos blancs sur noir (pas de cartes) ── */}
+      <section style={{ background: '#000000', padding: '5rem 1rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 700, color: '#ffffff', marginBottom: '0.75rem' }}>
+            Partenaires institutionnels
+          </h2>
+          <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.45)', marginBottom: '3rem' }}>
+            TEDx IMT Paris est porté par l&apos;Institut Mines-Télécom et le réseau européen EULiST.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', justifyContent: 'center', alignItems: 'center', marginBottom: '2.5rem' }}>
             {[
               { src: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/IMT_logo_2017.png', alt: 'IMT', w: 80 },
               { src: 'https://eulist.university/wp-content/themes/eulist/images/logo-new.png', alt: 'EULiST', w: 100 },
@@ -365,60 +313,97 @@ export default function HomeClient({ settings, speakers }: Props) {
             ].map((logo) => (
               <div
                 key={logo.alt}
-                className="opacity-40 hover:opacity-70 transition-opacity duration-300"
-                style={{ filter: 'brightness(0) invert(1)' }}
+                style={{ opacity: 0.45, transition: 'opacity 0.2s', filter: 'brightness(0) invert(1)' }}
+                onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
+                onMouseLeave={e => (e.currentTarget.style.opacity = '0.45')}
               >
                 <Image src={logo.src} alt={logo.alt} width={logo.w} height={40} className="object-contain h-8 md:h-10 w-auto" unoptimized />
               </div>
             ))}
           </div>
-          <div className="mt-10">
-            <Link href="/partners" className="text-xs tracking-widest uppercase" style={{ color: 'var(--grey-600)' }}>
-              Devenir partenaire →
-            </Link>
-          </div>
+          <Link href="/partners" style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            Devenir partenaire →
+          </Link>
         </div>
       </section>
 
-      {/* ── 6. NEWSLETTER ── */}
-      <section
-        className="section-editorial px-6 md:px-12"
-        style={{ background: 'var(--grey-900)', borderTop: '1px solid var(--border-subtle)' }}
-      >
-        <div style={{ maxWidth: '40rem', margin: '0 auto', textAlign: 'center' }}>
-          <div className="eyebrow mb-5" style={{ color: 'var(--grey-600)' }}>Restez informés</div>
+      {/* ── 6. NEWSLETTER — section noire flat, form inline ── */}
+      <section style={{ background: '#000000', padding: '5rem 1rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
+          <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#eb0028', marginBottom: '1.5rem' }}>
+            Restez informés
+          </p>
           <h2
-            className="font-display font-light mb-4"
-            style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', lineHeight: 1, letterSpacing: '-0.02em', color: 'var(--off-white)' }}
+            className="font-display font-light"
+            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1, letterSpacing: '-0.02em', color: '#ffffff', marginBottom: '1rem' }}
           >
             Ne rien manquer
           </h2>
-          <p className="text-sm md:text-base leading-relaxed mb-10" style={{ color: 'var(--grey-500)' }}>
-            Annonces de conférenciers, programme, ouverture des inscriptions. Soyez les premiers informés.
+          <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', lineHeight: 1.6 }}>
+            Annonces de conférenciers, programme, ouverture des inscriptions.<br />Soyez les premiers informés.
           </p>
+
           {newsletterStatus === 'done' ? (
-            <div className="py-5 text-xs tracking-widest uppercase" style={{ color: 'var(--grey-400)' }}>
+            <p style={{ fontSize: '0.875rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>
               ✓ Vous êtes sur la liste
-            </div>
+            </p>
           ) : (
-            <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form
+              onSubmit={handleNewsletter}
+              style={{
+                background: '#ffffff',
+                borderRadius: '6px',
+                display: 'flex',
+                padding: '4px',
+                maxWidth: '520px',
+                margin: '0 auto',
+              }}
+            >
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="votre@email.com"
                 required
-                className="flex-1 px-4 py-3 text-sm"
-                style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid var(--border-warm)', color: 'var(--off-white)', outline: 'none' }}
+                style={{
+                  flex: 1,
+                  border: 'none',
+                  outline: 'none',
+                  padding: '0.875rem 1rem',
+                  fontSize: '1rem',
+                  color: '#191919',
+                  background: 'transparent',
+                  borderRadius: '4px',
+                }}
               />
-              <button type="submit" disabled={newsletterStatus === 'loading'} className="btn-primary whitespace-nowrap">
+              <button
+                type="submit"
+                disabled={newsletterStatus === 'loading'}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  padding: '0.875rem 1.5rem',
+                  background: '#eb0028',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '4px',
+                  fontSize: '0.8125rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  transition: 'transform 0.15s ease',
+                }}
+              >
                 <Mail className="w-3.5 h-3.5" />
-                {newsletterStatus === 'loading' ? 'Inscription…' : "S'inscrire"}
+                {newsletterStatus === 'loading' ? 'Envoi…' : "S'inscrire"}
               </button>
             </form>
           )}
           {newsletterStatus === 'error' && (
-            <p className="mt-3 text-xs" style={{ color: 'var(--ted-red)' }}>Une erreur est survenue. Veuillez réessayer.</p>
+            <p style={{ marginTop: '0.75rem', fontSize: '0.875rem', color: '#ff6b6b' }}>Une erreur est survenue. Veuillez réessayer.</p>
           )}
         </div>
       </section>

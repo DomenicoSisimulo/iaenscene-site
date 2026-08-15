@@ -1,0 +1,3799 @@
+{
+  "cssCustomProperties": {
+    "--_font-sizes---body-l-mobile": "18px",
+    "--_colors---primary-100": "#eb0028",
+    "--_colors---black": "black",
+    "--_font-sizes---body-m": "16px",
+    "--_font-sizes---body-m-mobile": "14px",
+    "--_colors---white": "white",
+    "--_font-sizes---h2": "30px",
+    "--_font-sizes---h2-mobile": "30px",
+    "--_font-sizes---body-l": "20px",
+    "--_colors---grey-400": "#191919",
+    "--grey-200<deleted|variable-dad6c767-2d20-3879-dae1-f47461142e5c>": "#5d5d5d",
+    "--_colors---grey-200": "#5d5d5d",
+    "--_font-sizes---h1": "40px",
+    "--_font-sizes---h1-mobile": "40px",
+    "--_colors---grey-300": "#2e2e2e"
+  },
+  "navbar": {
+    "tag": "DIV",
+    "class": "navbar__container shadow-three w-nav",
+    "backgroundColor": "rgb(0, 0, 0)",
+    "height": "96px",
+    "padding": "20px 40px",
+    "boxShadow": "none",
+    "borderBottom": "0px none rgb(51, 51, 51)",
+    "position": "relative",
+    "zIndex": "5",
+    "width": "1440px",
+    "maxWidth": "1440px"
+  },
+  "sectionColors": [
+    {
+      "tag": "NAV",
+      "class": "container__wrapper__menu menu w-nav-menu",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--hero",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--hero__image w-background-video w-background-video-atom",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--hero__background",
+      "bg": "rgb(0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--hero__container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--hero__visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--hero__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline section--hero__btn",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--speakers",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-wrapper section--speakers__items w-dyn-items",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(180, 180, 180)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--key-figures",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--key-figures",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "wrapper section--key-figures__wrapper",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--text-image",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "wrapper section--text-image__wrapper reverse",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--text-image__image",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--text-image__container",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H2",
+      "class": "section--text-image__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--text-image__text",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline section--text-image__btn",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--partners",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "SECTION",
+      "class": "section--partners",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "H2",
+      "class": "section--partners__title",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "P",
+      "class": "section--partners__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__items section--partners--premium__items w-dyn-items",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__items w-dyn-items",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 238)"
+    },
+    {
+      "tag": "A",
+      "class": "btn--primary section--partners__btn",
+      "bg": "rgb(235, 0, 40)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "tag": "FOOTER",
+      "class": "footer",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(51, 51, 51)"
+    },
+    {
+      "tag": "P",
+      "class": "section--partners__paragraph",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "fonts": [
+    {
+      "tag": "A",
+      "class": "container__wrapper__logo w-nav-brand w--current",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(51, 51, 51)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "nav-link",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "0.25px",
+      "textTransform": "none",
+      "text": "Édition 2025"
+    },
+    {
+      "tag": "A",
+      "class": "nav-link",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "0.25px",
+      "textTransform": "none",
+      "text": "TEDxMontmartre"
+    },
+    {
+      "tag": "A",
+      "class": "nav-link",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "0.25px",
+      "textTransform": "none",
+      "text": "Partenaires"
+    },
+    {
+      "tag": "A",
+      "class": "nav-link",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "0.25px",
+      "textTransform": "none",
+      "text": "FAQ"
+    },
+    {
+      "tag": "A",
+      "class": "nav-link",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "0.25px",
+      "textTransform": "none",
+      "text": "Contact"
+    },
+    {
+      "tag": "P",
+      "class": "section--hero__title",
+      "fontFamily": "Outfit, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "60px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "ET SI ON CHANGEAIT NOTRE FAÇON DE VOIR L"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline section--hero__btn",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "lineHeight": "27px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Découvrez l'édition 2025"
+    },
+    {
+      "tag": "H2",
+      "class": "heading-2",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "30px",
+      "fontWeight": "700",
+      "lineHeight": "36px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Une soirée de conférences inspirantes"
+    },
+    {
+      "tag": "P",
+      "class": "paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Cette année, TEDxMontmartre s’est articu"
+    },
+    {
+      "tag": "P",
+      "class": "paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "L’éveil est ce moment de bascule, parfoi"
+    },
+    {
+      "tag": "P",
+      "class": "paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Le réveil, c’est transformer une prise d"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "ELISABETH MORENOElisabeth Moreno est une"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "ELISABETH MORENO"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Elisabeth Moreno est une femme politique"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "OLIVIER GOYDiagnostiqué de la maladie de"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "OLIVIER GOY"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Diagnostiqué de la maladie de Charcot en"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "CRISTINA CORDULAAncienne mannequin inter"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "CRISTINA CORDULA"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Ancienne mannequin internationale Cristi"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "ALEXANDRE JOLLIENAlexandre Jollien est p"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "ALEXANDRE JOLLIEN"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Alexandre Jollien est philosophe et écri"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "MARIE ELOYMarie Eloy, Fondatrice des rés"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "MARIE ELOY"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Marie Eloy, Fondatrice des réseaux Femme"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "EDGAR MORINEdgar Morin est un sociologue"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "EDGAR MORIN"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Edgar Morin est un sociologue et philoso"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "SACHA WENKLe Karaté Kid de la vraie vie"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "SACHA WENK"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Le Karaté Kid de la vraie vie : suivi pa"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "RACHEL FLORE-PARDO​​Avocate, Rachel-Flor"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "RACHEL FLORE-PARDO"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "​​Avocate, Rachel-Flore Pardo est dans l"
+    },
+    {
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "OPHÉLIE COELHOOphélie Coelho est cherche"
+    },
+    {
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "OPHÉLIE COELHO"
+    },
+    {
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "color": "rgb(180, 180, 180)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Ophélie Coelho est chercheuse indépendan"
+    },
+    {
+      "tag": "DIV",
+      "class": "section--key-figures__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "50px",
+      "fontWeight": "400",
+      "lineHeight": "75px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "TEDx en quelques chiffres"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "50px",
+      "fontWeight": "700",
+      "lineHeight": "75px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "130"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Pays"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "50px",
+      "fontWeight": "700",
+      "lineHeight": "75px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "4 500"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Événements / an"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "50px",
+      "fontWeight": "700",
+      "lineHeight": "75px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "200 000"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Talks"
+    },
+    {
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "50px",
+      "fontWeight": "700",
+      "lineHeight": "75px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "1 milliard"
+    },
+    {
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "lineHeight": "30px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Nombre de vues / an"
+    },
+    {
+      "tag": "H2",
+      "class": "section--text-image__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "30px",
+      "fontWeight": "700",
+      "lineHeight": "45px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Découvrez TEDxMontmartre"
+    },
+    {
+      "tag": "P",
+      "class": "section--text-image__text",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Assister à un évènement TEDxMontmartre,"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline section--text-image__btn",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "lineHeight": "27px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "En savoir plus"
+    },
+    {
+      "tag": "H2",
+      "class": "section--partners__title",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "30px",
+      "fontWeight": "700",
+      "lineHeight": "45px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Nos Partenaires"
+    },
+    {
+      "tag": "P",
+      "class": "section--partners__paragraph",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(255, 255, 255)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": "Acteurs essentiels de l’évènement TEDxMo"
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    },
+    {
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "color": "rgb(0, 0, 238)",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "text": ""
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "A",
+      "class": "btn--outline section--hero__btn",
+      "text": "Découvrez l'édition 2025",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "border": "1px solid rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "lineHeight": "27px"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline section--text-image__btn",
+      "text": "En savoir plus",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "border": "1px solid rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "lineHeight": "27px"
+    },
+    {
+      "tag": "A",
+      "class": "btn--primary section--partners__btn",
+      "text": "Devenez partenaire",
+      "backgroundColor": "rgb(235, 0, 40)",
+      "color": "rgb(255, 255, 255)",
+      "border": "0px none rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "lineHeight": "27px"
+    },
+    {
+      "tag": "INPUT",
+      "class": "newsletter__submit w-button",
+      "text": "",
+      "backgroundColor": "rgb(0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "border": "0px none rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "letterSpacing": "2px",
+      "textTransform": "none",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "A",
+      "class": "btn--outline footer__btn",
+      "text": "Contactez-nous",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "border": "1px solid rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "lineHeight": "27px"
+    },
+    {
+      "tag": "A",
+      "class": "btn--primary footer__btn",
+      "text": "Devenez partenaire",
+      "backgroundColor": "rgb(235, 0, 40)",
+      "color": "rgb(255, 255, 255)",
+      "border": "0px none rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "padding": "16px 32px",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "letterSpacing": "normal",
+      "textTransform": "none",
+      "lineHeight": "27px"
+    }
+  ],
+  "hero": {
+    "class": "section--hero",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "height": "720px",
+    "minHeight": "720px",
+    "padding": "80px",
+    "display": "flex",
+    "flexDirection": "row",
+    "alignItems": "center",
+    "justifyContent": "center",
+    "textAlign": "start",
+    "rectHeight": 720,
+    "rectWidth": 1440,
+    "backgroundSize": "auto",
+    "backgroundPosition": "0% 0%",
+    "content": [
+      {
+        "tag": "P",
+        "text": "ET SI ON CHANGEAIT NOTRE FAÇON DE VOIR LE MONDE ?",
+        "fontSize": "40px",
+        "fontFamily": "Outfit, sans-serif",
+        "fontWeight": "400",
+        "color": "rgb(255, 255, 255)",
+        "lineHeight": "60px"
+      },
+      {
+        "tag": "A",
+        "text": "Découvrez l'édition 2025",
+        "fontSize": "18px",
+        "fontFamily": "Inter, sans-serif",
+        "fontWeight": "700",
+        "color": "rgb(255, 255, 255)",
+        "lineHeight": "27px"
+      }
+    ]
+  },
+  "footer": {
+    "class": "footer",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "color": "rgb(51, 51, 51)",
+    "padding": "0px",
+    "display": "block"
+  },
+  "cards": [
+    {
+      "class": "menu__item w-list-unstyled",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px 0px 0px 120px",
+      "width": "1096px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "157.938px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "194.672px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "147.203px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "83.3125px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "116.594px",
+      "maxWidth": "none",
+      "height": "56px"
+    },
+    {
+      "class": "mobile-margin-top-10 item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "0px",
+      "maxWidth": "none",
+      "height": "0px"
+    },
+    {
+      "class": "section--speakers",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "1440px",
+      "maxWidth": "none",
+      "height": "1801.59px"
+    },
+    {
+      "class": "wrapper serction--speakers__wrapper",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "80px 16px",
+      "width": "1152px",
+      "maxWidth": "1311px",
+      "height": "1801.59px"
+    },
+    {
+      "class": "section--speakers__container",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "896px",
+      "maxWidth": "none",
+      "height": "1641.59px"
+    },
+    {
+      "class": "swiper-wrapper section--speakers__items w-dyn-items",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "896px",
+      "maxWidth": "none",
+      "height": "1641.59px"
+    },
+    {
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "boxShadow": "none",
+      "border": "0px none rgb(51, 51, 51)",
+      "padding": "0px",
+      "width": "282.656px",
+      "maxWidth": "302px",
+      "height": "513.891px"
+    },
+    {
+      "class": "section--speakers__link w-inline-block",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(0, 0, 238)",
+      "padding": "0px",
+      "width": "282.656px",
+      "maxWidth": "100%",
+      "height": "492.875px"
+    },
+    {
+      "class": "section--speakers__item-visual-container",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(0, 0, 238)",
+      "padding": "0px",
+      "width": "282.656px",
+      "maxWidth": "none",
+      "height": "373.875px"
+    },
+    {
+      "class": "section--speakers__item-visual",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "boxShadow": "none",
+      "border": "0px none rgb(0, 0, 238)",
+      "padding": "0px",
+      "width": "282.656px",
+      "maxWidth": "100%",
+      "height": "373.875px"
+    }
+  ],
+  "fontLinks": {
+    "fontLinks": [
+      "https://fonts.googleapis.com/",
+      "https://fonts.gstatic.com/",
+      "https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700%7COutfit:300,400,500,600,700"
+    ],
+    "fontScripts": [
+      "WebFont.load({  google: {    families: [\"Inter:300,400,500,600,700\",\"Outfit:300,400,500,600,700\"]  }});"
+    ],
+    "inlineStylesCount": 1
+  },
+  "pageStructure": [
+    {
+      "index": 0,
+      "tag": "NAV",
+      "class": "container__wrapper__menu menu w-nav-menu",
+      "id": "",
+      "heading": "no heading",
+      "height": 56,
+      "offsetTop": 20,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 1,
+      "tag": "SECTION",
+      "class": "section--hero",
+      "id": "",
+      "heading": "no heading",
+      "height": 720,
+      "offsetTop": 96,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 2,
+      "tag": "DIV",
+      "class": "section--hero__image w-background-video w-background-video-atom",
+      "id": "",
+      "heading": "no heading",
+      "height": 720,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 3,
+      "tag": "DIV",
+      "class": "section--hero__background",
+      "id": "",
+      "heading": "no heading",
+      "height": 720,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(0, 0, 0)"
+    },
+    {
+      "index": 4,
+      "tag": "DIV",
+      "class": "section--hero__container",
+      "id": "",
+      "heading": "no heading",
+      "height": 386,
+      "offsetTop": 167,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 5,
+      "tag": "IMG",
+      "class": "section--hero__visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 149,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 6,
+      "tag": "P",
+      "class": "section--hero__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 120,
+      "offsetTop": 149,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 7,
+      "tag": "A",
+      "class": "btn--outline section--hero__btn",
+      "id": "",
+      "heading": "no heading",
+      "height": 61,
+      "offsetTop": 325,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 8,
+      "tag": "SECTION",
+      "class": "",
+      "id": "",
+      "heading": "Une soirée de conférences inspirantes",
+      "height": 576,
+      "offsetTop": 816,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 9,
+      "tag": "SECTION",
+      "class": "section--speakers",
+      "id": "speakers",
+      "heading": "ELISABETH MORENO",
+      "height": 1802,
+      "offsetTop": 1392,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 10,
+      "tag": "DIV",
+      "class": "section--speakers__container",
+      "id": "",
+      "heading": "ELISABETH MORENO",
+      "height": 1642,
+      "offsetTop": 1472,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 11,
+      "tag": "DIV",
+      "class": "swiper-wrapper section--speakers__items w-dyn-items",
+      "id": "",
+      "heading": "ELISABETH MORENO",
+      "height": 1642,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 12,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "ELISABETH MORENO",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 13,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "ELISABETH MORENO",
+      "height": 493,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 14,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 15,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 16,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 17,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 18,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 19,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "OLIVIER GOY",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 20,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "OLIVIER GOY",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 21,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 22,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 23,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 24,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 25,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 84,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 26,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "CRISTINA CORDULA",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 27,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "CRISTINA CORDULA",
+      "height": 493,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 28,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 29,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 30,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 31,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 32,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 33,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "ALEXANDRE JOLLIEN",
+      "height": 494,
+      "offsetTop": 574,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 34,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "ALEXANDRE JOLLIEN",
+      "height": 493,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 35,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 36,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 37,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 38,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 39,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 40,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "MARIE ELOY",
+      "height": 494,
+      "offsetTop": 574,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 41,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "MARIE ELOY",
+      "height": 493,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 42,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 43,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 44,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 45,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 46,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 47,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "EDGAR MORIN",
+      "height": 494,
+      "offsetTop": 574,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 48,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "EDGAR MORIN",
+      "height": 494,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 49,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 375,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 50,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 375,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 51,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 375,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 52,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 375,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 53,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 421,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 54,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "SACHA WENK",
+      "height": 514,
+      "offsetTop": 1128,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 55,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "SACHA WENK",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 56,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 57,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 58,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 59,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 60,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 84,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 61,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "RACHEL FLORE-PARDO",
+      "height": 514,
+      "offsetTop": 1128,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 62,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "RACHEL FLORE-PARDO",
+      "height": 514,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 63,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 64,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 65,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 66,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 67,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 84,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 68,
+      "tag": "DIV",
+      "class": "swiper-slide section--speakers__item w-dyn-item",
+      "id": "",
+      "heading": "OPHÉLIE COELHO",
+      "height": 514,
+      "offsetTop": 1128,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 69,
+      "tag": "A",
+      "class": "section--speakers__link w-inline-block",
+      "id": "",
+      "heading": "OPHÉLIE COELHO",
+      "height": 493,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 70,
+      "tag": "DIV",
+      "class": "section--speakers__item-visual-container",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 71,
+      "tag": "IMG",
+      "class": "section--speakers__item-visual",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 72,
+      "tag": "DIV",
+      "class": "section--speakers__item-filter",
+      "id": "",
+      "heading": "no heading",
+      "height": 374,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 73,
+      "tag": "H3",
+      "class": "section--speakers__item-title",
+      "id": "",
+      "heading": "no heading",
+      "height": 46,
+      "offsetTop": 374,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 74,
+      "tag": "P",
+      "class": "section--speakers__item-subtitle",
+      "id": "",
+      "heading": "no heading",
+      "height": 63,
+      "offsetTop": 420,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 75,
+      "tag": "SECTION",
+      "class": "section--key-figures",
+      "id": "",
+      "heading": "130",
+      "height": 257,
+      "offsetTop": 3214,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 76,
+      "tag": "DIV",
+      "class": "section--key-figures__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 82,
+      "offsetTop": 3214,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 77,
+      "tag": "SECTION",
+      "class": "section--key-figures",
+      "id": "",
+      "heading": "130",
+      "height": 155,
+      "offsetTop": 3316,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 78,
+      "tag": "DIV",
+      "class": "wrapper section--key-figures__wrapper",
+      "id": "",
+      "heading": "130",
+      "height": 155,
+      "offsetTop": 3316,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 79,
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "id": "",
+      "heading": "130",
+      "height": 115,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 80,
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 75,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 81,
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 30,
+      "offsetTop": 3421,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 82,
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "id": "",
+      "heading": "4 500",
+      "height": 115,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 83,
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 75,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 84,
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 30,
+      "offsetTop": 3421,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 85,
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "id": "",
+      "heading": "200 000",
+      "height": 115,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 86,
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 75,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 87,
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 30,
+      "offsetTop": 3421,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 88,
+      "tag": "DIV",
+      "class": "section--key-figures__item",
+      "id": "",
+      "heading": "1 milliard",
+      "height": 115,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 89,
+      "tag": "H3",
+      "class": "section--key-figures__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 75,
+      "offsetTop": 3336,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 90,
+      "tag": "P",
+      "class": "section--key-figures__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 30,
+      "offsetTop": 3421,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 91,
+      "tag": "SECTION",
+      "class": "section--text-image",
+      "id": "",
+      "heading": "Découvrez TEDxMontmartre",
+      "height": 412,
+      "offsetTop": 3491,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 92,
+      "tag": "DIV",
+      "class": "wrapper section--text-image__wrapper reverse",
+      "id": "",
+      "heading": "Découvrez TEDxMontmartre",
+      "height": 412,
+      "offsetTop": 3491,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 93,
+      "tag": "IMG",
+      "class": "section--text-image__image",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 3697,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 94,
+      "tag": "DIV",
+      "class": "section--text-image__container",
+      "id": "",
+      "heading": "Découvrez TEDxMontmartre",
+      "height": 252,
+      "offsetTop": 3571,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 95,
+      "tag": "H2",
+      "class": "section--text-image__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 45,
+      "offsetTop": 3571,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 96,
+      "tag": "P",
+      "class": "section--text-image__text",
+      "id": "",
+      "heading": "no heading",
+      "height": 96,
+      "offsetTop": 3626,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 97,
+      "tag": "A",
+      "class": "btn--outline section--text-image__btn",
+      "id": "",
+      "heading": "no heading",
+      "height": 61,
+      "offsetTop": 3762,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 98,
+      "tag": "SECTION",
+      "class": "section--partners",
+      "id": "",
+      "heading": "Nos Partenaires",
+      "height": 1270,
+      "offsetTop": 3903,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 99,
+      "tag": "SECTION",
+      "class": "section--partners",
+      "id": "",
+      "heading": "Nos Partenaires",
+      "height": 633,
+      "offsetTop": 3943,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 100,
+      "tag": "H2",
+      "class": "section--partners__title",
+      "id": "",
+      "heading": "no heading",
+      "height": 45,
+      "offsetTop": 3983,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 101,
+      "tag": "P",
+      "class": "section--partners__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 48,
+      "offsetTop": 4038,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 102,
+      "tag": "DIV",
+      "class": "section--partners__items section--partners--premium__items w-dyn-items",
+      "id": "",
+      "heading": "no heading",
+      "height": 418,
+      "offsetTop": 4118,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 103,
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 104,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 105,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4218,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 106,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 107,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 108,
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 109,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 110,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4218,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 111,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 112,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 113,
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 114,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4118,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 115,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4218,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 116,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 117,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 118,
+      "tag": "DIV",
+      "class": "section--partners__item section--partners--premium__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4335,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 119,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4335,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 120,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4435,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 121,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 122,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 123,
+      "tag": "DIV",
+      "class": "section--partners__items w-dyn-items",
+      "id": "",
+      "heading": "no heading",
+      "height": 418,
+      "offsetTop": 4596,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 124,
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 125,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 126,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4696,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 127,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 128,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 129,
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 130,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 131,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 132,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 133,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4696,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 134,
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 135,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 136,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4696,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 137,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 138,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 139,
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 140,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4596,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 141,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4696,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 142,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 143,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 144,
+      "tag": "DIV",
+      "class": "section--partners__item w-dyn-item",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4813,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 145,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block",
+      "id": "",
+      "heading": "no heading",
+      "height": 201,
+      "offsetTop": 4813,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 146,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 4913,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 147,
+      "tag": "A",
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgb(255, 255, 255)"
+    },
+    {
+      "index": 148,
+      "tag": "IMG",
+      "class": "section--partners__item-logo",
+      "id": "",
+      "heading": "no heading",
+      "height": 0,
+      "offsetTop": 0,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 149,
+      "tag": "A",
+      "class": "btn--primary section--partners__btn",
+      "id": "",
+      "heading": "no heading",
+      "height": 59,
+      "offsetTop": 5074,
+      "backgroundColor": "rgb(235, 0, 40)"
+    },
+    {
+      "index": 150,
+      "tag": "FOOTER",
+      "class": "footer",
+      "id": "",
+      "heading": "Suivez l’actualité TEDxMontmartre :",
+      "height": 957,
+      "offsetTop": 5173,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "index": 151,
+      "tag": "P",
+      "class": "section--partners__paragraph",
+      "id": "",
+      "heading": "no heading",
+      "height": 48,
+      "offsetTop": 5394,
+      "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "meta": {
+    "title": "TEDxMontmartre 2025 : ET SI ON CHANGEAIT NOTRE FAÇON DE VOIR LE MONDE ?",
+    "metaDescription": "Rendez-vous le 25 novembre 2025, à 19h00Théâtre de la Madeleine",
+    "lang": "fr-FR"
+  },
+  "allColors": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(255, 255, 0)",
+    "rgb(0, 0, 0)",
+    "currentcolor",
+    "rgb(255, 255, 255)",
+    "rgb(51, 51, 51)",
+    "rgb(56, 152, 236)",
+    "unset",
+    "rgb(170, 173, 176)",
+    "rgb(221, 221, 221)",
+    "rgb(255, 222, 222)",
+    "rgb(204, 204, 204)",
+    "rgb(153, 153, 153)",
+    "rgb(238, 238, 238)",
+    "rgb(243, 243, 243)",
+    "rgb(250, 250, 250)",
+    "rgb(234, 56, 76)",
+    "rgb(117, 134, 150)",
+    "rgba(117, 134, 150, 0) rgb(93, 108, 123) rgba(117, 134, 150, 0) rgba(117, 134, 150, 0)",
+    "rgba(255, 255, 255, 0) rgb(255, 255, 255) rgba(255, 255, 255, 0) rgba(255, 255, 255, 0)",
+    "rgb(93, 108, 123) rgba(117, 134, 150, 0) rgba(117, 134, 150, 0)",
+    "rgb(255, 255, 255) rgba(255, 255, 255, 0) rgba(255, 255, 255, 0)",
+    "rgba(34, 34, 34, 0.4)",
+    "rgb(34, 34, 34)",
+    "rgba(255, 255, 255, 0.4)",
+    "rgb(0, 130, 243)",
+    "rgba(0, 0, 0, 0.9)",
+    "rgba(0, 0, 0, 0.4)",
+    "rgba(0, 0, 0, 0) rgba(0, 0, 0, 0) rgb(255, 255, 255)",
+    "rgb(40, 149, 247)",
+    "rgb(200, 200, 200)",
+    "rgb(0, 80, 189)",
+    "var(--_colors---black)",
+    "rgb(235, 0, 40)",
+    "rgb(67, 70, 77)",
+    "var(--_colors---white)",
+    "rgb(185, 185, 185)",
+    "rgb(180, 180, 180)",
+    "var(--_colors---primary-100)",
+    "rgba(255, 255, 255, 0.1)",
+    "rgba(255, 255, 255, 0.2)",
+    "var(--_colors---grey-400)",
+    "var(--grey-200\\<deleted\\|variable-dad6c767-2d20-3879-dae1-f47461142e5c\\>)",
+    "rgb(15, 15, 15)",
+    "var(--_colors---grey-200)",
+    "var(--_colors---grey-300)",
+    "var(--grey-300)",
+    "rgba(70, 69, 69, 0.7)",
+    "rgba(252, 252, 253, 0.3)",
+    "rgb(46, 46, 46)"
+  ],
+  "partnerCards": [
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    },
+    {
+      "class": "section--partners__link w-inline-block",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "grid"
+    },
+    {
+      "class": "section--partners__link w-inline-block w-condition-invisible",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "6px",
+      "boxShadow": "rgba(0, 0, 0, 0.15) 0px 4px 6px 0px",
+      "padding": "20px",
+      "minHeight": "201px",
+      "display": "none"
+    }
+  ],
+  "newsletter": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "radial-gradient(circle, rgb(79, 70, 185), rgb(58, 51, 134) 44.5%, rgb(22, 19, 51) 78.18%)",
+    "borderRadius": "12px",
+    "padding": "80px 40px",
+    "marginBottom": "80px"
+  },
+  "keyFigures": {
+    "items": [
+      {
+        "class": "section--key-figures__title",
+        "text": "TEDx en quelques chiffres",
+        "fontSize": "50px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "400"
+      },
+      {
+        "class": "section--key-figures__title",
+        "text": "130",
+        "fontSize": "50px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "700"
+      },
+      {
+        "class": "section--key-figures__paragraph",
+        "text": "Pays",
+        "fontSize": "20px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "400"
+      },
+      {
+        "class": "section--key-figures__title",
+        "text": "4 500",
+        "fontSize": "50px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "700"
+      },
+      {
+        "class": "section--key-figures__paragraph",
+        "text": "Événements / an",
+        "fontSize": "20px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "400"
+      },
+      {
+        "class": "section--key-figures__title",
+        "text": "200 000",
+        "fontSize": "50px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "700"
+      },
+      {
+        "class": "section--key-figures__paragraph",
+        "text": "Talks",
+        "fontSize": "20px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "400"
+      },
+      {
+        "class": "section--key-figures__title",
+        "text": "1 milliard",
+        "fontSize": "50px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "700"
+      },
+      {
+        "class": "section--key-figures__paragraph",
+        "text": "Nombre de vues / an",
+        "fontSize": "20px",
+        "color": "rgb(255, 255, 255)",
+        "fontWeight": "400"
+      }
+    ]
+  }
+}

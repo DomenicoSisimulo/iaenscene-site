@@ -5,11 +5,11 @@
   /* Legacy nuclear (keep for admin) */
   --background: #030303;
   --foreground: #f4f4f5;
-  --ted-red: #e62b1e;
-  --ted-red-hover: #ff3d2e;
-  --ted-red-dim: #9a1f16;
-  --ted-red-glow: rgba(230, 43, 30, 0.45);
-  --ted-red-glow-strong: rgba(230, 43, 30, 0.75);
+  --ted-red: #eb0028;
+  --ted-red-hover: #c8001f;
+  --ted-red-dim: #7a0015;
+  --ted-red-glow: rgba(235, 0, 40, 0.35);
+  --ted-red-glow-strong: rgba(235, 0, 40, 0.65);
   --void: #010101;
   --surface: rgba(255, 255, 255, 0.035);
   --surface-hover: rgba(255, 255, 255, 0.075);
@@ -17,9 +17,9 @@
   --border-accent: rgba(230, 43, 30, 0.35);
 
   /* Editorial premium tokens */
-  --black-deep: #070706;
-  --black-warm: #0e0d0c;
-  --grey-900: #1c1a18;
+  --black-deep: #000000;
+  --black-warm: #0a0a0a;
+  --grey-900: #111111;
   --grey-800: #28251f;
   --grey-600: #6b6560;
   --grey-500: #8a837b;
@@ -28,9 +28,9 @@
   --grey-200: #d4cec7;
   --off-white: #f4f0e8;
   --white: #fafaf9;
-  --ted-red-dark: #b82015;
-  --ted-red-muted: rgba(230, 43, 30, 0.12);
-  --ted-red-accent: rgba(230, 43, 30, 0.3);
+  --ted-red-dark: #c8001f;
+  --ted-red-muted: rgba(235, 0, 40, 0.12);
+  --ted-red-accent: rgba(235, 0, 40, 0.3);
   --surface-0: #070706;
   --surface-1: rgba(255, 255, 255, 0.03);
   --surface-2: rgba(255, 255, 255, 0.055);
@@ -839,25 +839,23 @@ select,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 2rem;
+  padding: 1rem 2rem;
   background: var(--ted-red);
   color: #fff;
   font-family: var(--font-label);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 20px rgba(230, 43, 30, 0.3);
+  transition: transform 0.15s ease, background 0.2s ease;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  background: var(--ted-red-dark);
-  box-shadow: 0 6px 30px rgba(230, 43, 30, 0.45);
+  transform: scale(1.02);
 }
 
 /* Outline editorial button */
@@ -866,25 +864,23 @@ select,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 2rem;
+  padding: 1rem 2rem;
   background: transparent;
-  color: var(--off-white);
+  color: #ffffff;
   font-family: var(--font-label);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  border-radius: 2px;
-  border: 1px solid var(--border-warm);
+  border-radius: 6px;
+  border: 1px solid #ffffff;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
   text-decoration: none;
 }
 
 .btn-outline:hover {
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.10);
 }
 
 /* Section spacing */
