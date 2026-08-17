@@ -82,10 +82,6 @@ export default function Contact() {
       <Navigation />
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 pt-28 pb-6">
-        <Link href="/" className="back-link">
-          <ArrowLeft className="w-4 h-4" />
-          Retour
-        </Link>
       </div>
 
       <main className="max-w-5xl mx-auto px-6 md:px-12 pb-24">

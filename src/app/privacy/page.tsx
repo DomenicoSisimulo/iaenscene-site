@@ -10,10 +10,6 @@ export default function PrivacyPolicy() {
       <Navigation />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6">
-        <Link href="/" className="back-link animate-fade-in">
-          <ArrowLeft className="w-4 h-4" />
-          Back to home
-        </Link>
       </div>
 
       <main className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 pb-20">

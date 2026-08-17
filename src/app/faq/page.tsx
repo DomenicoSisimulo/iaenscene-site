@@ -45,33 +45,20 @@ export default async function FaqPage() {
     <div className="min-h-screen relative overflow-hidden">
       <Navigation />
 
-      <div className="relative z-10 max-w-3xl mx-auto px-6 py-6">
-        <Link href="/" className="back-link"><ArrowLeft className="w-4 h-4" />Retour</Link>
-      </div>
-
-      <main className="relative z-10 max-w-3xl mx-auto px-6 pb-24">
-        <div className="mb-16 pt-4">
-          <ScrollReveal>
-            <p className="page-eyebrow mb-5">Questions fréquentes</p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h1 className="font-display font-bold text-white mb-6" style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', lineHeight: 1.05, letterSpacing: '-0.02em' }}>
-              FAQ
-            </h1>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p className="text-lg text-white/60 max-w-xl leading-relaxed">Tout ce que vous devez savoir sur TEDx IMT Paris 2027.</p>
-          </ScrollReveal>
-        </div>
+      <main className="relative z-10 max-w-3xl mx-auto px-6 pb-24 pt-28">
+        <ScrollReveal>
+          <p className="page-eyebrow mb-5">FAQ</p>
+        </ScrollReveal>
+        <ScrollReveal delay={0.1}>
+          <h1 className="font-display font-light mb-12" style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', lineHeight: 0.95, letterSpacing: '-0.025em' }}>
+            Questions fréquentes
+          </h1>
+        </ScrollReveal>
 
         {hasCategories ? (
           Object.entries(grouped).map(([category, items]) => (
-            <section key={category} className="mb-10">
-              {category && (
-                <ScrollReveal>
-                  <h2 className="page-eyebrow mb-4">{category}</h2>
-                </ScrollReveal>
-              )}
+            <section key={category} className="mb-12">
+              {category && <p className="page-eyebrow mb-6">{category}</p>}
               <FaqAccordion items={items} />
             </section>
           ))
@@ -79,14 +66,12 @@ export default async function FaqPage() {
           <FaqAccordion items={faqs} />
         )}
 
-        <ScrollReveal>
-          <div className="mt-16 border-t border-white/10 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <p className="text-white/55">Une autre question ? Notre équipe vous répond.</p>
-            <Link href="/contact" className="btn-primary inline-flex items-center gap-2 shrink-0">
-              Nous contacter <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </ScrollReveal>
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <p className="text-white/55">Une autre question ?</p>
+          <Link href="/contact" className="btn-primary inline-flex items-center gap-2 shrink-0">
+            Nous contacter <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </main>
 
       <Footer />

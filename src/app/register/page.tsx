@@ -56,14 +56,7 @@ export default function Register() {
     <div className="min-h-screen" style={{ background: 'var(--black-deep)', color: 'var(--off-white)' }}>
       <Navigation />
 
-      <div className="max-w-4xl mx-auto px-6 md:px-12 pt-28 pb-6">
-        <Link href="/" className="back-link">
-          <ArrowLeft className="w-4 h-4" />
-          Retour
-        </Link>
-      </div>
-
-      <main className="max-w-4xl mx-auto px-6 md:px-12 pb-24">
+      <main className="max-w-4xl mx-auto px-6 md:px-12 pb-24 pt-28">
 
         {/* Header */}
         <div className="mb-14 pt-2">
@@ -125,8 +118,7 @@ export default function Register() {
               <strong style={{ color: 'var(--off-white)' }}>{formData.email}</strong> dès que votre place sera confirmée.
             </p>
             <Link href="/" className="btn-outline inline-flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Retour à l&apos;accueil
+              Accueil
             </Link>
           </div>
         ) : (

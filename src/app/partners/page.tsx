@@ -96,10 +96,6 @@ export default async function Partners() {
       <Navigation />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 py-6">
-        <Link href="/" className="back-link">
-          <ArrowLeft className="w-4 h-4" />
-          Retour
-        </Link>
       </div>
 
       <main className="relative z-10 max-w-5xl mx-auto px-6 pb-24">

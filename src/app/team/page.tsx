@@ -195,10 +195,6 @@ export default async function Team() {
       <Navigation />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-6">
-        <Link href="/" className="back-link">
-          <ArrowLeft className="w-4 h-4" />
-          Retour
-        </Link>
       </div>
 
       <main className="relative z-10 max-w-7xl mx-auto px-6 pb-24">

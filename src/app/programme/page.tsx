@@ -91,23 +91,16 @@ export default async function ProgrammePage() {
     <div className="min-h-screen relative overflow-hidden font-inter">
       <Navigation />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-6">
-        <Link href="/" className="back-link"><ArrowLeft className="w-4 h-4" />Retour</Link>
-      </div>
-
-      <main className="relative z-10 max-w-4xl mx-auto px-6 pb-24">
+      <main className="relative z-10 max-w-4xl mx-auto px-6 pb-24 pt-28">
         <div className="text-center mb-12">
           <ScrollReveal>
-            <p className="page-eyebrow mb-4">
-              <Calendar className="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5" />
-              {dateDisplay}
-            </p>
+            <p className="page-eyebrow mb-4">Programme</p>
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
-            <h1 className="font-display font-light mb-6" style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', lineHeight: 0.93, letterSpacing: '-0.025em', color: 'var(--off-white)' }}>Programme</h1>
+            <h1 className="font-display font-light mb-6" style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', lineHeight: 0.93, letterSpacing: '-0.025em' }}>Programme</h1>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
-            <p className="text-lg md:text-xl text-white/65 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-white/65 max-w-2xl mx-auto leading-relaxed">
               Une journée complète d&apos;idées et de rencontres à {venue}.
             </p>
           </ScrollReveal>
@@ -122,110 +115,48 @@ export default async function ProgrammePage() {
           </div>
         </ScrollReveal>
 
-        {/* Sections */}
-        <div className="space-y-16">
-          {sectionOrder.map((section, sIdx) => {
-            const meta = SECTION_META[section] ?? { color: 'var(--ted-red)', accent: 'rgba(230,43,30,0.15)', icon: '•' };
-            const sectionSessions = grouped[section];
-
-            return (
-              <div key={section}>
-                {/* Section header */}
-                <ScrollReveal delay={sIdx * 0.1}>
-                  <div className="flex items-center gap-4 mb-8">
-                    <div
-                      className="flex items-center gap-2.5 px-4 py-2 rounded-2xl"
-                      style={{ background: meta.accent, border: `1px solid ${meta.color}30` }}
-                    >
-                      <span className="text-base leading-none">{meta.icon}</span>
-                      <span
-                        className="font-label font-bold text-sm tracking-wide"
-                        style={{ color: meta.color }}
-                      >
-                        {section}
-                      </span>
-                    </div>
-                    <div className="flex-1 h-px" style={{ background: `linear-gradient(90deg, ${meta.color}30, transparent)` }} />
+        {sectionOrder.length > 0 && (
+          <div className="relative mb-16">
+            {/* Flou + overlay "bientôt" */}
+            <div style={{ filter: 'blur(6px)', pointerEvents: 'none', userSelect: 'none' }} aria-hidden>
+            <div className="space-y-16">
+            {sectionOrder.map((section) => {
+              const meta = SECTION_META[section] ?? { color: 'var(--ted-red)', accent: 'rgba(230,43,30,0.15)', icon: '•' };
+              return (
+                <div key={section}>
+                  <div className="flex items-center gap-3 mb-6">
+                    <span className="font-bold text-sm tracking-wide" style={{ color: meta.color }}>{meta.icon} {section}</span>
                   </div>
-                </ScrollReveal>
-
-                {/* Timeline */}
-                <section>
-                  <StaggerContainer className="relative" staggerDelay={0.07}>
-                    <div
-                      className="absolute left-[5.5rem] md:left-28 top-0 bottom-0 w-px pointer-events-none"
-                      style={{ background: `linear-gradient(to bottom, transparent, ${meta.color}25, transparent)` }}
-                    />
-
-                    {sectionSessions.map((slot) => (
-                      <StaggerItem key={slot.id}>
-                        <div className="relative flex gap-4 md:gap-8 mb-5 last:mb-0">
-                          <div className="shrink-0 w-20 md:w-24 pt-4 text-right">
-                            <span
-                              className="font-mono text-sm md:text-base font-semibold tabular-nums"
-                              style={{ color: `${meta.color}cc` }}
-                            >
-                              {slot.time}
-                            </span>
-                          </div>
-                          <div className="relative shrink-0 flex items-start pt-[1.1rem]">
-                            <div
-                              className="w-3 h-3 rounded-full border-2 bg-[#070706]"
-                              style={{ borderColor: `${meta.color}60`, boxShadow: `0 0 8px ${meta.color}40` }}
-                            />
-                          </div>
-                          <div className={`flex-1 nuclear-card rounded-2xl border p-5 ${slotAccent[slot.type]}`}>
-                            <div className="flex items-start gap-3">
-                              <span className={`shrink-0 mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center ${slotIconBg[slot.type]}`}>
-                                <SlotIcon type={slot.type} />
-                              </span>
-                              <div className="flex-1 min-w-0">
-                                <h2 className="font-semibold text-white text-base md:text-lg leading-snug">{slot.title}</h2>
-                                {slot.description && (
-                                  <p className="text-white/55 text-sm mt-1 leading-relaxed">{slot.description}</p>
-                                )}
-                                {slot.speaker_count > 0 && slot.type === 'session' && (
-                                  <div className="mt-1">
-                                    {Array.from({ length: slot.speaker_count }).map((_, si) => (
-                                      <SpeakerSlot key={si} index={si} />
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                              {slot.type === 'session' && slot.speaker_count > 0 && (
-                                <span
-                                  className="shrink-0 ml-auto text-[0.6rem] font-semibold uppercase tracking-[0.18em] border rounded-full px-2.5 py-1 hidden sm:inline-flex"
-                                  style={{ color: `${meta.color}b0`, borderColor: `${meta.color}25` }}
-                                >
-                                  {slot.speaker_count} speakers
-                                </span>
-                              )}
+                  <div className="space-y-3">
+                    {grouped[section].map((slot) => (
+                      <div key={slot.id} className={`border rounded-lg p-4 flex gap-4 items-start ${slotAccent[slot.type]}`}>
+                          <span className={`shrink-0 w-8 h-8 rounded-md flex items-center justify-center ${slotIconBg[slot.type]}`}>
+                            <SlotIcon type={slot.type} />
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-baseline gap-3 flex-wrap">
+                              <span className="text-xs font-mono" style={{ color: 'var(--grey-500)' }}>{slot.time}</span>
+                              <span className="font-medium text-white">{slot.title}</span>
                             </div>
+                            {slot.description && <p className="text-sm mt-1" style={{ color: 'var(--grey-400)' }}>{slot.description}</p>}
                           </div>
-                        </div>
-                      </StaggerItem>
+                      </div>
                     ))}
-                  </StaggerContainer>
-                </section>
+                </div>
+                </div>
+              );
+            })}
+            </div>
+            </div>
+            {/* Overlay texte "bientôt" */}
+            <div className="absolute inset-0 flex items-center justify-center" style={{ pointerEvents: 'none' }}>
+              <div className="text-center px-6 py-4" style={{ background: 'rgba(0,0,0,0.5)', borderRadius: '8px', backdropFilter: 'blur(2px)' }}>
+                <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: 'var(--ted-red)' }}>À venir</p>
+                <p className="text-white font-medium">Programme révélé en janvier 2027</p>
               </div>
-            );
-          })}
-        </div>
-
-        <ScrollReveal delay={0.1}>
-          <div className="mt-14 nuclear-card rounded-2xl border border-white/8 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5 text-white/40" />
             </div>
-            <div>
-              <p className="text-white font-semibold text-sm">{venue}</p>
-              <p className="text-white/45 text-sm mt-0.5">Forum Entreprise dès 08:00 · TEDx dès 09:00</p>
-            </div>
-            <Link href="/practical-info" className="sm:ml-auto text-[var(--ted-red)] text-sm font-medium hover:text-[#ff3d2e] transition-colors flex items-center gap-1 shrink-0">
-              Lieu & accès <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
-            </Link>
           </div>
-        </ScrollReveal>
+        )}
 
         <ScrollReveal delay={0.15}>
           <div className="mt-14 text-center">
