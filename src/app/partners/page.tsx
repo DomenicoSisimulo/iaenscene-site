@@ -79,12 +79,11 @@ const partnershipTiers = [
 async function getPartners(): Promise<Partner[]> {
   try {
     const { createClient } = await import('@/lib/supabase/server');
+    const { withTimeout } = await import('@/lib/withTimeout');
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('partners')
-      .select('*')
-      .eq('is_published', true)
-      .order('display_order');
+    const { data } = await withTimeout(
+      supabase.from('partners').select('*').eq('is_published', true).order('display_order')
+    );
     return data ?? [];
   } catch {
     return [];

@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import { ArrowLeft, Clock, Calendar, MapPin, Coffee, Mic, Music, Briefcase } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/MotionElements';
 import { createClient } from '@/lib/supabase/server';
+import { withTimeout } from '@/lib/withTimeout';
 import type { ProgrammeSession } from '@/types/database';
 
 export const revalidate = 60;
@@ -11,7 +12,9 @@ export const revalidate = 60;
 async function getSettings(): Promise<Record<string, string>> {
   try {
     const supabase = await createClient();
-    const { data } = await supabase.from('site_settings').select('key, value').in('key', ['event_date_display', 'event_venue']);
+    const { data } = await withTimeout(
+      supabase.from('site_settings').select('key, value').in('key', ['event_date_display', 'event_venue'])
+    );
     return Object.fromEntries((data ?? []).map(s => [s.key, s.value ?? '']));
   } catch { return {}; }
 }
@@ -19,12 +22,9 @@ async function getSettings(): Promise<Record<string, string>> {
 async function getSessions(): Promise<ProgrammeSession[]> {
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('programme_sessions')
-      .select('*')
-      .eq('is_published', true)
-      .order('display_order')
-      .order('time');
+    const { data } = await withTimeout(
+      supabase.from('programme_sessions').select('*').eq('is_published', true).order('display_order').order('time')
+    );
     if (data && data.length > 0) return data;
   } catch { /* fall through */ }
   return [];

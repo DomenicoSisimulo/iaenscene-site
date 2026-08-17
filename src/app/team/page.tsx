@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { ArrowLeft } from 'lucide-react';
 import { ScrollReveal } from '@/components/MotionElements';
 import { createClient } from '@/lib/supabase/server';
+import { withTimeout } from '@/lib/withTimeout';
 
 type Person = {
   name: string;
@@ -170,13 +171,13 @@ function PoleColumn({ pole }: { pole: Pole }) {
 
 export default async function Team() {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('team_members')
-    .select('id, name, role, school, pole, image_url, display_order, is_published')
-    .eq('is_published', true)
-    .order('display_order');
-
-  const rows: TeamMemberRow[] = (!error && data && data.length > 0) ? data : [];
+  let rows: TeamMemberRow[] = [];
+  try {
+    const { data, error } = await withTimeout(
+      supabase.from('team_members').select('id, name, role, school, pole, image_url, display_order, is_published').eq('is_published', true).order('display_order')
+    );
+    rows = (!error && data && data.length > 0) ? data : [];
+  } catch { rows = []; }
   const { leader, poles, activeMembers } = mapRowsToOrgChart(rows);
 
   if (!leader && poles.length === 0) {

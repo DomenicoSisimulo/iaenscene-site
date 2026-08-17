@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ScrollReveal } from '@/components/MotionElements';
 import { createClient } from '@/lib/supabase/server';
+import { withTimeout } from '@/lib/withTimeout';
 import type { FaqItem } from '@/types/database';
 import FaqAccordion from './FaqAccordion';
 
@@ -23,12 +24,9 @@ const FALLBACK_FAQS: Omit<FaqItem, 'id' | 'created_at' | 'updated_at'>[] = [
 async function getFaqs(): Promise<FaqItem[]> {
   try {
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('faq_items')
-      .select('*')
-      .eq('is_published', true)
-      .order('display_order')
-      .order('created_at');
+    const { data } = await withTimeout(
+      supabase.from('faq_items').select('*').eq('is_published', true).order('display_order').order('created_at')
+    );
     if (data && data.length > 0) return data;
   } catch { /* fall through */ }
   return FALLBACK_FAQS.map((f, i) => ({ ...f, id: String(i), created_at: '', updated_at: '' }));

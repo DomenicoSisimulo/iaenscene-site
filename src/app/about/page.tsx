@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/MotionElements';
 import { createClient } from '@/lib/supabase/server';
+import { withTimeout } from '@/lib/withTimeout';
 
 export const revalidate = 60;
 
@@ -12,7 +13,7 @@ const DEFAULT_ABOUT_TEXT = 'TEDx IMT Paris est un événement TEDx organisé de 
 async function getAboutText(): Promise<string> {
   try {
     const supabase = await createClient();
-    const { data } = await supabase.from('site_settings').select('value').eq('key', 'about_text').single();
+    const { data } = await withTimeout(supabase.from('site_settings').select('value').eq('key', 'about_text').single());
     return data?.value || DEFAULT_ABOUT_TEXT;
   } catch { return DEFAULT_ABOUT_TEXT; }
 }

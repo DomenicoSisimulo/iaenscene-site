@@ -17,12 +17,11 @@ const speakerDirections = [
 async function getSpeakers(): Promise<Speaker[]> {
   try {
     const { createClient } = await import('@/lib/supabase/server');
+    const { withTimeout } = await import('@/lib/withTimeout');
     const supabase = await createClient();
-    const { data } = await supabase
-      .from('speakers')
-      .select('*')
-      .eq('is_published', true)
-      .order('display_order');
+    const { data } = await withTimeout(
+      supabase.from('speakers').select('*').eq('is_published', true).order('display_order')
+    );
     return data ?? [];
   } catch {
     return [];
