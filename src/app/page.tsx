@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { query } from '@/lib/db';
 import Footer from '@/components/Footer';
 import HomeClient from './HomeClient';
 import type { Speaker } from '@/types/database';
@@ -6,21 +6,15 @@ import type { Speaker } from '@/types/database';
 export const revalidate = 60;
 
 const FALLBACK = { settings: {}, speakers: [] as Speaker[] };
-const timeout = (ms: number) => new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms));
 
 async function getPageData(): Promise<{ settings: Record<string, string>; speakers: Speaker[] }> {
   try {
-    const supabase = await createClient();
-    const result = await Promise.race([
-      Promise.all([
-        supabase.from('site_settings').select('key, value'),
-        supabase.from('speakers').select('*').eq('is_published', true).order('display_order').limit(4),
-      ]),
-      timeout(3000),
+    const [settingsRows, speakersRows] = await Promise.all([
+      query<{ key: string; value: string }>(`SELECT key, value FROM site_settings`),
+      query<Speaker>(`SELECT * FROM speakers WHERE is_published = true ORDER BY display_order LIMIT 4`),
     ]);
-    const [{ data: settingsData }, { data: speakersData }] = result;
-    const settings = Object.fromEntries((settingsData ?? []).map(s => [s.key, s.value ?? '']));
-    return { settings, speakers: speakersData ?? [] };
+    const settings = Object.fromEntries(settingsRows.map(s => [s.key, s.value ?? '']));
+    return { settings, speakers: speakersRows };
   } catch {
     return FALLBACK;
   }

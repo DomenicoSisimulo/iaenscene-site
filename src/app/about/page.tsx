@@ -3,8 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/MotionElements';
-import { createClient } from '@/lib/supabase/server';
-import { withTimeout } from '@/lib/withTimeout';
+import { query } from '@/lib/db';
 
 export const revalidate = 60;
 
@@ -12,9 +11,10 @@ const DEFAULT_ABOUT_TEXT = 'TEDx IMT Paris est un événement TEDx organisé de 
 
 async function getAboutText(): Promise<string> {
   try {
-    const supabase = await createClient();
-    const { data } = await withTimeout(supabase.from('site_settings').select('value').eq('key', 'about_text').single());
-    return data?.value || DEFAULT_ABOUT_TEXT;
+    const rows = await query<{ value: string }>(
+      `SELECT value FROM site_settings WHERE key = 'about_text' LIMIT 1`
+    );
+    return rows[0]?.value || DEFAULT_ABOUT_TEXT;
   } catch { return DEFAULT_ABOUT_TEXT; }
 }
 

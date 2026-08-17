@@ -3,29 +3,26 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ArrowLeft, Clock, Calendar, MapPin, Coffee, Mic, Music, Briefcase } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/MotionElements';
-import { createClient } from '@/lib/supabase/server';
-import { withTimeout } from '@/lib/withTimeout';
+import { query } from '@/lib/db';
 import type { ProgrammeSession } from '@/types/database';
 
 export const revalidate = 60;
 
 async function getSettings(): Promise<Record<string, string>> {
   try {
-    const supabase = await createClient();
-    const { data } = await withTimeout(
-      supabase.from('site_settings').select('key, value').in('key', ['event_date_display', 'event_venue'])
+    const rows = await query<{ key: string; value: string }>(
+      `SELECT key, value FROM site_settings WHERE key IN ('event_date_display', 'event_venue')`
     );
-    return Object.fromEntries((data ?? []).map(s => [s.key, s.value ?? '']));
+    return Object.fromEntries(rows.map(s => [s.key, s.value ?? '']));
   } catch { return {}; }
 }
 
 async function getSessions(): Promise<ProgrammeSession[]> {
   try {
-    const supabase = await createClient();
-    const { data } = await withTimeout(
-      supabase.from('programme_sessions').select('*').eq('is_published', true).order('display_order').order('time')
+    const rows = await query<ProgrammeSession>(
+      `SELECT * FROM programme_sessions WHERE is_published = true ORDER BY display_order, time`
     );
-    if (data && data.length > 0) return data;
+    if (rows.length > 0) return rows;
   } catch { /* fall through */ }
   return [];
 }
