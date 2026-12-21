@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Fond sombre -->
+  <rect width="32" height="32" fill="#141110"/>
+  <!-- Rideau gauche -->
+  <path d="M0 0 L14 0 Q10 9 12 32 L0 32 Z" fill="#8E1B1B"/>
+  <!-- Rideau droit -->
+  <path d="M32 0 L18 0 Q22 9 20 32 L32 32 Z" fill="#8E1B1B"/>
+  <!-- Liseré doré en haut (valance) -->
+  <rect x="0" y="0" width="32" height="3.5" fill="#B8924A"/>
+  <!-- Reflet subtil sur rideau gauche -->
+  <path d="M2 4 L8 4 Q6 11 7 22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+</svg>
