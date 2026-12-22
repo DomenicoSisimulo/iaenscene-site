@@ -1,26 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import EmailForm from './EmailForm';
+import Nav from '../Nav';
 
 export const metadata: Metadata = {
-  title: 'Hackathon IA — Journée de l\'IA et de l\'innovation · 1er mars 2027',
+  title: 'Hackathon IA · Journée de l\'IA et de l\'innovation · 1er mars 2027',
   description: 'Rejoins le hackathon IA du 1er mars 2027 au Théâtre de Paris. Prototyper en équipe, pitcher devant un jury d\'experts, et te faire repérer par Orange pour son Graduate Program.',
 };
 
 export default function HackathonPage() {
   return (
     <>
-      {/* NAV simple */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(246,241,233,0.97)', backdropFilter: 'blur(8px)', borderBottom: '1px solid rgba(20,17,16,0.1)', padding: '0.875rem 0' }}>
-        <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Link href="/" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 700, fontSize: '0.9rem', color: '#141110', textDecoration: 'none' }}>
-            Journée de l&rsquo;IA et de l&rsquo;innovation
-          </Link>
-          <Link href="/#contact" style={{ background: '#141110', color: '#F6F1E9', padding: '0.5rem 1.125rem', fontSize: '0.8125rem', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
-            Participer
-          </Link>
-        </div>
-      </nav>
+      <Nav actif="hackathon" action={<a href="#inscription" className="btn btn-fill barre-action">Participer</a>} />
 
       <main style={{ background: '#F6F1E9', color: '#141110', fontFamily: 'Inter, system-ui, sans-serif', paddingTop: '5rem' }}>
 
@@ -63,7 +54,7 @@ export default function HackathonPage() {
                 {
                   num: '02',
                   title: 'Se faire repérer par Orange',
-                  desc: 'Orange est présent tout au long de la journée pour identifier les meilleurs talents IA pour son Graduate Program. Pas d\'entretien formel — juste ton travail.',
+                  desc: 'Orange est présent tout au long de la journée pour identifier les meilleurs talents IA pour son Graduate Program. Pas d\'entretien formel : juste ton travail.',
                 },
                 {
                   num: '03',
@@ -93,7 +84,7 @@ export default function HackathonPage() {
                   Orange cherche ses futurs talents IA
                 </h2>
                 <p style={{ fontSize: '0.9375rem', color: '#5A534A', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                  Orange est là pour détecter les meilleurs profils IA directement pendant le hackathon. Pas de CV, pas d&rsquo;entretien formel — ton prototype et ta façon de travailler parlent pour toi.
+                  Orange est là pour détecter les meilleurs profils IA directement pendant le hackathon. Pas de CV, pas d&rsquo;entretien formel. Ton prototype et ta façon de travailler parlent pour toi.
                 </p>
                 <p style={{ fontSize: '0.9375rem', color: '#5A534A', lineHeight: 1.7 }}>
                   Les talents repérés pourront être contactés pour le <strong style={{ color: '#141110' }}>Graduate Program d&rsquo;Orange</strong>, une voie d&rsquo;entrée directe dans les équipes innovation et IA du groupe.
@@ -117,7 +108,7 @@ export default function HackathonPage() {
                 </div>
                 <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(20,17,16,0.08)' }}>
                   <p style={{ fontSize: '0.8rem', color: '#A09888' }}>
-                    Didier Gaultier, Head of Innovation & AI, Orange — présent toute la journée.
+                    Didier Gaultier, Head of Innovation & AI, Orange, présent toute la journée.
                   </p>
                 </div>
               </div>
@@ -136,9 +127,9 @@ export default function HackathonPage() {
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
               {[
-                { time: '9h30 — 13h00', title: 'Prototypage', desc: 'Équipes de 3 à 5. Tu choisis ton équipe ou tu rejoins une équipe déjà constituée. Un défi IA à résoudre, un prototype à construire en 3h30. Experts techniques disponibles en option.' },
-                { time: '14h00 — 15h00', title: 'Coaching pitch', desc: 'Les experts d\'Orange et des autres entreprises challengent les équipes finalistes : structure, impact, clarté du propos. Un moment clé pour être prêt pour la scène.' },
-                { time: '17h00 — 18h30', title: 'Finale sur grande scène', desc: 'Les meilleures équipes pitchent devant la salle entière. Délibération du jury, démonstrations, remise des prix. C\'est là que les recruteurs regardent.' },
+                { time: '9h30 à 13h00', title: 'Prototypage', desc: 'Équipes de 3 à 5. Tu choisis ton équipe ou tu rejoins une équipe déjà constituée. Un défi IA à résoudre, un prototype à construire en 3h30. Experts techniques disponibles en option.' },
+                { time: '14h00 à 15h00', title: 'Coaching pitch', desc: 'Les experts d\'Orange et des autres entreprises challengent les équipes finalistes : structure, impact, clarté du propos. Un moment clé pour être prêt pour la scène.' },
+                { time: '17h00 à 18h30', title: 'Finale sur grande scène', desc: 'Les meilleures équipes pitchent devant la salle entière. Délibération du jury, démonstrations, remise des prix. C\'est là que les recruteurs regardent.' },
               ].map(({ time, title, desc }, i) => (
                 <div key={i} style={{ display: 'grid', gridTemplateColumns: '10rem 1fr', gap: '2rem', padding: '1.5rem 0', borderTop: '1px solid rgba(20,17,16,0.08)', alignItems: 'start' }}>
                   <div>
@@ -166,14 +157,14 @@ export default function HackathonPage() {
                   Élèves ingénieurs, le hackathon est pour toi
                 </h2>
                 <p style={{ fontSize: '0.9375rem', color: '#5A534A', lineHeight: 1.7 }}>
-                  Tu es étudiant dans une école du réseau des Mines et des Télécoms ou d&rsquo;IP Paris, en cycle ingénieur ou master. Tu n&rsquo;as pas besoin d&rsquo;être expert IA — tu as besoin d&rsquo;un vrai problème à résoudre et d&rsquo;une équipe pour le faire.
+                  Tu es étudiant dans une école du réseau des Mines et des Télécoms ou d&rsquo;IP Paris, en cycle ingénieur ou master. Tu n&rsquo;as pas besoin d&rsquo;être expert IA : tu as besoin d&rsquo;un vrai problème à résoudre et d&rsquo;une équipe pour le faire.
                 </p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {[
                   ['Écoles', 'IMT Atlantique, Télécom Paris, Télécom SudParis, Mines Saint-Étienne, IMT Mines Alès, IMT Mines Albi, IMT Nord Europe, et les écoles d\'IP Paris'],
                   ['Niveau', 'Bac+3 à Bac+5 (3A, 4A, 5A ingénieur, master)'],
-                  ['Équipes', '3 à 5 personnes — tu peux venir seul et rejoindre une équipe sur place'],
+                  ['Équipes', '3 à 5 personnes. Tu peux venir seul et rejoindre une équipe sur place'],
                   ['Prérequis', 'Aucun niveau IA imposé. Curiosité et envie de construire quelque chose en une journée'],
                 ].map(([label, val]) => (
                   <div key={label} style={{ display: 'flex', gap: '1.5rem', fontSize: '0.9rem', borderTop: '1px solid rgba(20,17,16,0.08)', paddingTop: '1rem' }}>

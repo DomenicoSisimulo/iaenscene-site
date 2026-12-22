@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SchoolTicker from './SchoolTicker';
 import Cadrage from './Cadrage';
+import Nav from './Nav';
 
 type Taille = [number, number];
 type Zone = [number, number, number, number];
@@ -16,8 +17,17 @@ const TAILLE_SALLE: Taille = [5760, 3840];
 const INTERVENANTS = [
   { nom: 'Didier Gaultier', fonction: 'Head of Innovation & AI, Orange', photo: '/didier-gaultier.jpg' },
 ];
-// Panneau affiché à côté des intervenants. Mettre '' quand le plateau est complet.
-const SUITE_DU_PLATEAU = 'Les autres intervenants seront annoncés en janvier';
+// Fauteuil éteint, à côté des intervenants. Mettre '' quand tout le monde est annoncé.
+const A_ANNONCER = 'D’autres intervenants annoncés en janvier';
+
+// Programme. « rideau » = temps fort, sur un morceau du rideau rouge de salle.jpg ; les autres sont les pauses entre deux actes.
+const PROGRAMME: { heure: string; nom: string; detail: string; note?: string; rideau?: Zone }[] = [
+  { heure: '9h30 à 13h00', nom: 'Acte I', detail: 'Le hackathon, avec les Coulisses B2B en parallèle', note: 'Lever de rideau à 9h30 : accueil et ouverture', rideau: [60, 1690, 1200, 700] },
+  { heure: '13h00 à 14h00', nom: 'Entracte', detail: 'Déjeuner' },
+  { heure: '14h00 à 15h00', nom: 'Coaching', detail: 'Des finalistes' },
+  { heure: '15h00 à 17h00', nom: 'Acte II', detail: 'La table ronde sur la grande scène', rideau: [60, 1700, 640, 800] },
+  { heure: '17h00 à 18h30', nom: 'Rappel', detail: 'Finale du hackathon et remise des prix', rideau: [700, 1690, 540, 700] },
+];
 
 // « offre » doit rester identique aux options du champ « Format visé » du formulaire.
 const PACKS: {
@@ -74,17 +84,10 @@ export default function Home() {
 
   return (
     <>
-      {/* NAV */}
-      <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(246,241,233,0.97)', backdropFilter: 'blur(8px)', borderBottom: '1px solid rgba(20,17,16,0.1)', padding: '0.875rem 0' }}>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-          <span style={{ fontWeight: 700, fontSize: 'clamp(0.8125rem, 2vw, 0.9375rem)', letterSpacing: '-0.01em', fontFamily: "'Playfair Display', Georgia, serif", flexShrink: 0 }}>
-            Journée de l&rsquo;IA et de l&rsquo;innovation
-          </span>
-          <button className="btn btn-fill" onClick={() => goContact()} style={{ padding: '0.5rem 1.125rem', fontSize: '0.8125rem', flexShrink: 0 }}>
-            Recevoir l&rsquo;offre
-          </button>
-        </div>
-      </nav>
+      <Nav
+        actif="journee"
+        action={<button className="btn btn-fill barre-action" onClick={() => goContact()}>Recevoir l&rsquo;offre</button>}
+      />
 
       {/* HERO */}
       <section style={{ position: 'relative', minHeight: '100dvh', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingTop: '5rem', overflow: 'hidden' }}>
@@ -130,6 +133,7 @@ export default function Home() {
               label: 'Acte I · Le matin',
               title: 'Le hackathon',
               text: "Des équipes d'élèves ingénieurs construisent un prototype en trois heures et demie. Vos experts les coachent et siègent au jury.",
+              lien: { href: '/hackathon', texte: 'Élève ingénieur ? Le hackathon est ouvert à ton école.' },
             },
             {
               img: '/foyer.jpg',
@@ -145,7 +149,7 @@ export default function Home() {
               title: 'La table ronde',
               text: "Un débat sur l'IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d'autres intervenants annoncés en janvier.",
             },
-          ].map(({ img, alt, label, title, text }) => (
+          ].map(({ img, alt, label, title, text, lien }) => (
             <div key={title} className="card-hover" style={{ borderTop: '2px solid var(--gold)' }}>
               <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
                 <Image src={img} alt={alt} fill sizes="(max-width:640px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized loading="lazy" />
@@ -154,50 +158,32 @@ export default function Home() {
                 <p className="label" style={{ marginBottom: '0.75rem' }}>{label}</p>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>{title}</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', lineHeight: 1.65 }}>{text}</p>
+                {lien && <Link href={lien.href} className="lien-etudiant">{lien.texte}</Link>}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* LIEN HACKATHON */}
-      <div style={{ background: 'var(--bg-dark)', padding: '1.25rem 0' }}>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-          <p style={{ fontSize: '0.875rem', color: 'rgba(246,241,233,0.65)' }}>
-            Élève ingénieur ? Le hackathon est ouvert à ton école.
-          </p>
-          <a href="/hackathon" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#B8924A', letterSpacing: '0.03em', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
-            Page hackathon étudiants &nbsp;→
-          </a>
-        </div>
-      </div>
-
       {/* PROGRAMME */}
-      <section style={{ background: '#fff', padding: 'clamp(2.5rem, 5vw, 4rem) 0' }}>
-        <div className="wrap">
-          <p className="label" style={{ marginBottom: '2rem' }}>Programme</p>
-          <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-            <table style={{ borderCollapse: 'collapse', minWidth: '400px', maxWidth: '640px' }}>
-              <tbody>
-                {[
-                  ['9h30', 'Lever de rideau : accueil et ouverture du hackathon'],
-                  ['9h30 à 13h00', 'Acte I : hackathon, avec les Coulisses B2B en parallèle', true],
-                  ['13h00 à 14h00', 'Entracte : déjeuner'],
-                  ['14h00 à 15h00', 'Coaching des finalistes'],
-                  ['15h00 à 17h00', 'Acte II : table ronde sur la grande scène', true],
-                  ['17h00 à 18h30', 'Rappel : finale du hackathon et remise des prix', true],
-                ].map(([t, l, h], i) => (
-                  <tr key={i} style={{ borderTop: '1px solid var(--border)' }}>
-                    <td style={{ padding: '0.9rem 1.5rem 0.9rem 0', fontSize: '0.8rem', color: h ? 'var(--accent)' : 'var(--ink-faint)', fontWeight: 600, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{t as string}</td>
-                    <td style={{ padding: '0.9rem 0', fontSize: '0.9375rem', color: h ? 'var(--ink)' : 'var(--ink-muted)', fontWeight: h ? 600 : 400 }}>{l as string}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={{ marginTop: '1.5rem', fontSize: '0.8125rem', color: 'var(--ink-faint)', borderLeft: '2px solid var(--gold)', paddingLeft: '1rem' }}>
-            Le soir, au même endroit : TEDxIMT Paris, événement indépendant, billetterie séparée.{' '}
-            <a href="https://tedximtparis.com" style={{ color: 'var(--accent)' }}>tedximtparis.com</a>
+      <section className="programme">
+        <div className="wrap wrap-large">
+          <h2>Programme</h2>
+          <ol className="frise">
+            {PROGRAMME.map(({ heure, nom, detail, note, rideau }) => (
+              <li key={nom} className={rideau ? 'temps temps-acte' : 'temps'}>
+                {rideau && <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={rideau} />}
+                <p className="temps-heure">{heure}</p>
+                {note && <p className="temps-note">{note}</p>}
+                <h3>{nom}</h3>
+                <p className="temps-detail">{detail}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="soir">
+            <strong>Le soir, au même endroit</strong>
+            <span>TEDxIMT Paris, événement indépendant, billetterie séparée.</span>
+            <a href="https://tedximtparis.com">tedximtparis.com</a>
           </p>
         </div>
       </section>
@@ -223,12 +209,16 @@ export default function Home() {
                 <p>{fonction}</p>
               </li>
             ))}
-            {SUITE_DU_PLATEAU && (
-              <li className="plateau-suite">
-                <Cadrage src="/salle-variante.jpg" taille={[1280, 720]} zone={[330, 60, 620, 600]} />
-                <p>{SUITE_DU_PLATEAU}</p>
+            {A_ANNONCER && (
+              <li className="siege siege-eteint">
+                <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4270, 3050, 290, 560]} />
+                <p>{A_ANNONCER}</p>
               </li>
             )}
+            <li className="siege">
+              <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4610, 3110, 290, 560]} />
+              <p>Ce siège est à prendre</p>
+            </li>
           </ul>
         </div>
       </section>
