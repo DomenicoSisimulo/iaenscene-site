@@ -99,7 +99,7 @@ export default function Contact() {
             Nous écrire
           </h1>
           <p className="text-base leading-relaxed" style={{ color: 'var(--grey-400)', maxWidth: '38rem' }}>
-            Partenariats, bénévolat, candidature speaker, presse — nous répondons sous 24 h.
+            Partenariats, bénévolat, candidature speaker, presse. Nous répondons sous 24 h.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export default function Contact() {
                   Message envoyé
                 </p>
                 <p className="text-sm mb-8" style={{ color: 'var(--grey-400)' }}>
-                  Merci — nous revenons vers vous sous 24 h.
+                  Merci, nous revenons vers vous sous 24 h.
                 </p>
                 <button
                   type="button"

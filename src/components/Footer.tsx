@@ -9,7 +9,6 @@ const navLinks = [
   { label: 'Accueil', href: '/' },
   { label: 'Conférenciers', href: '/speakers' },
   { label: 'Programme', href: '/programme' },
-  { label: 'Partenaires', href: '/partners' },
   { label: 'Équipe', href: '/team' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Inscription', href: '/register' },
@@ -72,33 +71,8 @@ export default function Footer() {
               unoptimized
             />
             <p className="text-sm leading-relaxed" style={{ color: 'var(--grey-500)', maxWidth: '22rem' }}>
-              Un événement TEDx porté par des étudiants des écoles IMT, réunissant penseurs, ingénieurs et artistes à Paris.
+              Un événement TEDx organisé de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.
             </p>
-            <div
-              className="self-start px-3 py-1"
-              style={{
-                border: '1px solid rgba(230,43,30,0.3)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}
-            >
-              <span className="w-1.5 h-1.5 shrink-0" style={{ background: 'var(--ted-red)', borderRadius: '50%' }} />
-              <span className="font-label text-[0.6rem] tracking-[0.2em] uppercase" style={{ color: 'var(--ted-red)' }}>
-                Événement TEDx officiel
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="eyebrow" style={{ fontSize: '0.55rem', color: 'var(--grey-600)' }}>En partenariat avec</span>
-              <Image
-                src="https://eulist.university/wp-content/themes/eulist/images/logo-new.png"
-                alt="EULiST"
-                width={70}
-                height={30}
-                className="w-auto h-4 opacity-60"
-                unoptimized
-              />
-            </div>
           </div>
 
           {/* Colonne 2 — Navigation */}
@@ -178,7 +152,7 @@ export default function Footer() {
                 © {new Date().getFullYear()} TEDx IMT Paris
               </span>
               <span className="text-xs italic" style={{ color: 'var(--grey-700)' }}>
-                Événement indépendant sous licence TED Conferences LLC
+                This independent TEDx event is operated under license from TED. Cet événement TEDx indépendant est organisé sous licence de TED.
               </span>
             </div>
             <div className="flex items-center gap-5">

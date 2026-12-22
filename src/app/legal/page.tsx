@@ -44,18 +44,7 @@ export default function LegalNotices() {
                     Organisation
                   </dt>
                   <dd className="text-base leading-relaxed">
-                    TEDx IMT Paris — student association operating under the authority of{' '}
-                    <strong className="text-white">IMT Atlantique</strong>, a French public higher education
-                    and research institution (Grande École).
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-white/45 mb-1">
-                    Legal form
-                  </dt>
-                  <dd className="text-base leading-relaxed">
-                    Student association affiliated with IMT Atlantique, a public institution of a scientific,
-                    cultural, and professional nature (EPSCP) under French law.
+                    Union des élèves de l&apos;IMT, association loi 1901
                   </dd>
                 </div>
                 <div>
@@ -63,8 +52,7 @@ export default function LegalNotices() {
                     Registered address
                   </dt>
                   <dd className="text-base leading-relaxed">
-                    IMT Atlantique — Campus de Paris<br />
-                    75013 Paris, France
+                    19 place Marguerite Perey, 91120 Palaiseau
                   </dd>
                 </div>
                 <div>
@@ -73,10 +61,10 @@ export default function LegalNotices() {
                   </dt>
                   <dd className="text-base">
                     <a
-                      href="mailto:tedximtparis@gmail.com"
+                      href="mailto:contact@tedximtparis.com"
                       className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                     >
-                      tedximtparis@gmail.com
+                      contact@tedximtparis.com
                     </a>
                   </dd>
                 </div>
@@ -85,7 +73,7 @@ export default function LegalNotices() {
                     Publication director
                   </dt>
                   <dd className="text-base leading-relaxed">
-                    The president of the TEDx IMT Paris student association.
+                    Théo Pereira De Araujo, Président de l&apos;Union des élèves de l&apos;IMT
                   </dd>
                 </div>
               </dl>
@@ -154,13 +142,13 @@ export default function LegalNotices() {
               </h2>
               <div className="space-y-4 text-white/80 leading-relaxed">
                 <p>
-                  TEDx IMT Paris is an independently organized TEDx event, operated under a license granted
+                  TEDxIMT Paris is an independently organized TEDx event, operated under a license granted
                   by <strong className="text-white">TED Conferences LLC</strong>, a Delaware limited
                   liability company headquartered in New York, USA.
                 </p>
                 <p>
                   The TEDx program allows communities around the world to host their own local TED-like
-                  events. In organizing TEDx IMT Paris, we follow all rules and guidelines set by TED
+                  events. In organizing TEDxIMT Paris, we follow all rules and guidelines set by TED
                   Conferences LLC to ensure the event meets TED's standards for quality and intellectual
                   integrity.
                 </p>
@@ -199,13 +187,13 @@ export default function LegalNotices() {
               <div className="space-y-4 text-white/80 leading-relaxed">
                 <p>
                   All content on this website — including but not limited to texts, photographs, graphics,
-                  logos, and the overall design — is the exclusive property of the TEDx IMT Paris organizing
+                  logos, and the overall design — is the exclusive property of the TEDxIMT Paris organizing
                   team, unless otherwise stated.
                 </p>
                 <p>
                   Any reproduction, distribution, modification, adaptation, retransmission, or publication
                   of any of these elements, even partially, without the express written consent of the
-                  TEDx IMT Paris team and, where applicable, TED Conferences LLC, is strictly prohibited.
+                  TEDxIMT Paris team and, where applicable, TED Conferences LLC, is strictly prohibited.
                 </p>
                 <p>
                   Any unauthorized use may constitute an infringement punishable under French intellectual
@@ -223,12 +211,12 @@ export default function LegalNotices() {
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Disclaimer</h2>
               <div className="space-y-4 text-white/80 leading-relaxed">
                 <p>
-                  TEDx IMT Paris endeavors to ensure that the information provided on this website is
+                  TEDxIMT Paris endeavors to ensure that the information provided on this website is
                   accurate and up to date. However, we make no warranty as to the accuracy, completeness,
                   or timeliness of the information published.
                 </p>
                 <p>
-                  External links are provided for convenience only. TEDx IMT Paris has no control over
+                  External links are provided for convenience only. TEDxIMT Paris has no control over
                   the content of external websites and accepts no liability in connection with their use.
                 </p>
               </div>
@@ -240,12 +228,12 @@ export default function LegalNotices() {
         <ScrollReveal>
           <div className="text-center">
             <p className="text-white/35 text-sm">
-              Last updated: June 2026 — For any question, contact us at{' '}
+              Last updated: December 2026 — For any question, contact us at{' '}
               <a
-                href="mailto:tedximtparis@gmail.com"
+                href="mailto:contact@tedximtparis.com"
                 className="text-[#e62b1e] hover:text-white transition-colors duration-200"
               >
-                tedximtparis@gmail.com
+                contact@tedximtparis.com
               </a>
             </p>
             <div className="mt-6 flex flex-wrap gap-4 justify-center text-sm text-white/45">

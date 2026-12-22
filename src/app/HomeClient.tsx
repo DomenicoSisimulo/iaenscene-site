@@ -62,17 +62,18 @@ export default function HomeClient({ settings, speakers }: Props) {
 
       {/* ── 1. HERO ── */}
       <section className="relative overflow-hidden" style={{ minHeight: '80dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        {/* Background photos */}
+        {/* Background photo */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
-          <div
-            className="absolute inset-y-0 left-0 w-1/2 bg-cover bg-center"
-            style={{ backgroundImage: 'url(https://i.imgur.com/m8Y6ao9.png)' }}
+          <Image
+            src="https://i.imgur.com/qLDPwV2.png"
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-center"
+            unoptimized
           />
-          <div
-            className="absolute inset-y-0 right-0 w-1/2 bg-cover bg-center"
-            style={{ backgroundImage: 'url(https://i.imgur.com/jWYW67W.jpeg)' }}
-          />
-          {/* Overlay noir 30% — comme Montmartre */}
           <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.50)' }} />
           <div
             className="absolute bottom-0 left-0 right-0"
@@ -153,6 +154,24 @@ export default function HomeClient({ settings, speakers }: Props) {
         </div>
       </section>
 
+      {/* ── WHAT IS TEDX? (obligatoire TED) ── */}
+      <section style={{ background: '#000', padding: '5rem 1rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
+          <p style={{ fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#eb0028', marginBottom: '1.5rem' }}>
+            Qu&apos;est-ce que TEDx ?
+          </p>
+          <p style={{ fontSize: '1.125rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.75, marginBottom: '2rem' }}>
+            Dans l&apos;esprit des idées qui méritent d&apos;être partagées, TEDxIMT Paris est un événement TEDx organisé de manière indépendante. Lors de cet événement, des intervenants partageront des idées qui vous inspireront, vous feront réfléchir et vous connecteront à une communauté d&apos;esprits curieux.
+          </p>
+          <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.4)' }}>
+            Pour en savoir plus :{' '}
+            <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" style={{ color: '#eb0028', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              ted.com/tedx
+            </a>
+          </p>
+        </div>
+      </section>
+
       {/* ── 2. INTRO / THÈME — tout noir ── */}
       <section style={{ background: '#000000', padding: '5rem 1rem' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -170,10 +189,10 @@ export default function HomeClient({ settings, speakers }: Props) {
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <p style={{ fontSize: '1.125rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.7)' }}>
-                À une époque de connectivité sans précédent, nous sommes paradoxalement plus isolés que jamais. Quels sont les fils invisibles qui nous unissent — à travers les cultures, les disciplines et les générations ?
+                À une époque de connectivité sans précédent, nous sommes paradoxalement plus isolés que jamais. Quels sont les fils invisibles qui nous unissent, à travers les cultures, les disciplines et les générations ?
               </p>
               <p style={{ fontSize: '1.125rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.7)' }}>
-                TEDx IMT Paris 2027 réunit penseurs, ingénieurs, artistes et entrepreneurs pour explorer les forces qui connectent — et parfois divisent — notre monde.
+                TEDx IMT Paris 2027 réunit penseurs, ingénieurs, artistes et entrepreneurs pour explorer les forces qui connectent et parfois divisent notre monde.
               </p>
             </div>
           </div>
@@ -273,7 +292,7 @@ export default function HomeClient({ settings, speakers }: Props) {
               {[
                 {
                   title: 'Des conférences qui inspirent',
-                  body: "Des intervenants d'exception partagent des idées qui méritent d'être entendues — en direct, sur scène, à Paris.",
+                  body: "Des intervenants d'exception partagent des idées qui méritent d'être entendues, en direct, sur scène, à Paris.",
                 },
                 {
                   title: 'Un réseau choisi',
@@ -281,7 +300,7 @@ export default function HomeClient({ settings, speakers }: Props) {
                 },
                 {
                   title: "Un lieu d'exception",
-                  body: "Le Théâtre de Paris — une scène historique au cœur du 9e arrondissement, à la hauteur des idées qui s'y expriment.",
+                  body: "Le Théâtre de Paris, scène historique au cœur du 9e arrondissement, à la hauteur des idées qui s'y expriment.",
                 },
               ].map((item) => (
                 <div key={item.title}>
@@ -293,37 +312,6 @@ export default function HomeClient({ settings, speakers }: Props) {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── 5. PARTNERS — logos blancs sur noir (pas de cartes) ── */}
-      <section style={{ background: '#000000', padding: '5rem 1rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
-          <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 700, color: '#ffffff', marginBottom: '0.75rem' }}>
-            Partenaires institutionnels
-          </h2>
-          <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.45)', marginBottom: '3rem' }}>
-            TEDx IMT Paris est porté par l&apos;Institut Mines-Télécom et le réseau européen EULiST.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', justifyContent: 'center', alignItems: 'center', marginBottom: '2.5rem' }}>
-            {[
-              { src: 'https://upload.wikimedia.org/wikipedia/commons/b/b0/IMT_logo_2017.png', alt: 'IMT', w: 80 },
-              { src: 'https://eulist.university/wp-content/themes/eulist/images/logo-new.png', alt: 'EULiST', w: 100 },
-              { src: 'https://www.imt-atlantique.fr/sites/default/files/ecole/logos/imtatlantique/imtatlantique-rvb-reserve.png', alt: 'IMT Atlantique', w: 130 },
-            ].map((logo) => (
-              <div
-                key={logo.alt}
-                style={{ opacity: 0.45, transition: 'opacity 0.2s', filter: 'brightness(0) invert(1)' }}
-                onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
-                onMouseLeave={e => (e.currentTarget.style.opacity = '0.45')}
-              >
-                <Image src={logo.src} alt={logo.alt} width={logo.w} height={40} className="object-contain h-8 md:h-10 w-auto" unoptimized />
-              </div>
-            ))}
-          </div>
-          <Link href="/partners" style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Devenir partenaire →
-          </Link>
         </div>
       </section>
 

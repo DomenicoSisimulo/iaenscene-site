@@ -10,14 +10,13 @@ import FaqAccordion from './FaqAccordion';
 export const revalidate = 60;
 
 const FALLBACK_FAQS: Omit<FaqItem, 'id' | 'created_at' | 'updated_at'>[] = [
-  { question: 'Qu\'est-ce que TEDx ?', answer: 'TEDx est un événement organisé de manière indépendante sous une licence officielle de TED. Il suit le même format que les conférences TED — des présentations courtes, soigneusement préparées, par des intervenants qui partagent des idées qui valent la peine d\'être diffusées — tout en étant adapté à la communauté locale.', category: null, display_order: 0, is_published: true },
-  { question: 'Quand et où a lieu l\'événement ?', answer: 'TEDx IMT Paris se tient le 22 février 2027 au Théâtre de Paris. Les portes ouvrent à 9h et le programme se déroule toute la journée.', category: null, display_order: 1, is_published: true },
-  { question: 'Comment obtenir des billets ?', answer: 'Inscrivez-vous sur ce site. Les places sont limitées — nous vous encourageons à vous inscrire rapidement. L\'entrée est gratuite pour les étudiants des écoles d\'ingénieurs IMT.', category: null, display_order: 2, is_published: true },
-  { question: 'Les conférences seront-elles en français ou en anglais ?', answer: 'L\'événement propose un mélange de conférences en français et en anglais. Des sous-titres seront affichés pendant chaque conférence afin que tous les participants puissent suivre confortablement.', category: null, display_order: 3, is_published: true },
-  { question: 'Quelle est la durée de l\'événement ?', answer: 'TEDx IMT Paris est un événement d\'une journée complète, de 9h à 18h, avec des pauses et un cocktail de clôture en réseau.', category: null, display_order: 4, is_published: true },
-  { question: 'Puis-je postuler comme orateur ?', answer: 'Oui — soumettez votre proposition via le formulaire de contact. Nous recherchons des présentations originales et bien préparées, pertinentes pour un public curieux de l\'innovation, des sciences, de la société et de l\'avenir. La sélection des intervenants aura lieu à l\'automne 2026.', category: null, display_order: 5, is_published: true },
-  { question: 'Y a-t-il des options de restauration ?', answer: 'Le déjeuner et les pauses café sont fournis pour tous les participants. Les régimes alimentaires spéciaux peuvent être signalés lors de l\'inscription.', category: null, display_order: 6, is_published: true },
-  { question: 'Les conférences seront-elles enregistrées ?', answer: 'Oui. Toutes les conférences seront enregistrées de manière professionnelle et publiées sur YouTube et le site TED après l\'événement.', category: null, display_order: 7, is_published: true },
+  { question: 'Qu\'est-ce que TEDx ?', answer: 'Dans l\'esprit des idées qui méritent d\'être partagées, TEDxIMT Paris est un événement TEDx organisé de manière indépendante. En savoir plus : ted.com/tedx', display_order: 0, is_published: true, category: null },
+  { question: 'Quand et où a lieu l\'événement ?', answer: 'Le 1er mars 2027, au Théâtre de Paris, 15 rue Blanche, 75009 Paris. Accès : métro Trinité ou Saint-Lazare.', display_order: 1, is_published: true, category: null },
+  { question: 'Comment obtenir un billet ?', answer: 'La billetterie ouvrira prochainement sur HelloAsso ; le lien sera publié ici et sur nos réseaux. Les places sont limitées.', display_order: 2, is_published: true, category: null },
+  { question: 'En quelle langue sont les talks ?', answer: 'La langue des talks et les modalités de sous-titrage seront confirmées prochainement.', display_order: 3, is_published: true, category: null },
+  { question: 'Combien de temps dure l\'événement ?', answer: 'TEDxIMT Paris est une soirée de talks, avec un entracte et un temps d\'échange à la fin.', display_order: 4, is_published: true, category: null },
+  { question: 'Puis-je proposer un intervenant ?', answer: 'La programmation 2027 est en cours de finalisation. Écrivez-nous à contact@tedximtparis.com pour une prochaine édition.', display_order: 5, is_published: true, category: null },
+  { question: 'Les talks seront-ils enregistrés ?', answer: 'Oui. Les talks sont filmés et proposés à la publication sur la chaîne YouTube officielle TEDx.', display_order: 6, is_published: true, category: null },
 ];
 
 async function getFaqs(): Promise<FaqItem[]> {

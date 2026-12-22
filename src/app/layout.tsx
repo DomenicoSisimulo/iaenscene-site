@@ -20,52 +20,49 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "TEDxEULiSTParis 2027 — What Connects Us",
+  title: "TEDxIMT Paris 2027 — What Connects Us",
   description:
-    "TEDx IMT Paris — 22 February 2027 at Théâtre de Paris. An independently organized TEDx event bringing together innovators, researchers, and changemakers.",
+    "TEDxIMT Paris, le 1er mars 2027 au Théâtre de Paris : une soirée de talks autour du thème What Connects Us, organisée de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.",
   keywords: [
     "TEDx",
     "TEDx Paris",
     "TEDx IMT",
-    "IMT Atlantique",
+    "TEDxIMT Paris",
     "conference",
     "innovation",
     "ideas",
   ],
-  authors: [{ name: "TEDxEULiSTParis Team" }],
-  creator: "TEDxEULiSTParis",
-  publisher: "TEDxEULiSTParis",
+  authors: [{ name: "TEDxIMT Paris Team" }],
+  creator: "TEDxIMT Paris",
+  publisher: "TEDxIMT Paris",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   metadataBase: new URL("https://tedximtparis.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "TEDxEULiSTParis 2027 — What Connects Us",
+    title: "TEDxIMT Paris 2027 — What Connects Us",
     description:
-      "TEDx IMT Paris — 22 February 2027 at Théâtre de Paris. An independently organized TEDx event bringing together innovators, researchers, and changemakers.",
+      "TEDxIMT Paris, le 1er mars 2027 au Théâtre de Paris : une soirée de talks autour du thème What Connects Us, organisée de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.",
     url: "https://tedximtparis.com",
-    siteName: "TEDx IMT Paris",
+    siteName: "TEDxIMT Paris",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "TEDxEULiSTParis 2027",
+        alt: "TEDxIMT Paris 2027",
       },
     ],
-    locale: "en_US",
+    locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TEDxEULiSTParis 2027 — What Connects Us",
+    title: "TEDxIMT Paris 2027 — What Connects Us",
     description:
-      "TEDx IMT Paris — 22 February 2027 at Théâtre de Paris. An independently organized TEDx event bringing together innovators, researchers, and changemakers.",
+      "TEDxIMT Paris, le 1er mars 2027 au Théâtre de Paris : une soirée de talks autour du thème What Connects Us, organisée de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -85,14 +82,14 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Event",
   name: "TEDx IMT Paris",
-  startDate: "2027-02-22T09:00:00+01:00",
-  endDate: "2027-02-22T18:00:00+01:00",
+  startDate: "2027-03-01T19:00:00+01:00",
+  endDate: "2027-03-01T22:00:00+01:00",
   location: {
     "@type": "Place",
     name: "Théâtre de Paris",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "32 Rue Richer",
+      streetAddress: "15 rue Blanche",
       addressLocality: "Paris",
       postalCode: "75009",
       addressCountry: "FR",

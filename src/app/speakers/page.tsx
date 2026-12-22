@@ -16,10 +16,14 @@ const speakerDirections = [
 
 async function getSpeakers(): Promise<Speaker[]> {
   try {
-    const { query } = await import('@/lib/db');
-    return await query<Speaker>(
-      `SELECT * FROM speakers WHERE is_published = true ORDER BY display_order`
-    );
+    const { createClient } = await import('@/lib/supabase/server');
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from('speakers')
+      .select('*')
+      .eq('is_published', true)
+      .order('display_order');
+    return (data ?? []) as Speaker[];
   } catch {
     return [];
   }

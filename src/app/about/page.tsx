@@ -7,7 +7,7 @@ import { query } from '@/lib/db';
 
 export const revalidate = 60;
 
-const DEFAULT_ABOUT_TEXT = 'TEDx IMT Paris est un événement TEDx organisé de manière indépendante, réunissant étudiants, chercheurs, innovateurs et visionnaires de l\'Institut Mines-Télécom et du réseau universitaire européen EULiST. Notre thème explore les connexions — entre les individus, les idées, les disciplines et les continents — qui façonnent notre futur commun.';
+const DEFAULT_ABOUT_TEXT = 'TEDx IMT Paris est un événement TEDx organisé de manière indépendante, réunissant des étudiants des écoles des Mines et des Télécoms. Notre thème explore les connexions entre les individus, les idées, les disciplines et les continents qui façonnent notre futur commun.';
 
 async function getAboutText(): Promise<string> {
   try {

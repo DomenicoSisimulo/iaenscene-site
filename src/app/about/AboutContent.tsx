@@ -20,8 +20,8 @@ const objectives = {
 };
 
 const ABOUT_TEXT = {
-  fr: "TEDxIMT Paris est un événement TEDx organisé de manière indépendante par des élèves issus des écoles du réseau des Mines et des Télécoms. Pour sa première édition, il réunit étudiants, chercheurs, ingénieurs, artistes et entrepreneurs autour d'idées qui méritent d'être partagées.\n\nNotre thème 2027, What Connects Us, explore les fils invisibles qui nous relient : entre individus, disciplines, cultures et générations.\n\nL'événement est porté par l'Union des élèves de l'IMT, association étudiante loi 1901.",
-  en: "TEDxIMT Paris is an independently organized TEDx event by students from the Mines and Telecoms schools network. For its first edition, it brings together students, researchers, engineers, artists and entrepreneurs around ideas worth sharing.\n\nOur 2027 theme, What Connects Us, explores the invisible threads that connect us: between individuals, disciplines, cultures and generations.\n\nThe event is led by the Union des élèves de l'IMT, a registered student association (loi 1901).",
+  fr: "TEDxIMT Paris est un événement TEDx organisé de manière indépendante par des élèves issus des écoles du réseau des Mines et des Télécoms. Pour sa première édition, il réunit étudiants, chercheurs, ingénieurs, artistes et entrepreneurs autour d'idées qui méritent d'être partagées.\n\nNotre thème 2027, What Connects Us, explore les fils invisibles qui nous relient : entre individus, disciplines, cultures et générations. À une époque de connectivité sans précédent, nous sommes paradoxalement plus isolés que jamais.\n\nL'événement est porté par l'Union des élèves de l'IMT, association étudiante loi 1901.",
+  en: "TEDxIMT Paris is an independently organized TEDx event by students from the Mines and Telecoms schools network. For its first edition, it brings together students, researchers, engineers, artists and entrepreneurs around ideas worth sharing.\n\nOur 2027 theme, What Connects Us, explores the threads that connect us: between individuals, disciplines, cultures and generations. In an age of unprecedented connectivity, we are paradoxically more isolated than ever.\n\nThe event is led by the Union des élèves de l'IMT, a registered student association (loi 1901).",
 };
 
 export default function AboutContent({ aboutText: _aboutText }: { aboutText: string }) {
@@ -43,8 +43,8 @@ export default function AboutContent({ aboutText: _aboutText }: { aboutText: str
           </h1>
           <p className="text-lg leading-relaxed" style={{ color: 'var(--grey-400)', maxWidth: '38rem' }}>
             {t(
-              'Tout ce qu\'il faut savoir sur TEDxIMT Paris — l\'équipe, les ambitions, et notre manière de faire.',
-              'Everything you need to know about TEDxIMT Paris — the team, the ambitions, and our approach.'
+              'TEDxIMT Paris par les chiffres, les objectifs et l\'équipe qui le prépare.',
+              'TEDxIMT Paris: the people, the goals, and how we work.'
             )}
           </p>
         </div>

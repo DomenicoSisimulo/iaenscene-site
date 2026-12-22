@@ -66,8 +66,8 @@ export default function DevContent() {
 
           <p className="mb-10 text-lg" style={{ color: 'rgba(255,255,255,0.65)', maxWidth: '34rem', lineHeight: 1.6 }}>
             {t(
-              'Une tribune d\'exception au cœur de l\'écosystème technologique — Théâtre de Paris, privatisé de 9h30 à 22h.',
-              'An exceptional platform at the heart of the tech ecosystem — Théâtre de Paris, private venue from 9:30am to 10pm.'
+              'Une tribune d\'exception au cœur de l\'écosystème technologique. Théâtre de Paris, privatisé de 9h30 à 22h.',
+              'An exceptional platform at the heart of the tech ecosystem. Théâtre de Paris, private venue from 9:30am to 10pm.'
             )}
           </p>
 
@@ -126,8 +126,8 @@ export default function DevContent() {
               num: '02',
               title: t('Accès aux talents IA', 'Access to AI talent'),
               desc: t(
-                'Rencontrer, coacher, challenger et repérer des élèves-ingénieurs spécialisés en IA & Data — >50% M2 et doctorants.',
-                'Meet, coach, challenge and identify engineering students specialised in AI & Data — >50% Master\'s and PhDs.'
+                'Rencontrer, coacher, challenger et repérer des élèves-ingénieurs spécialisés en IA & Data.',
+                'Meet, coach, challenge and identify engineering students specialised in AI & Data\'s and PhDs.'
               ),
               accent: 'var(--amber)',
             },

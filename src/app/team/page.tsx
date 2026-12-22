@@ -5,8 +5,9 @@ import Image from 'next/image';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ArrowLeft } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
 import { ScrollReveal } from '@/components/MotionElements';
-import { query } from '@/lib/db';
+
 
 type Person = {
   name: string;
@@ -171,10 +172,13 @@ function PoleColumn({ pole }: { pole: Pole }) {
 export default async function Team() {
   let rows: TeamMemberRow[] = [];
   try {
-    rows = await query<TeamMemberRow>(
-      `SELECT id, name, role, school, pole, image_url, display_order, is_published
-       FROM team_members WHERE is_published = true ORDER BY display_order`
-    );
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from('team_members')
+      .select('id, name, role, school, pole, image_url, display_order, is_published')
+      .eq('is_published', true)
+      .order('display_order');
+    rows = (data ?? []) as TeamMemberRow[];
   } catch { rows = []; }
   const { leader, poles, activeMembers } = mapRowsToOrgChart(rows);
 
@@ -210,7 +214,7 @@ export default async function Team() {
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
             <p className="text-lg text-white/55 max-w-2xl leading-relaxed">
-              TEDx IMT Paris est organisé par des étudiants venant de toute l&apos;IMT, répartis par pôle — communication, partenariats, logistique, et plus encore.
+              TEDx IMT Paris est organisé par des étudiants venant de toute l&apos;IMT, répartis par pôle : communication, partenariats, logistique et plus encore.
             </p>
           </ScrollReveal>
         </div>

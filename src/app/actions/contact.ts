@@ -50,7 +50,7 @@ export async function submitContact(data: {
         from: FROM,
         to: ADMIN_EMAIL,
         replyTo: parsed.data.email,
-        subject: `[TEDx Contact] ${parsed.data.subject}`,
+        subject: `[tedximtparis.com] ${parsed.data.subject || 'Nouveau message'}`,
         html: adminNewContactEmail(parsed.data.name, parsed.data.email, parsed.data.subject, parsed.data.message),
       }),
     ]);

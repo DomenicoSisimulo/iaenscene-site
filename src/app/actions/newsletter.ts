@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { newsletterSchema } from '@/lib/validations';
 import { rateLimit } from '@/lib/rate-limit';
 import { getClientIp } from '@/lib/get-ip';
+import { resend, FROM, ADMIN_EMAIL } from '@/lib/email/client';
 
 type Result = { success: true } | { success: false; error: string };
 
@@ -31,6 +32,14 @@ export async function subscribeNewsletter(email: string): Promise<Result> {
       console.error('newsletter insert error:', error.message);
       return { success: false, error: 'Could not subscribe. Please try again.' };
     }
+
+    // Notification admin
+    resend.emails.send({
+      from: FROM,
+      to: ADMIN_EMAIL,
+      subject: `[tedximtparis.com] Nouvelle inscription newsletter`,
+      html: `<p><strong>${parsed.data.email}</strong> vient de s'inscrire à la newsletter TEDxIMT Paris.</p>`,
+    }).catch(() => {});
 
     return { success: true };
   } catch (err) {
