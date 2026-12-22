@@ -95,7 +95,7 @@ export default function Home() {
           <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
           <div className="hero-voile" />
         </div>
-        <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
+        <div className="wrap" style={{ position: 'relative', zIndex: 1, width: '100%', paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
           <p className="hero-date">Lundi 1er mars 2027, Théâtre&nbsp;de&nbsp;Paris</p>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(2.75rem, 9vw, 8rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 0.9, color: '#F6F1E9', marginBottom: '2rem' }}>
             Journée<br />
@@ -103,15 +103,12 @@ export default function Home() {
             &amp; Innovation
           </h1>
           <p style={{ fontSize: 'clamp(0.9375rem, 1.5vw, 1.125rem)', color: 'rgba(246,241,233,0.72)', maxWidth: '44ch', lineHeight: 1.65, marginBottom: '2.5rem' }}>
-            Un hackathon, des rencontres B2B et une table ronde sur la grande scène du Théâtre de Paris. Une journée où entreprises et élèves ingénieurs se rencontrent autour de l&rsquo;IA.
+            Hackathon, rencontres B2B et table ronde : entreprises et élèves ingénieurs réunis autour de l&rsquo;IA.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <a href="#offres" style={{ background: '#F6F1E9', border: '2px solid #F6F1E9', color: '#141110', padding: '0.875rem 2rem', fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', letterSpacing: '0.03em' }}>
               Voir les offres
             </a>
-            <button onClick={() => goContact()} style={{ background: 'transparent', border: '2px solid rgba(246,241,233,0.35)', color: '#F6F1E9', padding: '0.75rem 1.5rem', fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer' }}>
-              Recevoir l&rsquo;offre
-            </button>
           </div>
         </div>
       </section>
@@ -303,31 +300,11 @@ export default function Home() {
       </section>
 
       {/* ORGANISATEURS */}
-      <section style={{ background: 'var(--bg)', padding: 'clamp(2.5rem, 5vw, 3.5rem) 0' }}>
+      <section className="organisateurs">
         <div className="wrap">
-          <div className="g2" style={{ gap: '2.5rem' }}>
-            <div style={{ position: 'relative', aspectRatio: '3/2', overflow: 'hidden' }}>
-              <Image src="/hackathon.jpg" alt="L'équipe organisatrice de la Journée de l'IA et de l'innovation" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: 'cover' }} unoptimized loading="lazy" />
-            </div>
-            <div>
-              <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: '1rem' }}>Organisateurs</p>
-              <p style={{ fontSize: '0.9375rem', color: 'var(--ink-muted)', marginBottom: '1.5rem', lineHeight: 1.65 }}>
-                Organisée par l&rsquo;Union des élèves de l&rsquo;IMT, association étudiante indépendante (loi 1901), avec des élèves des écoles du réseau des Mines et des Télécoms.
-              </p>
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-                {[
-                  { nom: 'Théo Pereira De Araujo', role: 'Président' },
-                  { nom: 'Charles Husson', role: 'Partenariats' },
-                  { nom: 'Paul Gerbaud', role: 'Organisation' },
-                ].map(({ nom, role }) => (
-                  <div key={nom}>
-                    <p style={{ fontWeight: 700, fontSize: '0.875rem', marginBottom: '0.15rem' }}>{nom}</p>
-                    <p style={{ fontSize: '0.75rem', color: 'var(--ink-faint)' }}>{role}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <p className="organisateurs-label">Organisé par</p>
+          <h2>L&rsquo;Union des élèves de l&rsquo;IMT</h2>
+          <p>Association étudiante indépendante (loi 1901), avec des élèves des écoles du réseau des Mines et des Télécoms.</p>
         </div>
       </section>
 
@@ -341,8 +318,6 @@ export default function Home() {
               ["Changer de participant", "Possible jusqu'à 48h avant, sans frais."],
               ["Annulation", "Remboursement intégral jusqu'à 15 jours avant l'événement, et dans tous les cas si l'événement est annulé par les organisateurs."],
               ["Langue", "Principalement français. La table ronde peut inclure des échanges en anglais."],
-              ["Accès", "15 rue Blanche, 75009 Paris. Métro Trinité (ligne 12) ou Saint-Lazare."],
-              ["Le soir ?", "TEDxIMT Paris, événement indépendant, billetterie séparée."],
             ].map(([q, r]) => (
               <div key={q as string} style={{ display: 'grid', gridTemplateColumns: '8rem 1fr', gap: '1.5rem', padding: '1rem 0', borderTop: '1px solid var(--border)', fontSize: '0.9rem' }}>
                 <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{q as string}</span>
