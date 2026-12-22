@@ -12,21 +12,12 @@ type Zone = [number, number, number, number];
 const SALLE = '/salle.jpg';
 const TAILLE_SALLE: Taille = [5760, 3840];
 
-// Table ronde. À chaque intervenant confirmé : ajouter une ligne ici et retirer un siège de SIEGES_A_ANNONCER.
-// Le noir et blanc est appliqué en CSS. Pour une photo rectangulaire entière : zone = [0, 0, largeur, hauteur].
-const INTERVENANTS: { nom: string; fonction: string; photo: string; taille: Taille; zone: Zone }[] = [
-  {
-    nom: 'Didier Gaultier',
-    fonction: 'Head of Innovation & AI, Orange',
-    photo: '/didier-gaultier.jpg',
-    taille: [369, 370],
-    zone: [81, 33, 207, 275], // le fichier actuel est détouré en rond : on reste à l'intérieur du cercle
-  },
+// Table ronde. À chaque intervenant confirmé : ajouter une ligne ici (photo carrée, au moins 480 px de côté).
+const INTERVENANTS = [
+  { nom: 'Didier Gaultier', fonction: 'Head of Innovation & AI, Orange', photo: '/didier-gaultier.jpg' },
 ];
-const SIEGES_A_ANNONCER: Zone[] = [
-  [4320, 3101, 169, 502],
-  [4870, 3076, 169, 502],
-];
+// Panneau affiché à côté des intervenants. Mettre '' quand le plateau est complet.
+const SUITE_DU_PLATEAU = 'Les autres intervenants seront annoncés en janvier';
 
 // « offre » doit rester identique aux options du champ « Format visé » du formulaire.
 const PACKS: {
@@ -223,25 +214,22 @@ export default function Home() {
               Demander un siège sur scène
             </button>
           </div>
-          <ol className="plateau">
-            {INTERVENANTS.map(({ nom, fonction, photo, taille, zone }) => (
-              <li key={nom} className="place place-confirme">
-                <Cadrage src={photo} taille={taille} zone={zone} alt={`Portrait de ${nom}`} calage="haut" />
+          <ul className="plateau">
+            {INTERVENANTS.map(({ nom, fonction, photo }) => (
+              <li key={nom} className="intervenant">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo} alt={`Portrait de ${nom}`} />
                 <h3>{nom}</h3>
                 <p>{fonction}</p>
               </li>
             ))}
-            {SIEGES_A_ANNONCER.map(zone => (
-              <li key={zone.join()} className="place place-attente">
-                <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={zone} />
-                <h3>Annonce en&nbsp;janvier</h3>
+            {SUITE_DU_PLATEAU && (
+              <li className="plateau-suite">
+                <Cadrage src="/salle-variante.jpg" taille={[1280, 720]} zone={[330, 60, 620, 600]} />
+                <p>{SUITE_DU_PLATEAU}</p>
               </li>
-            ))}
-            <li className="place place-libre">
-              <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4655, 3161, 211, 502]} />
-              <h3>Ce siège est à&nbsp;prendre</h3>
-            </li>
-          </ol>
+            )}
+          </ul>
         </div>
       </section>
 
@@ -318,7 +306,7 @@ export default function Home() {
       {/* PARTENAIRES */}
       <section className="soutien">
         <div className="wrap">
-          <h2>Avec le soutien de</h2>
+          <p>Avec le soutien de</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/orange.svg" alt="Orange" />
         </div>
