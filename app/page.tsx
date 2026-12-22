@@ -6,6 +6,7 @@ import Link from 'next/link';
 import SchoolTicker from './SchoolTicker';
 import Cadrage from './Cadrage';
 import Nav from './Nav';
+import Footer from './Footer';
 
 type Taille = [number, number];
 type Zone = [number, number, number, number];
@@ -214,7 +215,7 @@ export default function Home() {
             )}
             <li className="siege">
               <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4610, 3110, 290, 560]} />
-              <p>Ce siège est à prendre</p>
+              <p>Et pourquoi pas&nbsp;vous&nbsp;?</p>
             </li>
           </ul>
         </div>
@@ -308,26 +309,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section style={{ background: '#fff', padding: 'clamp(3rem, 6vw, 4rem) 0' }}>
-        <div className="wrap g2l">
-          <p className="label" style={{ paddingTop: '0.2rem' }}>Questions</p>
-          <div>
-            {[
-              ['Facturation', "Sur un budget événement ou formation. Libellé de la facture : Participation à la Journée de l'IA et de l'innovation, 1er mars 2027. TVA non applicable, article 293 B du CGI."],
-              ["Changer de participant", "Possible jusqu'à 48h avant, sans frais."],
-              ["Annulation", "Remboursement intégral jusqu'à 15 jours avant l'événement, et dans tous les cas si l'événement est annulé par les organisateurs."],
-              ["Langue", "Principalement français. La table ronde peut inclure des échanges en anglais."],
-            ].map(([q, r]) => (
-              <div key={q as string} style={{ display: 'grid', gridTemplateColumns: '8rem 1fr', gap: '1.5rem', padding: '1rem 0', borderTop: '1px solid var(--border)', fontSize: '0.9rem' }}>
-                <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{q as string}</span>
-                <span style={{ color: 'var(--ink-muted)' }}>{r as string}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CONTACT */}
       <section id="contact" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
         <div className="wrap g2r">
@@ -340,6 +321,7 @@ export default function Home() {
               Remplissez ce formulaire. Nous revenons avec un devis clair et les détails pratiques.
             </p>
             <p style={{ fontSize: '0.875rem', color: 'var(--ink-faint)' }}>contact@union-eleves-imt.org</p>
+            <Link href="/questions" className="lien-discret">Facturation, annulation : voir les questions</Link>
           </div>
           <div>
             {sent ? (
@@ -392,19 +374,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer style={{ background: 'var(--bg-dark)', color: 'rgba(246,241,233,0.5)', padding: '2rem 0' }}>
-        <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.8125rem' }}>
-          <span style={{ fontFamily: "'Playfair Display', Georgia, serif", color: 'rgba(246,241,233,0.7)', fontWeight: 600 }}>
-            Journée de l&rsquo;IA et de l&rsquo;innovation
-          </span>
-          <span>Union des élèves de l&rsquo;IMT · Association loi 1901</span>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
-            <Link href="/legal" className="link-hover" style={{ color: 'inherit', textDecoration: 'none' }}>Mentions légales</Link>
-            <Link href="/privacy" className="link-hover" style={{ color: 'inherit', textDecoration: 'none' }}>Confidentialité</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
