@@ -99,12 +99,10 @@ export default function Home() {
       <section style={{ position: 'relative', minHeight: '100dvh', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingTop: '5rem', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0 }}>
           <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(20,17,16,0.4) 0%, rgba(20,17,16,0.3) 40%, rgba(20,17,16,0.88) 80%, #141110 100%)' }} />
+          <div className="hero-voile" />
         </div>
         <div className="wrap" style={{ position: 'relative', zIndex: 1, paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-          <p style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '1.5rem' }}>
-            Lundi 1er mars 2027 &nbsp;&middot;&nbsp; Théâtre de Paris
-          </p>
+          <p className="hero-date">Lundi 1er mars 2027, Théâtre&nbsp;de&nbsp;Paris</p>
           <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(2.75rem, 9vw, 8rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 0.9, color: '#F6F1E9', marginBottom: '2rem' }}>
             Journée<br />
             <span style={{ color: 'var(--gold)' }}>de l&rsquo;IA</span><br />
@@ -318,23 +316,11 @@ export default function Home() {
       </section>
 
       {/* PARTENAIRES */}
-      <section style={{ background: '#fff', padding: 'clamp(2.5rem, 5vw, 4rem) 0' }}>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', gap: '3rem', flexWrap: 'wrap' }}>
-          <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink-faint)', flexShrink: 0 }}>Avec le soutien de</p>
+      <section className="soutien">
+        <div className="wrap">
+          <h2>Avec le soutien de</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg"
-            alt="Orange"
-            style={{ height: '52px', width: 'auto', display: 'block' }}
-            onError={e => {
-              const img = e.target as HTMLImageElement;
-              img.style.display = 'none';
-              const span = document.createElement('span');
-              span.textContent = 'Orange';
-              span.style.cssText = 'font-size:2rem;font-weight:800;color:#FF7900;font-family:Playfair Display,Georgia,serif;letter-spacing:-0.02em';
-              img.parentNode?.appendChild(span);
-            }}
-          />
+          <img src="/orange.svg" alt="Orange" />
         </div>
       </section>
 

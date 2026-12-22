@@ -112,6 +112,18 @@ label { display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bo
 }
 .link-hover:hover::after { width: 100%; }
 
+/* ── EN-TÊTE : date et voile ─────────────────────────────── */
+.hero-date { margin-bottom: 1.5rem; font-size: clamp(1.1875rem, 2.2vw, 1.625rem); font-weight: 600; line-height: 1.3; color: var(--bg); }
+/* Le voile est plus sombre à gauche, sous le texte, et laisse la salle visible à droite */
+.hero-voile { position: absolute; inset: 0; background:
+  linear-gradient(to right, rgba(20,17,16,0.72) 0%, rgba(20,17,16,0.5) 45%, rgba(20,17,16,0) 85%),
+  linear-gradient(to bottom, rgba(20,17,16,0.4) 0%, rgba(20,17,16,0.3) 40%, rgba(20,17,16,0.88) 80%, var(--bg-dark) 100%); }
+
+/* ── SOUTIEN ─────────────────────────────────────────────── */
+.soutien { background: #fff; padding: clamp(3.5rem, 6vw, 5.5rem) 0; text-align: center; }
+.soutien h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; }
+.soutien img { display: block; width: clamp(130px, 14vw, 180px); height: auto; margin: 2rem auto 0; }
+
 /* ── TABLE RONDE ET PACKS ────────────────────────────────── */
 .wrap-large { max-width: 1280px; }
 .cadrage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
