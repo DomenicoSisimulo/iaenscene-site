@@ -254,7 +254,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="packs-legal">Association loi 1901. TVA non applicable, article 293 B du CGI.</p>
         </div>
       </section>
 
@@ -277,17 +276,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PARTENAIRES */}
-      <section className="soutien">
-        <div className="wrap">
-          <p>Avec le soutien de</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/orange.svg" alt="Orange" />
-        </div>
-      </section>
-
       {/* CONTACT */}
-      <section id="contact" style={{ background: 'var(--bg)', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
+      <section id="contact" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
         <div className="wrap g2r">
           <div>
             <h2 className="titre">Recevoir l&rsquo;offre</h2>
@@ -348,12 +338,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ORGANISATEURS */}
-      <section className="organisateurs">
+      {/* PARTENAIRES */}
+      <section className="soutien">
         <div className="wrap">
-          <p className="organisateurs-label">Organisé par</p>
-          <h2>L&rsquo;Union des élèves de l&rsquo;IMT</h2>
-          <p>Association étudiante indépendante (loi 1901), avec des élèves des écoles du réseau des Mines et des Télécoms.</p>
+          <p>Avec le soutien de</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/orange.svg" alt="Orange" />
         </div>
       </section>
 
