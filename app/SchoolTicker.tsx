@@ -1,102 +1,49 @@
 'use client';
 
 const SCHOOLS = [
-  {
-    name: 'IMT Atlantique',
-    logo: 'https://www.imt-atlantique.fr/sites/default/files/ecole/logos/imtatlantique/imtatlantique-rvb.svg',
-  },
-  {
-    name: 'Télécom Paris',
-    logo: 'https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2024/01/logo_telecom_ipparis_rvb_fond_h.png',
-  },
-  {
-    name: 'Télécom SudParis',
-    logo: 'https://www.telecom-sudparis.eu/wp-content/uploads/2024/06/logo-TSP-IP.svg',
-  },
-  {
-    name: 'Mines Saint-Étienne',
-    logo: 'https://seafile.emse.fr/f/691b11042c0d42c78ef2/?dl=1',
-  },
-  {
-    name: 'IMT Mines Alès',
-    logo: 'https://www.imt-mines-ales.fr/themes/custom/boots/assets/images/logo.svg',
-  },
-  {
-    name: 'IMT Mines Albi',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Logo_IMT_Mines_Albi-Carmaux.svg',
-  },
-  {
-    name: 'IMT Nord Europe',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/8/86/Logo_IMT_Nord_Europe.svg',
-  },
+  { name: 'IMT Atlantique',       src: '/logos/imt-atlantique.svg',     h: 28 },
+  { name: 'Télécom Paris',        src: '/logos/telecom-paris.png',       h: 36 },
+  { name: 'Télécom SudParis',     src: '/logos/telecom-sudparis.svg',    h: 32 },
+  { name: 'Mines Saint-Étienne',  src: '/logos/mines-stetienne.png',     h: 36 },
+  { name: 'IMT Mines Alès',       src: '/logos/mines-ales.svg',          h: 28 },
+  { name: 'IMT Mines Albi',       src: '/logos/mines-albi.svg',          h: 28 },
+  { name: 'IMT Nord Europe',      src: '/logos/imt-nord-europe.svg',     h: 28 },
 ];
 
-// Dupliquer 3 fois pour un défilement sans fin
 const ITEMS = [...SCHOOLS, ...SCHOOLS, ...SCHOOLS];
 
 export default function SchoolTicker() {
   return (
-    <div style={{ background: '#141110', borderTop: '1px solid rgba(246,241,233,0.08)', borderBottom: '1px solid rgba(246,241,233,0.08)', overflow: 'hidden', padding: '1rem 0' }}>
-      {/* Texte fixe à gauche */}
-      <div style={{ display: 'flex', alignItems: 'stretch' }}>
-        <div style={{
-          flexShrink: 0,
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 2rem',
-          borderRight: '1px solid rgba(246,241,233,0.12)',
-          marginRight: '2rem',
-          whiteSpace: 'nowrap',
-        }}>
-          <span style={{
-            fontSize: '0.6875rem',
-            fontWeight: 700,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            color: 'rgba(184,146,74,0.9)',
-            fontFamily: 'Inter, sans-serif',
-          }}>
-            Organisé par des étudiants de
+    <div style={{ background: '#fff', borderBottom: '1px solid rgba(20,17,16,0.08)', overflow: 'hidden', padding: '1.125rem 0' }}>
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+
+        {/* Label fixe */}
+        <div style={{ flexShrink: 0, paddingLeft: '2.5rem', paddingRight: '2.5rem', borderRight: '1px solid rgba(20,17,16,0.1)', marginRight: '2.5rem', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', fontFamily: 'Inter, sans-serif' }}>
+            Par des étudiants de
           </span>
         </div>
 
-        {/* Ticker */}
+        {/* Ticker logos */}
         <div style={{ overflow: 'hidden', flex: 1 }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '3rem',
-            animation: 'ticker 35s linear infinite',
-            width: 'max-content',
-          }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0', animation: 'ticker 36s linear infinite', width: 'max-content' }}>
             {ITEMS.map((school, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-                <div style={{ height: '28px', display: 'flex', alignItems: 'center' }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={school.logo}
-                    alt={school.name}
-                    style={{ height: '24px', width: 'auto', maxWidth: '120px', objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 0.7 }}
-                    onError={(e) => {
-                      // Si le logo ne charge pas, afficher le nom
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                      if (target.nextElementSibling) {
-                        (target.nextElementSibling as HTMLElement).style.display = 'block';
-                      }
-                    }}
-                  />
-                  <span style={{
-                    display: 'none',
-                    fontSize: '0.8125rem',
-                    fontWeight: 700,
-                    color: 'rgba(246,241,233,0.65)',
-                    whiteSpace: 'nowrap',
-                    fontFamily: 'Inter, sans-serif',
-                  }}>
-                    {school.name}
-                  </span>
-                </div>
+              <div key={i} style={{ display: 'flex', alignItems: 'center', flexShrink: 0, padding: '0 2.5rem' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={school.src}
+                  alt={school.name}
+                  style={{ height: `${school.h}px`, width: 'auto', maxWidth: '150px', objectFit: 'contain', display: 'block' }}
+                  onError={(e) => {
+                    const img = e.target as HTMLImageElement;
+                    img.style.display = 'none';
+                    const span = img.nextElementSibling as HTMLElement;
+                    if (span) span.style.display = 'inline';
+                  }}
+                />
+                <span style={{ display: 'none', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', whiteSpace: 'nowrap', fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic' }}>
+                  {school.name}
+                </span>
               </div>
             ))}
           </div>
