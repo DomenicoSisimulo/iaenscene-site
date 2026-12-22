@@ -132,8 +132,8 @@ export default function Home() {
         <div className="g3 wrap" style={{ gap: 0 }}>
           {[
             {
-              img: '/hackathon.jpg',
-              alt: "Des équipes d'élèves ingénieurs au travail lors d'un hackathon IA",
+              img: '/mezzanine.jpg',
+              alt: 'Le Grand Foyer du Théâtre de Paris vu de la mezzanine',
               label: 'Acte I · Le matin',
               title: 'Le hackathon',
               text: "Des équipes d'élèves ingénieurs construisent un prototype en trois heures et demie. Vos experts les coachent et siègent au jury.",
@@ -147,14 +147,14 @@ export default function Home() {
               text: "Le Grand Foyer et la Mezzanine accueillent les rencontres B2B : rendez-vous ciblés entre décideurs, experts et élèves.",
             },
             {
-              img: '/scene-table-ronde.jpg',
-              alt: 'La scène du Théâtre de Paris lors d\'un débat avec des intervenants',
+              img: '/salle-variante.jpg',
+              alt: 'La grande scène du Théâtre de Paris, rideau rouge éclairé',
               label: "Acte II · L'après-midi",
               title: 'La table ronde',
               text: "Un débat sur l'IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d'autres intervenants annoncés en janvier.",
             },
           ].map(({ img, alt, label, title, text, lien }) => (
-            <div key={title} className="card-hover" style={{ borderTop: '2px solid var(--gold)' }}>
+            <div key={title} className="card-hover">
               <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
                 <Image src={img} alt={alt} fill sizes="(max-width:640px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized loading="lazy" />
               </div>

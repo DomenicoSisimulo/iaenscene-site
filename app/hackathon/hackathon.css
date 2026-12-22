@@ -1,0 +1,85 @@
+/* Page hackathon : le théâtre (velours, crème, Playfair) sous des projecteurs bleu électrique (Archivo large, aplats francs) */
+.hk { --bleu: #2B25E6; --velours: #7C1517; --large: var(--font-archivo), 'Arial Black', sans-serif; background: var(--bg); }
+.hk h1, .hk h2, .hk dt, .hk-heure { font-family: var(--large); font-stretch: 125%; }
+.hk h2 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
+
+/* Scène d'ouverture */
+.hk-hero { position: relative; min-height: 100dvh; display: flex; align-items: flex-end; overflow: hidden; padding: 8rem 0 clamp(2.5rem, 5vw, 4rem); background: #0B0709; color: var(--bg); }
+.hk-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(11,7,9,0.25), rgba(11,7,9,0) 30%, rgba(11,7,9,0.35) 52%, rgba(11,7,9,0.94) 88%); }
+.hk-hero > .wrap { position: relative; z-index: 2; width: 100%; }
+.hk-date { font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; }
+.hk h1 { margin: 0.875rem 0 clamp(1.5rem, 3vw, 2.25rem) -0.06em; font-size: clamp(3.1rem, 9.8vw, 9.1rem); white-space: nowrap; font-weight: 800; line-height: 0.86; letter-spacing: -0.045em; }
+.hk-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.hk-intro p { max-width: 40ch; font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.45; }
+.hk .btn-clair { padding: 1rem 2rem; font-size: 1.0625rem; }
+
+/* Faisceaux de projecteurs, posés sur la photo en mode écran */
+.hk-faisceaux { position: absolute; inset: 0; z-index: 1; overflow: hidden; mix-blend-mode: screen; filter: blur(10px); }
+.hk-faisceaux i { position: absolute; top: -12%; width: 34vw; height: 125%; transform-origin: 50% 0; clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); background: linear-gradient(rgba(74,66,255,1), rgba(74,66,255,0.55) 45%, rgba(74,66,255,0) 88%); animation: faisceau 11s ease-in-out infinite alternate; }
+.hk-faisceaux i:nth-child(1) { left: -6vw; --de: -34deg; --a: -20deg; }
+.hk-faisceaux i:nth-child(2) { left: 14vw; --de: -14deg; --a: 6deg; animation-duration: 14s; opacity: 0.75; }
+.hk-faisceaux i:nth-child(3) { right: 14vw; --de: 16deg; --a: -4deg; animation-duration: 13s; opacity: 0.75; }
+.hk-faisceaux i:nth-child(4) { right: -6vw; --de: 34deg; --a: 22deg; animation-duration: 10s; }
+@keyframes faisceau { from { transform: rotate(var(--de)); } to { transform: rotate(var(--a)); } }
+@media (prefers-reduced-motion: reduce) { .hk-faisceaux i { animation: none; transform: rotate(var(--de)); } }
+
+/* En bref */
+.hk-faits { background: var(--bleu); color: #fff; }
+.hk-faits dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2rem 2.5rem; padding-top: clamp(2.25rem, 4vw, 3.25rem); padding-bottom: clamp(2.25rem, 4vw, 3.25rem); margin-top: 0; margin-bottom: 0; }
+.hk-faits dt { font-size: clamp(1.625rem, 2.9vw, 2.625rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.hk-faits dd { margin: 0.625rem 0 0; max-width: 22ch; font-family: 'Inter', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.4; }
+
+/* Face à face */
+.hk-duo { display: grid; grid-template-columns: 1.25fr 1fr; background: #0B0709; }
+.hk-face { position: relative; min-height: clamp(520px, 52vw, 760px); overflow: hidden; display: flex; align-items: flex-end; color: #fff; }
+.hk-face::after { content: ''; position: absolute; inset: 0; }
+.hk-face > div { position: relative; z-index: 2; padding: clamp(1.5rem, 3.4vw, 3rem); }
+.hk-face h2 { font-size: clamp(2.25rem, 5vw, 4.75rem); }
+.hk-face p { margin-top: 1rem; max-width: 40ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.45; }
+.hk-face-scene::after { background: linear-gradient(rgba(11,7,9,0.15), rgba(11,7,9,0) 40%, rgba(11,7,9,0.9) 76%); }
+/* Le projecteur qui montre où l'équipe se tient */
+.hk-spot { position: absolute; z-index: 1; left: 50%; top: -4%; width: 36%; height: 68%; transform: translateX(-50%); mix-blend-mode: screen; filter: blur(9px); }
+.hk-spot::before { content: ''; position: absolute; inset: 0 0 5%; clip-path: polygon(44% 0, 56% 0, 98% 100%, 2% 100%); background: linear-gradient(rgba(255,240,214,0.7), rgba(255,240,214,0.22) 65%, rgba(255,240,214,0.12)); }
+.hk-spot::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10%; border-radius: 50%; background: rgba(255,240,214,0.7); }
+/* La salle passe sous le projecteur bleu ; les sièges du jury restent rouges */
+.hk-face-jury::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(200deg, rgba(43,37,230,0.92), rgba(43,37,230,0.66) 50%, rgba(43,37,230,0.5)); -webkit-mask-image: radial-gradient(ellipse 34% 15% at 46% 53%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 34% 15% at 46% 53%, transparent 55%, #000 100%); }
+.hk-face-jury::after { background: linear-gradient(rgba(14,10,90,0) 58%, rgba(14,10,90,0.94) 88%); }
+
+/* Déroulé */
+.hk-journee { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+.hk-journee > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: stretch; }
+.hk-photo { position: relative; min-height: 520px; overflow: hidden; }
+.hk-journee ol { list-style: none; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); }
+.hk-heure { font-size: 1.0625rem; font-weight: 700; color: var(--bleu); }
+.hk-journee h3 { margin: 0.375rem 0 0.5rem; font-size: clamp(1.625rem, 2.7vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; }
+.hk-journee li > p:last-child { max-width: 52ch; font-size: 1.0625rem; color: var(--ink-muted); }
+
+/* Orange, écoles, inscription : un titre à gauche, l'essentiel à droite */
+.hk-orange, .hk-ecoles, .hk-inscription { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+.hk-orange > .wrap, .hk-ecoles > .wrap, .hk-inscription > .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: start; }
+.hk-orange { background: var(--velours); color: var(--bg); }
+.hk-orange p { max-width: 46ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
+.hk-orange p + p { margin-top: 1rem; }
+.hk-orange img { display: block; width: 72px; margin-top: 2rem; }
+.hk-ecoles p { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.hk-ecoles span { font: inherit; white-space: nowrap; }
+.hk-inscription { background: var(--bleu); color: #fff; }
+.hk-inscription p { max-width: 46ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
+.hk-inscription .hk-note { margin-top: 1rem; font-size: 0.9375rem; }
+.hk-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.hk-form input { flex: 1 1 240px; min-height: 54px; border: 0; background: #fff; color: var(--ink); }
+.hk-form input:focus-visible { box-shadow: 0 0 0 3px #0B0709; }
+.hk-form .btn { min-height: 54px; }
+
+@media (max-width: 900px) {
+  .hk-faits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hk-journee > .wrap, .hk-orange > .wrap, .hk-ecoles > .wrap, .hk-inscription > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hk-photo { min-height: 0; height: clamp(300px, 60vw, 460px); }
+}
+@media (max-width: 700px) {
+  .hk h1 { font-size: 14vw; white-space: normal; }
+  .hk-faisceaux i { width: 70vw; }
+  .hk-duo { grid-template-columns: minmax(0, 1fr); }
+  .hk-face { min-height: 500px; }
+  .hk .btn-clair { width: 100%; }
+}
