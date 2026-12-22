@@ -68,6 +68,9 @@ table { width: 100%; }
 .btn-gold { background: var(--gold); border-color: var(--gold); color: #fff; }
 .btn-gold:hover { background: #9A7A3A; border-color: #9A7A3A; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(184,146,74,0.3); }
 
+.btn-clair { background: var(--bg); border-color: var(--bg); color: var(--ink); }
+.btn-clair:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
 /* ── LABEL ───────────────────────────────────────────────── */
 .label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
 
@@ -109,11 +112,79 @@ label { display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bo
 }
 .link-hover:hover::after { width: 100%; }
 
-/* ── GRILLE OFFRES ───────────────────────────────────────── */
-.offers-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+/* ── TABLE RONDE ET PACKS ────────────────────────────────── */
+.wrap-large { max-width: 1280px; }
+.cadrage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tr { background: var(--bg-dark); color: var(--bg); padding: clamp(2.75rem, 4.6vw, 4rem) 0; }
+.tr-grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.tr-texte h2 { font-size: clamp(1.875rem, 3vw, 2.625rem); font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+.tr-texte p { margin: 1rem 0 1.625rem; max-width: 46ch; font-size: 1.0625rem; line-height: 1.55; color: rgba(246,241,233,0.86); }
+
+/* Une seule rangée : les intervenants confirmés, les sièges à annoncer, le siège à prendre */
+.plateau { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5rem; height: 360px; }
+.place { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0.875rem 0.75rem; }
+.place::after { content: ''; position: absolute; inset: 0; }
+.place h3, .place p { position: relative; z-index: 1; }
+.place h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; }
+.place-confirme { flex-grow: 2.3; padding: 1.25rem; }
+.place-confirme .cadrage { filter: grayscale(1) contrast(1.08) brightness(0.96); }
+.place-confirme::after { background: linear-gradient(rgba(20,17,16,0) 48%, rgba(20,17,16,0.92) 90%); }
+.place-confirme h3 { font-size: 1.875rem; line-height: 1.05; letter-spacing: -0.01em; }
+.place-confirme p { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.35; }
+.place-attente .cadrage { filter: brightness(0.68) saturate(0.9); }
+.place-attente::after { background: radial-gradient(ellipse 110% 36% at 50% 40%, rgba(20,17,16,0) 25%, rgba(20,17,16,0.93) 100%); }
+.place-libre { flex-grow: 1.25; }
+.place-libre::after { background: linear-gradient(rgba(20,17,16,0) 48%, rgba(20,17,16,0.95) 80%); }
+.place-libre h3 { font-size: 1.1875rem; }
+
+.packs { background: var(--bg); padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6.5rem); }
+.packs-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.22fr); }
+.packs-tete { grid-area: 1 / 1 / 2 / 3; padding: 0 2.5rem 3.5rem 0; }
+.packs-tete h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.packs-tete p { margin-top: 1.375rem; max-width: 46ch; font-size: 1.125rem; color: var(--ink-muted); }
+.pack { --filet: var(--border-dark); --discret: var(--ink-muted); display: flex; flex-direction: column; background: #fff; }
+.pack + .pack { border-left: 1px solid var(--filet); }
+.pack-photo { position: relative; height: 300px; overflow: hidden; }
+.pack-corps { flex: 1; display: flex; flex-direction: column; padding: 2rem clamp(1.375rem, 2.3vw, 2rem) 2.25rem; }
+.pack h3 { font-size: 2.625rem; font-weight: 600; line-height: 1.02; letter-spacing: -0.015em; }
+.pack-offre { margin-top: 0.5rem; font-size: 1.0625rem; color: var(--discret); }
+.pack ul { list-style: none; margin: 1.625rem 0 1.5rem; padding: 0; border-top: 1px solid var(--filet); }
+.pack li { padding: 0.8125rem 0; border-bottom: 1px solid var(--filet); font-size: 1rem; line-height: 1.4; }
+.pack-pied { margin: auto 0 1.25rem; font-size: 0.9375rem; color: var(--discret); }
+.packs-legal { margin-top: 1.75rem; font-size: 0.875rem; color: var(--ink-muted); }
+/* La scène : plus large, sur toute la hauteur de la section, en velours */
+.pack.pack-vedette { --filet: rgba(246,241,233,0.24); --discret: rgba(246,241,233,0.86); grid-area: 1 / 3 / 3 / 4; border-left: 0; background: #7C1517; color: var(--bg); }
+.pack-vedette .pack-photo { flex: 1; height: auto; min-height: 372px; }
+.pack-vedette .pack-corps { flex: none; padding: 2.25rem 2.5rem 2.5rem; }
+.pack-vedette h3 { font-size: 3.5rem; }
+.pack-vedette li { font-size: 1.0625rem; }
+
+@media (max-width: 1080px) {
+  .tr-grille { grid-template-columns: minmax(0, 1fr); }
+  .plateau { height: 340px; }
+}
+/* Tablette : deux packs côte à côte, la scène en pleine largeur dessous */
+@media (max-width: 900px) {
+  .packs-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .packs-tete { padding: 0 0 2.5rem; }
+  .pack.pack-vedette { grid-area: 3 / 1 / 4 / 3; flex-direction: row; }
+  .pack-photo { height: 230px; }
+  .pack-vedette .pack-photo { min-height: 0; }
+  .pack-vedette .pack-corps { flex: 1; }
+  .pack-corps, .pack-vedette .pack-corps { padding: 1.75rem 1.625rem 1.875rem; }
+  .pack h3 { font-size: 2.375rem; }
+  .pack-vedette h3 { font-size: 3.125rem; }
+}
+@media (max-width: 640px) {
+  .plateau { flex-wrap: wrap; height: auto; }
+  .place { height: 190px; }
+  .place-confirme { flex-basis: 100%; height: 330px; }
+  .packs-grille { display: flex; flex-direction: column; gap: 1.25rem; }
+  .packs-tete { padding-bottom: 1rem; }
+  .pack + .pack { border-left: 0; }
+  .pack.pack-vedette { flex-direction: column; }
+  .pack-vedette .pack-photo { flex: none; height: 270px; }
 }
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
@@ -121,11 +192,9 @@ label { display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bo
   .g2  { grid-template-columns: 1fr; gap: 2rem; }
   .g2r { grid-template-columns: 1fr; gap: 2.5rem; }
   .g2l { grid-template-columns: 1fr; gap: 1.5rem; }
-  .offers-grid { grid-template-columns: 1fr; gap: 1rem; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 1.25rem; }
   .g3  { grid-template-columns: 1fr; }
   .g2l { grid-template-columns: 1fr; gap: 1.25rem; }
-  .offers-grid { grid-template-columns: 1fr; }
 }

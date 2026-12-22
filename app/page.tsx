@@ -4,6 +4,58 @@ import { sendContactEmail } from './actions/contact';
 import Image from 'next/image';
 import Link from 'next/link';
 import SchoolTicker from './SchoolTicker';
+import Cadrage from './Cadrage';
+
+type Taille = [number, number];
+type Zone = [number, number, number, number];
+
+const SALLE = '/salle.jpg';
+const TAILLE_SALLE: Taille = [5760, 3840];
+
+// Table ronde. À chaque intervenant confirmé : ajouter une ligne ici et retirer un siège de SIEGES_A_ANNONCER.
+// Le noir et blanc est appliqué en CSS. Pour une photo rectangulaire entière : zone = [0, 0, largeur, hauteur].
+const INTERVENANTS: { nom: string; fonction: string; photo: string; taille: Taille; zone: Zone }[] = [
+  {
+    nom: 'Didier Gaultier',
+    fonction: 'Head of Innovation & AI, Orange',
+    photo: '/didier-gaultier.jpg',
+    taille: [369, 370],
+    zone: [81, 33, 207, 275], // le fichier actuel est détouré en rond : on reste à l'intérieur du cercle
+  },
+];
+const SIEGES_A_ANNONCER: Zone[] = [
+  [4320, 3101, 169, 502],
+  [4870, 3076, 169, 502],
+];
+
+// « offre » doit rester identique aux options du champ « Format visé » du formulaire.
+const PACKS: {
+  nom: string; offre: string; points: string[]; pied: string; vedette?: boolean;
+  image: { src: string; taille: Taille; zone: Zone; alt: string };
+}[] = [
+  {
+    nom: 'Le fauteuil',
+    offre: 'Venir à titre individuel',
+    points: ['Journée complète', 'Table ronde sur grande scène', 'Rencontres B2B', 'Temps d’échange en fin de journée'],
+    pied: 'Facture à votre nom',
+    image: { src: SALLE, taille: TAILLE_SALLE, zone: [3900, 2987, 1280, 853], alt: 'Les fauteuils rouges de la Grande Salle' },
+  },
+  {
+    nom: 'Le foyer',
+    offre: 'Venir avec son équipe',
+    points: ['Rotation libre selon vos agendas', 'Table ronde et Coulisses B2B', 'Rendez-vous ciblés avec les élèves', 'Tarif dégressif par personne'],
+    pied: 'Facture au nom de votre entreprise',
+    image: { src: '/foyer.jpg', taille: [1024, 683], zone: [52, 0, 847, 683], alt: 'Le Grand Foyer, ses lustres et ses tables' },
+  },
+  {
+    nom: 'La scène',
+    offre: "Venir et s'impliquer",
+    points: ['Tout ce qui précède', 'Siège au jury du hackathon', 'Coaching des équipes', 'Prise de parole sur scène'],
+    pied: 'Places limitées, sur validation',
+    vedette: true,
+    image: { src: SALLE, taille: TAILLE_SALLE, zone: [536, 1152, 2041, 2136], alt: 'Le bord de scène, le rideau rouge et sa frange dorée' },
+  },
+];
 
 export default function Home() {
   const [form, setForm] = useState({ nom: '', entreprise: '', nombre: '', offre: '', message: '' });
@@ -162,123 +214,67 @@ export default function Home() {
       </section>
 
       {/* TABLE RONDE */}
-      <section style={{ background: '#fff', padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-        <div className="wrap">
-          <div className="g2">
-            <div style={{ position: 'relative', aspectRatio: '3/4', overflow: 'hidden' }}>
-              <Image src="/scene-table-ronde.jpg" alt="La scène du Théâtre de Paris lors d'un débat avec des intervenants" fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: 'cover', objectPosition: 'top' }} unoptimized loading="lazy" />
-            </div>
-            <div>
-              <p className="label" style={{ marginBottom: '1rem' }}>Acte II &middot; 15h à 17h</p>
-              <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
-                L&rsquo;IA en entreprise : entre ambition et terrain
-              </h2>
-              <p style={{ color: 'var(--ink-muted)', fontSize: '0.9375rem', marginBottom: '2rem', lineHeight: 1.65 }}>
-                Deux heures de débat sur la grande scène, devant la salle. Intervenants annoncés en janvier.
-              </p>
-              <div style={{ padding: '1.25rem', background: 'var(--accent-light)', borderLeft: '3px solid var(--accent)', marginBottom: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', flexShrink: 0, overflow: 'hidden', position: 'relative' }}>
-                  <Image src="/didier-gaultier.jpg" alt="Portrait de Didier Gaultier" fill style={{ objectFit: 'cover' }} unoptimized />
-                </div>
-                <div>
-                  <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '0.3rem' }}>Confirmé</p>
-                  <p style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.15rem', fontFamily: "'Playfair Display', Georgia, serif" }}>Didier Gaultier</p>
-                  <p style={{ color: 'var(--ink-muted)', fontSize: '0.875rem' }}>Head of Innovation & AI, Orange</p>
-                </div>
-              </div>
-              <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-gold" style={{ fontSize: '0.875rem' }}>
-                Demander un siège sur scène
-              </button>
-            </div>
+      <section id="table-ronde" className="tr">
+        <div className="wrap wrap-large tr-grille">
+          <div className="tr-texte">
+            <h2>L&rsquo;IA en entreprise&nbsp;: entre ambition et terrain</h2>
+            <p>
+              Deux heures de débat sur la grande scène, de&nbsp;15h&nbsp;à&nbsp;17h. Vous menez un projet d&rsquo;IA dans votre entreprise&nbsp;? Venez en débattre sur scène.
+            </p>
+            <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">
+              Demander un siège sur scène
+            </button>
           </div>
+          <ol className="plateau">
+            {INTERVENANTS.map(({ nom, fonction, photo, taille, zone }) => (
+              <li key={nom} className="place place-confirme">
+                <Cadrage src={photo} taille={taille} zone={zone} alt={`Portrait de ${nom}`} calage="haut" />
+                <h3>{nom}</h3>
+                <p>{fonction}</p>
+              </li>
+            ))}
+            {SIEGES_A_ANNONCER.map(zone => (
+              <li key={zone.join()} className="place place-attente">
+                <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={zone} />
+                <h3>Annonce en&nbsp;janvier</h3>
+              </li>
+            ))}
+            <li className="place place-libre">
+              <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4655, 3161, 211, 502]} />
+              <h3>Ce siège est à&nbsp;prendre</h3>
+            </li>
+          </ol>
         </div>
       </section>
 
       {/* OFFRES */}
-      <section id="offres" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
-        <div className="wrap">
-          <div style={{ marginBottom: '4rem' }}>
-            <p className="label" style={{ marginBottom: '1rem' }}>Participer</p>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.75rem)', marginBottom: '1.25rem', letterSpacing: '-0.025em' }}>
-              Trois façons de venir
-            </h2>
-            <p style={{ color: 'var(--ink-muted)', fontSize: '0.9375rem', maxWidth: '42rem', lineHeight: 1.65 }}>
-              Tarifs communiqués sous 48 h. Une participation réglée sur budget événement ou formation.
-            </p>
+      <section id="offres" className="packs">
+        <div className="wrap wrap-large">
+          <div className="packs-grille">
+            <div className="packs-tete">
+              <h2>Trois façons de venir</h2>
+              <p>Tarifs communiqués sous 48 h. Une participation réglée sur budget événement ou formation.</p>
+            </div>
+            {PACKS.map(({ nom, offre, points, pied, vedette, image }) => (
+              <article key={nom} className={vedette ? 'pack pack-vedette' : 'pack'}>
+                <div className="pack-photo">
+                  <Cadrage {...image} />
+                </div>
+                <div className="pack-corps">
+                  <h3>{nom}</h3>
+                  <p className="pack-offre">{offre.replace("'", '\u2019')}</p>
+                  <ul>
+                    {points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                  <p className="pack-pied">{pied}</p>
+                  <button onClick={() => goContact(offre)} className={vedette ? 'btn btn-clair' : 'btn btn-fill'}>
+                    Recevoir l&rsquo;offre
+                  </button>
+                </div>
+              </article>
+            ))}
           </div>
-
-          <div className="offers-grid">
-            {/* OFFRE 1 — MISE EN AVANT */}
-            <div style={{ background: 'var(--bg-dark)', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'var(--gold)' }} />
-              <div style={{ marginBottom: '2rem' }}>
-                <p style={{ fontSize: '0.625rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '1rem' }}>
-                  Le plus demandé
-                </p>
-                <h3 style={{ fontSize: '1.25rem', fontFamily: "'Playfair Display', Georgia, serif", color: '#F6F1E9', marginBottom: '0.5rem', lineHeight: 1.2 }}>
-                  Venir à titre individuel
-                </h3>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(246,241,233,0.35)' }}>Facture à votre nom</p>
-              </div>
-              <ul style={{ margin: '0 0 auto', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-                {['Journée complète', 'Table ronde sur grande scène', 'Rencontres B2B', "Temps d'échange en fin de journée"].map(it => (
-                  <li key={it} style={{ fontSize: '0.875rem', color: 'rgba(246,241,233,0.65)', display: 'flex', gap: '0.625rem', alignItems: 'flex-start' }}>
-                    <span style={{ color: 'var(--gold)', flexShrink: 0, marginTop: '0.15rem', fontSize: '0.5rem' }}>◆</span>
-                    {it}
-                  </li>
-                ))}
-              </ul>
-              <button onClick={() => goContact('Venir à titre individuel')} className="btn btn-gold" style={{ fontSize: '0.8125rem', marginTop: '2rem' }}>
-                Recevoir l&rsquo;offre
-              </button>
-            </div>
-
-            {/* OFFRE 2 */}
-            <div style={{ background: 'var(--bg)', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', borderTop: '2px solid var(--border-dark)' }}>
-              <div style={{ marginBottom: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', fontFamily: "'Playfair Display', Georgia, serif", marginBottom: '0.5rem', lineHeight: 1.2 }}>
-                  Venir avec son équipe
-                </h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--ink-faint)' }}>Facture au nom de votre entreprise</p>
-              </div>
-              <ul style={{ margin: '0 0 auto', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-                {['Rotation libre selon vos agendas', 'Table ronde et Coulisses B2B', 'Rendez-vous ciblés avec les élèves', 'Tarif dégressif par personne'].map(it => (
-                  <li key={it} style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', display: 'flex', gap: '0.625rem', alignItems: 'flex-start' }}>
-                    <span style={{ color: 'var(--ink-faint)', flexShrink: 0, marginTop: '0.15rem', fontSize: '0.5rem' }}>◆</span>
-                    {it}
-                  </li>
-                ))}
-              </ul>
-              <button onClick={() => goContact('Venir avec son équipe')} className="btn btn-fill" style={{ fontSize: '0.8125rem', marginTop: '2rem' }}>
-                Recevoir l&rsquo;offre
-              </button>
-            </div>
-
-            {/* OFFRE 3 */}
-            <div style={{ background: 'var(--bg)', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', borderTop: '2px solid var(--border-dark)' }}>
-              <div style={{ marginBottom: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', fontFamily: "'Playfair Display', Georgia, serif", marginBottom: '0.5rem', lineHeight: 1.2 }}>
-                  Venir et s&rsquo;impliquer
-                </h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--ink-faint)' }}>Places limitées, sur validation</p>
-              </div>
-              <ul style={{ margin: '0 0 auto', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-                {['Tout ce qui précède', 'Siège au jury du hackathon', 'Coaching des équipes', 'Prise de parole sur scène'].map(it => (
-                  <li key={it} style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', display: 'flex', gap: '0.625rem', alignItems: 'flex-start' }}>
-                    <span style={{ color: 'var(--ink-faint)', flexShrink: 0, marginTop: '0.15rem', fontSize: '0.5rem' }}>◆</span>
-                    {it}
-                  </li>
-                ))}
-              </ul>
-              <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill" style={{ fontSize: '0.8125rem', marginTop: '2rem' }}>
-                Recevoir l&rsquo;offre
-              </button>
-            </div>
-          </div>
-
-          <p style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: 'var(--ink-faint)', textAlign: 'center' }}>
-            Association loi 1901 &nbsp;·&nbsp; TVA non applicable, article 293 B du CGI
-          </p>
+          <p className="packs-legal">Association loi 1901. TVA non applicable, article 293 B du CGI.</p>
         </div>
       </section>
 
