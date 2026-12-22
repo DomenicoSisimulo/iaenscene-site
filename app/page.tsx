@@ -21,13 +21,20 @@ const INTERVENANTS = [
 // Fauteuil éteint, à côté des intervenants. Mettre '' quand tout le monde est annoncé.
 const A_ANNONCER = 'D’autres intervenants annoncés en janvier';
 
-// Programme. « rideau » = temps fort, sur un morceau du rideau rouge de salle.jpg ; les autres sont les pauses entre deux actes.
-const PROGRAMME: { heure: string; nom: string; detail: string; note?: string; rideau?: Zone }[] = [
-  { heure: '9h30 à 13h00', nom: 'Acte I', detail: 'Le hackathon, avec les Coulisses B2B en parallèle', note: 'Lever de rideau à 9h30 : accueil et ouverture', rideau: [60, 1690, 1200, 700] },
-  { heure: '13h00 à 14h00', nom: 'Entracte', detail: 'Déjeuner' },
-  { heure: '14h00 à 15h00', nom: 'Coaching', detail: 'Des finalistes' },
-  { heure: '15h00 à 17h00', nom: 'Acte II', detail: 'La table ronde sur la grande scène', rideau: [60, 1700, 640, 800] },
-  { heure: '17h00 à 18h30', nom: 'Rappel', detail: 'Finale du hackathon et remise des prix', rideau: [700, 1690, 540, 700] },
+// Programme : trois actes. L'Acte III, vendu aux entreprises (siège au jury), a la scène éclairée et un bouton.
+const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; jury?: boolean; image: { src: string; taille: Taille; zone: Zone } }[] = [
+  {
+    heure: '9h30 à 13h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Les Coulisses B2B se tiennent en parallèle.',
+    image: { src: SALLE, taille: TAILLE_SALLE, zone: [60, 1690, 760, 720] },
+  },
+  {
+    heure: '15h00 à 17h00', nom: 'Acte II', titre: 'La table ronde', detail: 'Deux heures de débat sur la grande scène.',
+    image: { src: SALLE, taille: TAILLE_SALLE, zone: [560, 1690, 700, 720] },
+  },
+  {
+    heure: '17h00 à 18h30', nom: 'Acte III', titre: 'La finale du hackathon', detail: 'Les finalistes sur la grande scène, vos experts au jury, puis la remise des prix.', jury: true,
+    image: { src: '/salle-variante.jpg', taille: [1280, 720], zone: [385, 205, 510, 500] },
+  },
 ];
 
 // « offre » doit rester identique aux options du champ « Format visé » du formulaire.
@@ -117,11 +124,10 @@ export default function Home() {
       {/* TICKER */}
       <SchoolTicker />
 
-      {/* TROIS ACTES */}
+      {/* LA JOURNÉE */}
       <section style={{ background: 'var(--bg)', padding: 'clamp(3.5rem, 7vw, 7rem) 0' }}>
         <div className="wrap" style={{ marginBottom: '3rem' }}>
-          <p className="label" style={{ marginBottom: '1rem' }}>La journée</p>
-          <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', letterSpacing: '-0.02em' }}>Une journée en trois actes</h2>
+          <h2 className="titre">La journée</h2>
         </div>
         <div className="g3 wrap" style={{ gap: 0 }}>
           {[
@@ -165,16 +171,17 @@ export default function Home() {
 
       {/* PROGRAMME */}
       <section className="programme">
-        <div className="wrap wrap-large">
-          <h2>Programme</h2>
+        <div className="wrap">
+          <h2 className="titre">Le programme en trois actes</h2>
           <ol className="frise">
-            {PROGRAMME.map(({ heure, nom, detail, note, rideau }) => (
-              <li key={nom} className={rideau ? 'temps temps-acte' : 'temps'}>
-                {rideau && <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={rideau} />}
-                <p className="temps-heure">{heure}</p>
-                {note && <p className="temps-note">{note}</p>}
+            {PROGRAMME.map(({ heure, nom, titre, detail, jury, image }) => (
+              <li key={nom} className={jury ? 'acte acte-jury' : 'acte'}>
+                <Cadrage {...image} />
+                <p className="acte-heure">{heure}</p>
                 <h3>{nom}</h3>
-                <p className="temps-detail">{detail}</p>
+                <p className="acte-titre">{titre}</p>
+                <p className="acte-detail">{detail}</p>
+                {jury && <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">Rejoindre le jury</button>}
               </li>
             ))}
           </ol>
@@ -188,7 +195,7 @@ export default function Home() {
 
       {/* TABLE RONDE */}
       <section id="table-ronde" className="tr">
-        <div className="wrap wrap-large tr-grille">
+        <div className="wrap tr-grille">
           <div className="tr-texte">
             <h2>L&rsquo;IA en entreprise&nbsp;: entre ambition et terrain</h2>
             <p>
@@ -223,10 +230,10 @@ export default function Home() {
 
       {/* OFFRES */}
       <section id="offres" className="packs">
-        <div className="wrap wrap-large">
+        <div className="wrap">
           <div className="packs-grille">
             <div className="packs-tete">
-              <h2>Trois façons de venir</h2>
+              <h2 className="titre">Trois façons de venir</h2>
               <p>Tarifs communiqués sous 48 h. Une participation réglée sur budget événement ou formation.</p>
             </div>
             {PACKS.map(({ nom, offre, points, pied, vedette, image }) => (
@@ -255,7 +262,7 @@ export default function Home() {
       {/* LIEU */}
       <section style={{ background: 'var(--bg)', padding: 'clamp(3rem, 6vw, 5rem) 0' }}>
         <div className="wrap">
-          <p className="label" style={{ marginBottom: '2rem' }}>Le lieu</p>
+          <h2 className="titre" style={{ marginBottom: '2.25rem' }}>Le lieu</h2>
           <div className="g2" style={{ gap: '2rem', marginBottom: '2.5rem' }}>
             {[
               { img: '/facade.jpg', alt: 'Façade du Théâtre de Paris, 15 rue Blanche' },
@@ -270,7 +277,7 @@ export default function Home() {
           </div>
           <div className="g2">
             <div>
-              <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', marginBottom: '1.5rem' }}>Théâtre de Paris</h2>
+              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', marginBottom: '1.5rem' }}>Théâtre de Paris</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {[
                   ['Adresse', '15 rue Blanche, 75009 Paris'],
@@ -313,12 +320,9 @@ export default function Home() {
       <section id="contact" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
         <div className="wrap g2r">
           <div>
-            <p className="label" style={{ marginBottom: '1rem' }}>Recevoir l&rsquo;offre</p>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.25rem)', marginBottom: '1rem', letterSpacing: '-0.025em' }}>
-              Réponse sous 48 h
-            </h2>
-            <p style={{ color: 'var(--ink-muted)', fontSize: '0.9375rem', marginBottom: '1.5rem' }}>
-              Remplissez ce formulaire. Nous revenons avec un devis clair et les détails pratiques.
+            <h2 className="titre">Recevoir l&rsquo;offre</h2>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '1.0625rem', margin: '1.25rem 0 1.5rem' }}>
+              Réponse sous 48 h, avec un devis clair et les détails pratiques.
             </p>
             <p style={{ fontSize: '0.875rem', color: 'var(--ink-faint)' }}>contact@union-eleves-imt.org</p>
             <Link href="/questions" className="lien-discret">Facturation, annulation : voir les questions</Link>

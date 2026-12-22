@@ -18,7 +18,7 @@ export default function HackathonPage() {
         {/* HERO */}
         <section style={{ background: '#141110', padding: 'clamp(5rem, 10vw, 9rem) 0 clamp(4rem, 8vw, 7rem)', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 20% 50%, rgba(184,146,74,0.08) 0%, transparent 60%)' }} />
-          <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem', position: 'relative', zIndex: 1 }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem', position: 'relative', zIndex: 1 }}>
             <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#B8924A', marginBottom: '1.5rem', fontFamily: 'Inter, sans-serif' }}>
               Lundi 1er mars 2027 &nbsp;·&nbsp; Théâtre de Paris &nbsp;·&nbsp; Ouvert aux élèves ingénieurs
             </p>
@@ -37,7 +37,7 @@ export default function HackathonPage() {
 
         {/* CE QUE TU GAGNES */}
         <section style={{ padding: 'clamp(4rem, 7vw, 6rem) 0', background: '#fff' }}>
-          <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem' }}>
             <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B8924A', marginBottom: '1rem' }}>
               Ce que tu gagnes
             </p>
@@ -74,7 +74,7 @@ export default function HackathonPage() {
 
         {/* ORANGE GRADUATE PROGRAM */}
         <section style={{ padding: 'clamp(4rem, 7vw, 6rem) 0', background: '#F6F1E9' }}>
-          <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'center' }}>
               <div>
                 <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B8924A', marginBottom: '1rem' }}>
@@ -118,7 +118,7 @@ export default function HackathonPage() {
 
         {/* FORMAT */}
         <section style={{ padding: 'clamp(4rem, 7vw, 6rem) 0', background: '#fff' }}>
-          <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem' }}>
             <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B8924A', marginBottom: '1rem' }}>
               Le déroulé
             </p>
@@ -147,7 +147,7 @@ export default function HackathonPage() {
 
         {/* QUI PEUT PARTICIPER */}
         <section style={{ padding: 'clamp(4rem, 7vw, 6rem) 0', background: '#F6F1E9' }}>
-          <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem' }}>
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem', alignItems: 'start' }}>
               <div>
                 <p style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B8924A', marginBottom: '1rem' }}>
@@ -200,7 +200,7 @@ export default function HackathonPage() {
 
       {/* FOOTER minimal */}
       <footer style={{ background: '#0a0a0a', color: 'rgba(246,241,233,0.4)', padding: '1.5rem 0', fontFamily: 'Inter, sans-serif', fontSize: '0.8125rem' }}>
-        <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 2.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 2.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>← Journée de l&rsquo;IA et de l&rsquo;innovation</Link>
           <span>Union des élèves de l&rsquo;IMT · Association loi 1901</span>
         </div>
