@@ -7,7 +7,7 @@ export default function Footer() {
         <span style={{ fontFamily: "'Playfair Display', Georgia, serif", color: 'rgba(246,241,233,0.7)', fontWeight: 600 }}>
           Journée de l&rsquo;IA et de l&rsquo;innovation
         </span>
-        <span>Union des élèves de l&rsquo;IMT · Association loi 1901</span>
+        <span>Théâtre de Paris, 15&nbsp;rue&nbsp;Blanche, 75009&nbsp;Paris</span>
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <Link href="/legal" className="link-hover" style={{ color: 'inherit', textDecoration: 'none' }}>Mentions légales</Link>
           <Link href="/privacy" className="link-hover" style={{ color: 'inherit', textDecoration: 'none' }}>Confidentialité</Link>

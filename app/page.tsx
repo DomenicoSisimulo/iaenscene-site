@@ -261,8 +261,8 @@ export default function Home() {
       {/* LIEU */}
       <section style={{ background: 'var(--bg)', padding: 'clamp(3rem, 6vw, 5rem) 0' }}>
         <div className="wrap">
-          <h2 className="titre" style={{ marginBottom: '2.25rem' }}>Le lieu</h2>
-          <div className="g2" style={{ gap: '2rem', marginBottom: '2.5rem' }}>
+          <h2 className="titre" style={{ marginBottom: '2.25rem' }}>Le Théâtre de Paris</h2>
+          <div className="g2" style={{ gap: '2rem' }}>
             {[
               { img: '/facade.jpg', alt: 'Façade du Théâtre de Paris, 15 rue Blanche' },
               { img: '/salle-variante.jpg', alt: 'Grande Salle du Théâtre de Paris vue de face, rideau rouge' },
@@ -273,26 +273,6 @@ export default function Home() {
                 <Image src={img} alt={alt} fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: 'cover' }} unoptimized loading="lazy" />
               </div>
             ))}
-          </div>
-          <div className="g2">
-            <div>
-              <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', marginBottom: '1.5rem' }}>Théâtre de Paris</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {[
-                  ['Adresse', '15 rue Blanche, 75009 Paris'],
-                  ['Accès', 'Métro Trinité (12) ou Saint-Lazare (3, 12, 13)'],
-                  ['Capacité', 'Grande Salle de 1 100 places'],
-                  ['B2B', 'Grand Foyer & Mezzanine toute la journée'],
-                  ['Horaires', '9h00 à 18h30'],
-                  ['PMR', 'Accès aux personnes à mobilité réduite'],
-                ].map(([k, v]) => (
-                  <div key={k as string} style={{ display: 'flex', gap: '1.5rem', fontSize: '0.9rem', flexWrap: 'wrap' }}>
-                    <span style={{ color: 'var(--gold)', minWidth: '5rem', fontWeight: 600 }}>{k as string}</span>
-                    <span style={{ color: 'var(--ink-muted)' }}>{v as string}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -306,25 +286,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ORGANISATEURS */}
-      <section className="organisateurs">
-        <div className="wrap">
-          <p className="organisateurs-label">Organisé par</p>
-          <h2>L&rsquo;Union des élèves de l&rsquo;IMT</h2>
-          <p>Association étudiante indépendante (loi 1901), avec des élèves des écoles du réseau des Mines et des Télécoms.</p>
-        </div>
-      </section>
-
       {/* CONTACT */}
-      <section id="contact" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
+      <section id="contact" style={{ background: 'var(--bg)', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
         <div className="wrap g2r">
           <div>
             <h2 className="titre">Recevoir l&rsquo;offre</h2>
             <p style={{ color: 'var(--ink-muted)', fontSize: '1.0625rem', margin: '1.25rem 0 1.5rem' }}>
               Réponse sous 48 h, avec un devis clair et les détails pratiques.
             </p>
-            <p style={{ fontSize: '0.875rem', color: 'var(--ink-faint)' }}>contact@union-eleves-imt.org</p>
-            <Link href="/questions" className="lien-discret">Facturation, annulation : voir les questions</Link>
+            <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)' }}>contact@union-eleves-imt.org</p>
+            <Link href="/questions" className="lien-discret">Accès, facturation, annulation : voir les questions</Link>
           </div>
           <div>
             {sent ? (
@@ -367,13 +338,22 @@ export default function Home() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                   <button type="submit" className="btn btn-fill" style={{ padding: '0.75rem 1.75rem', opacity: submitting ? 0.6 : 1 }} disabled={submitting}>{submitting ? 'Envoi…' : 'Envoyer'}</button>
                   {submitError && <p style={{ fontSize: '0.8125rem', color: 'var(--accent)', marginTop: '0.5rem' }}>{submitError}</p>}
-                  <p style={{ fontSize: '0.75rem', color: 'var(--ink-faint)', maxWidth: '24rem' }}>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', maxWidth: '24rem' }}>
                     Données utilisées uniquement pour répondre à votre demande. Aucun partage.
                   </p>
                 </div>
               </form>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* ORGANISATEURS */}
+      <section className="organisateurs">
+        <div className="wrap">
+          <p className="organisateurs-label">Organisé par</p>
+          <h2>L&rsquo;Union des élèves de l&rsquo;IMT</h2>
+          <p>Association étudiante indépendante (loi 1901), avec des élèves des écoles du réseau des Mines et des Télécoms.</p>
         </div>
       </section>
 

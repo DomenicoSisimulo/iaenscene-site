@@ -5,15 +5,16 @@ import Footer from '../Footer';
 
 export const metadata: Metadata = {
   title: "Questions · Journée de l'IA et de l'innovation · 1er mars 2027",
-  description: 'Facturation, annulation, changement de participant, langue et accès : les réponses pour la journée du 1er mars 2027 au Théâtre de Paris.',
+  description: 'Adresse, horaires, facturation, annulation, changement de participant et langue : les réponses pour la journée du 1er mars 2027 au Théâtre de Paris.',
 };
 
 const QUESTIONS = [
+  ['Adresse', 'Théâtre de Paris, 15 rue Blanche, 75009 Paris. Métro Trinité (ligne 12) ou Saint-Lazare (lignes 3, 12 et 13). Le théâtre est accessible aux personnes à mobilité réduite.'],
+  ['Horaires', 'De 9h00 à 18h30. La table ronde commence à 15h00, la finale du hackathon à 17h00.'],
   ['Facturation', "Sur un budget événement ou formation. Libellé de la facture : Participation à la Journée de l'IA et de l'innovation, 1er mars 2027. TVA non applicable, article 293 B du CGI."],
   ['Annulation', "Remboursement intégral jusqu'à 15 jours avant l'événement, et dans tous les cas si l'événement est annulé par les organisateurs."],
   ['Changer de participant', "Possible jusqu'à 48h avant, sans frais."],
   ['Langue', 'Principalement français. La table ronde peut inclure des échanges en anglais.'],
-  ['Accès', '15 rue Blanche, 75009 Paris. Métro Trinité (ligne 12) ou Saint-Lazare.'],
   ['Le soir ?', 'TEDxIMT Paris, événement indépendant, billetterie séparée.'],
 ];
 
