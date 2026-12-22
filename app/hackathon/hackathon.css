@@ -1,6 +1,6 @@
 /* Page hackathon : le théâtre (velours, crème, Playfair) sous des projecteurs bleu électrique (Archivo large, aplats francs) */
 .hk { --bleu: #2B25E6; --velours: #7C1517; --large: var(--font-archivo), 'Arial Black', sans-serif; background: var(--bg); }
-.hk h1, .hk h2, .hk dt, .hk-heure { font-family: var(--large); font-stretch: 125%; }
+.hk h1, .hk h2, .hk dt, .hk .hk-heure { font-family: var(--large); font-stretch: 125%; }
 .hk h2 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
 
 /* Scène d'ouverture */
@@ -45,24 +45,36 @@
 .hk-face-jury::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(200deg, rgba(43,37,230,0.92), rgba(43,37,230,0.66) 50%, rgba(43,37,230,0.5)); -webkit-mask-image: radial-gradient(ellipse 34% 15% at 46% 53%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 34% 15% at 46% 53%, transparent 55%, #000 100%); }
 .hk-face-jury::after { background: linear-gradient(rgba(14,10,90,0) 58%, rgba(14,10,90,0.94) 88%); }
 
-/* Déroulé */
+/* Ta journée : 9h à gauche, la bifurcation de 15h au milieu, la finale à droite */
 .hk-journee { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
-.hk-journee > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: stretch; }
-.hk-photo { position: relative; min-height: 520px; overflow: hidden; }
-.hk-journee ol { list-style: none; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); }
-.hk-heure { font-size: 1.0625rem; font-weight: 700; color: var(--bleu); }
-.hk-journee h3 { margin: 0.375rem 0 0.5rem; font-size: clamp(1.625rem, 2.7vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; }
-.hk-journee li > p:last-child { max-width: 52ch; font-size: 1.0625rem; color: var(--ink-muted); }
+.hk-plan { list-style: none; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr 1fr; gap: 0.5rem; min-height: 640px; }
+.hk-temps { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1.25rem, 2.2vw, 1.875rem); color: #fff; }
+.hk-temps::after { content: ''; position: absolute; inset: 0; }
+.hk-temps > p, .hk-temps > div { position: relative; z-index: 1; }
+.hk-heure { font-size: clamp(3rem, 6.4vw, 6rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.045em; }
+.hk-temps h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; }
+.hk-temps div p { margin-top: 0.625rem; max-width: 36ch; font-size: 1.0625rem; line-height: 1.45; }
+.hk-construis, .hk-finale { grid-row: 1 / 3; }
+.hk-construis::after { background: linear-gradient(rgba(20,8,8,0.68), rgba(20,8,8,0.05) 40%, rgba(20,8,8,0.9) 82%); }
+.hk-finale { grid-column: 3; }
+.hk-finale::after { background: linear-gradient(rgba(20,8,8,0.35), rgba(20,8,8,0) 38%, rgba(20,8,8,0.92) 80%); }
+.hk-retenu { grid-area: 1 / 2; background: var(--bleu); }
+.hk-public { grid-area: 2 / 2; background: var(--velours); }
+.hk-retenu .hk-heure, .hk-public .hk-heure { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 
-/* Orange, écoles, inscription : un titre à gauche, l'essentiel à droite */
-.hk-orange, .hk-ecoles, .hk-inscription { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
-.hk-orange > .wrap, .hk-ecoles > .wrap, .hk-inscription > .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: start; }
-.hk-orange { background: var(--velours); color: var(--bg); }
-.hk-orange p { max-width: 46ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
+/* Orange : ses couleurs à elle, pas celles du théâtre */
+.hk-orange { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #FF7900; color: #000; }
+.hk-orange > div { padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem); }
+.hk-orange-titre { padding-left: max(2.5rem, calc((100vw - 1200px) / 2)) !important; }
+.hk-orange-texte { background: #000; color: #fff; }
+.hk-orange p { max-width: 42ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
 .hk-orange p + p { margin-top: 1rem; }
-.hk-orange img { display: block; width: 72px; margin-top: 2rem; }
-.hk-ecoles p { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.4; text-wrap: pretty; }
-.hk-ecoles span { font: inherit; white-space: nowrap; }
+.hk-orange img { display: block; width: 80px; margin-bottom: 1.75rem; }
+
+/* Ouvert à tous, inscription : un titre à gauche, l'essentiel à droite */
+.hk-ouvert, .hk-inscription { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+.hk-ouvert > .wrap, .hk-inscription > .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: start; }
+.hk-ouvert p { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .hk-inscription { background: var(--bleu); color: #fff; }
 .hk-inscription p { max-width: 46ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; }
 .hk-inscription .hk-note { margin-top: 1rem; font-size: 0.9375rem; }
@@ -73,13 +85,20 @@
 
 @media (max-width: 900px) {
   .hk-faits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hk-journee > .wrap, .hk-orange > .wrap, .hk-ecoles > .wrap, .hk-inscription > .wrap { grid-template-columns: minmax(0, 1fr); }
-  .hk-photo { min-height: 0; height: clamp(300px, 60vw, 460px); }
+  .hk-ouvert > .wrap, .hk-inscription > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hk-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 360px 250px 360px; min-height: 0; }
+  .hk-construis { grid-area: 1 / 1 / 2 / 3; }
+  .hk-retenu { grid-area: 2 / 1; }
+  .hk-public { grid-area: 2 / 2; }
+  .hk-finale { grid-area: 3 / 1 / 4 / 3; }
 }
 @media (max-width: 700px) {
   .hk h1 { font-size: 14vw; white-space: normal; }
   .hk-faisceaux i { width: 70vw; }
-  .hk-duo { grid-template-columns: minmax(0, 1fr); }
+  .hk-duo, .hk-orange { grid-template-columns: minmax(0, 1fr); }
   .hk-face { min-height: 500px; }
   .hk .btn-clair { width: 100%; }
+  .hk-plan { grid-template-rows: 340px auto 340px; }
+  .hk-retenu, .hk-public { min-height: 260px; padding: 1.125rem; }
+  .hk-orange-titre { padding-left: 1.25rem !important; }
 }

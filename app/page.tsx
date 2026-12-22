@@ -24,7 +24,7 @@ const A_ANNONCER = 'D’autres intervenants annoncés en janvier';
 // Programme : trois actes. L'Acte III, vendu aux entreprises (siège au jury), a la scène éclairée et un bouton.
 const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; jury?: boolean; image: { src: string; taille: Taille; zone: Zone } }[] = [
   {
-    heure: '9h30 à 13h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Les Coulisses B2B se tiennent en parallèle.',
+    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Six heures pour construire un prototype. Les Coulisses B2B se tiennent en parallèle.',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [60, 1690, 760, 720] },
   },
   {
@@ -132,36 +132,35 @@ export default function Home() {
         <div className="g3 wrap" style={{ gap: 0 }}>
           {[
             {
-              img: '/mezzanine.jpg',
-              alt: 'Le Grand Foyer du Théâtre de Paris vu de la mezzanine',
-              label: 'Acte I · Le matin',
+              image: { src: '/mezzanine.jpg', taille: [5760, 3840] as Taille, zone: [900, 300, 4600, 3450] as Zone, alt: 'Le Grand Foyer du Théâtre de Paris vu de la mezzanine' },
+              label: 'Matin',
               title: 'Le hackathon',
-              text: "Des équipes d'élèves ingénieurs construisent un prototype en trois heures et demie. Vos experts les coachent et siègent au jury.",
-              lien: { href: '/hackathon', texte: 'Élève ingénieur ? Le hackathon est ouvert à ton école.' },
+              text: 'Des équipes d’étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.',
+              lien: { href: '/hackathon', texte: 'Étudiant à Paris ? Le hackathon est ouvert à tous.' },
             },
             {
-              img: '/foyer.jpg',
-              alt: 'Le Grand Foyer du Théâtre de Paris éclairé, espace de networking B2B',
+              image: { src: '/photos/coulisses.jpg', taille: [1280, 853] as Taille, zone: [130, 0, 1010, 853] as Zone, alt: 'Des professionnels discutent, un verre à la main' },
               label: 'Toute la journée',
               title: 'Les Coulisses',
-              text: "Le Grand Foyer et la Mezzanine accueillent les rencontres B2B : rendez-vous ciblés entre décideurs, experts et élèves.",
+              text: 'Le Grand Foyer et la Mezzanine accueillent les rencontres B2B : rendez-vous ciblés entre décideurs, experts et élèves.',
             },
             {
-              img: '/salle-variante.jpg',
-              alt: 'La grande scène du Théâtre de Paris, rideau rouge éclairé',
-              label: "Acte II · L'après-midi",
+              image: { src: '/scene-table-ronde.jpg', taille: [8192, 5464] as Taille, zone: [1632, 2445, 3392, 2544] as Zone, alt: 'Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024' },
+              credit: 'Photo : Tech.Rocks Summit 2024',
+              label: 'Après-midi',
               title: 'La table ronde',
-              text: "Un débat sur l'IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d'autres intervenants annoncés en janvier.",
+              text: 'Un débat sur l’IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d’autres intervenants annoncés en janvier.',
             },
-          ].map(({ img, alt, label, title, text, lien }) => (
-            <div key={title} className="card-hover">
+          ].map(({ image, label, title, text, lien, credit }) => (
+            <div key={title}>
               <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
-                <Image src={img} alt={alt} fill sizes="(max-width:640px) 100vw, 33vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized loading="lazy" />
+                <Cadrage {...image} />
+                {credit && <span className="credit">{credit}</span>}
               </div>
               <div style={{ padding: '1.75rem 1.5rem 2.5rem', background: 'var(--bg)' }}>
-                <p className="label" style={{ marginBottom: '0.75rem' }}>{label}</p>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>{title}</h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', lineHeight: 1.65 }}>{text}</p>
+                <p className="moment">{label}</p>
+                <h3 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>{title}</h3>
+                <p style={{ fontSize: '1rem', color: 'var(--ink-muted)', lineHeight: 1.6 }}>{text}</p>
                 {lien && <Link href={lien.href} className="lien-etudiant">{lien.texte}</Link>}
               </div>
             </div>
@@ -284,7 +283,7 @@ export default function Home() {
                   ['Accès', 'Métro Trinité (12) ou Saint-Lazare (3, 12, 13)'],
                   ['Capacité', 'Grande Salle de 1 100 places'],
                   ['B2B', 'Grand Foyer & Mezzanine toute la journée'],
-                  ['Horaires', '9h30 à 18h30'],
+                  ['Horaires', '9h00 à 18h30'],
                   ['PMR', 'Accès aux personnes à mobilité réduite'],
                 ].map(([k, v]) => (
                   <div key={k as string} style={{ display: 'flex', gap: '1.5rem', fontSize: '0.9rem', flexWrap: 'wrap' }}>

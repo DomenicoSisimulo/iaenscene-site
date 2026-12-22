@@ -23,7 +23,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Event",
   name: "Journée de l'IA et de l'innovation",
-  startDate: "2027-03-01T09:30:00+01:00",
+  startDate: "2027-03-01T09:00:00+01:00",
   endDate: "2027-03-01T18:30:00+01:00",
   location: {
     "@type": "Place",
