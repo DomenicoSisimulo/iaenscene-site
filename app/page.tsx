@@ -105,7 +105,7 @@ export default function Home() {
         action={<button className="btn btn-fill barre-action" onClick={() => goContact()}>Recevoir l&rsquo;offre</button>}
       />
 
-      {/* EN-TÊTE : la salle, et un petit carton avec l'essentiel */}
+      {/* EN-TÊTE : la salle, et un petit carton au centre avec l'essentiel */}
       <section className="salon">
         <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
         <div className="wrap">
