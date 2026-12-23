@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import { archivo } from '../polices';
 import EmailForm from './EmailForm';
 import Cadrage from '../Cadrage';
+import Decoupe, { type Lettre } from '../Decoupe';
 import Nav from '../Nav';
 import Footer from '../Footer';
 import '../decoupe.css';
@@ -16,9 +17,7 @@ export const metadata: Metadata = {
   description: "Six heures pour construire ton prototype IA, la grande scène du Théâtre de Paris pour le défendre devant un jury d'experts. Lundi 1er mars 2027, ouvert à tous.",
 };
 
-// Le titre est découpé lettre par lettre, comme sur une affiche punk : le Playfair du théâtre contre l'Archivo du hackathon.
-// Chaque lettre : [caractère, papier, police, rotation en degrés, décalage vertical en % de la ligne]
-type Lettre = [string, 'jaune' | 'rose' | 'noir' | 'blanc' | 'velours', 'large' | 'serree' | 'theatre', number, number];
+// Le titre de l'affiche : le Playfair du théâtre contre l'Archivo du hackathon.
 const TITRE: Lettre[][] = [
   [['H', 'jaune', 'large', -4, 2], ['A', 'noir', 'theatre', 3, -3], ['C', 'rose', 'serree', -2, 3], ['K', 'blanc', 'theatre', 4, -1]],
   [['A', 'velours', 'large', -3, 3], ['T', 'jaune', 'theatre', 3, -3], ['H', 'blanc', 'serree', -4, 1], ['O', 'noir', 'large', 2, 3], ['N', 'rose', 'theatre', -3, -2]],
@@ -45,14 +44,8 @@ export default function HackathonPage() {
             <p className="hk-date">Lundi 1er mars 2027, Théâtre&nbsp;de&nbsp;Paris</p>
             <div className="hk-affiche">
               <h1>
-                <span className="hk-lu">Hackathon IA</span>
-                {TITRE.map((mot, i) => (
-                  <span key={i} className={`hk-mot hk-mot-${i + 1}`} aria-hidden="true">
-                    {mot.map(([lettre, papier, police, r, y], j) => (
-                      <span key={j} className={`hk-lettre hk-${papier} hk-${police}`} style={{ transform: `translateY(${y}%) rotate(${r}deg)` }}>{lettre}</span>
-                    ))}
-                  </span>
-                ))}
+                <span className="lu">Hackathon IA</span>
+                {TITRE.map((mot, i) => <Decoupe key={i} lettres={mot} className={`hk-mot-${i + 1}`} />)}
               </h1>
               <div className="hk-intro">
                 <p>Six heures pour construire ton prototype. La&nbsp;grande scène du Théâtre de Paris pour le défendre.</p>
@@ -62,7 +55,7 @@ export default function HackathonPage() {
           </div>
         </section>
 
-        <section className="hk-faits hk-dechire" aria-label="En bref">
+        <section className="hk-faits dechire" aria-label="En bref">
           <dl className="wrap">
             {FAITS.map(([valeur, legende]) => (
               <div key={valeur}>
@@ -96,7 +89,7 @@ export default function HackathonPage() {
         </section>
 
         {/* La journée se sépare en deux à 15h, puis tout le monde se retrouve pour la finale */}
-        <section className="hk-journee hk-dechire">
+        <section className="hk-journee dechire">
           <div className="wrap">
             <h2>Ta journée</h2>
             <ol className="hk-plan">
@@ -146,14 +139,14 @@ export default function HackathonPage() {
           </div>
         </section>
 
-        <section className="hk-ouvert hk-dechire">
+        <section className="hk-ouvert dechire">
           <div className="wrap">
             <h2>Ouvert à tous.</h2>
             <p>Tu es à Paris le 1er mars ? Tu peux t&rsquo;inscrire, quelle que soit ton école. Les élèves des écoles des Mines, des Télécoms et d&rsquo;IP Paris sont prioritaires.</p>
           </div>
         </section>
 
-        <section id="inscription" className="hk-inscription hk-dechire">
+        <section id="inscription" className="hk-inscription dechire">
           <div className="wrap">
             <h2>Les inscriptions ouvrent en janvier 2027.</h2>
             <div>

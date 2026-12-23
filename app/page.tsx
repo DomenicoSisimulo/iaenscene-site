@@ -105,13 +105,15 @@ export default function Home() {
         action={<button className="btn btn-fill barre-action" onClick={() => goContact()}>Recevoir l&rsquo;offre</button>}
       />
 
-      {/* EN-TÊTE : le carton d'invitation */}
+      {/* EN-TÊTE : la salle, et un petit carton avec l'essentiel */}
       <section className="salon">
         <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
-        <div className="carton">
-          <h1>Journée de&nbsp;l&rsquo;IA<br />et de l&rsquo;innovation</h1>
-          <p className="carton-date">Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027<br />Théâtre de Paris</p>
-          <a href="#offres" className="btn btn-fill">Voir les offres</a>
+        <div className="wrap">
+          <div className="carton">
+            <h1>Journée de&nbsp;l&rsquo;IA<br />et de l&rsquo;innovation</h1>
+            <p>Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027, Théâtre&nbsp;de&nbsp;Paris</p>
+            <a href="#offres" className="btn btn-fill">Voir les offres</a>
+          </div>
         </div>
       </section>
 
