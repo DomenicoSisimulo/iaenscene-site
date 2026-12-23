@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SchoolTicker from './SchoolTicker';
 import Cadrage from './Cadrage';
+import Decoupe, { type Lettre } from './Decoupe';
+import { archivo } from './polices';
 import Nav from './Nav';
 import Footer from './Footer';
 
@@ -13,6 +15,12 @@ type Zone = [number, number, number, number];
 
 const SALLE = '/salle.jpg';
 const TAILLE_SALLE: Taille = [5760, 3840];
+
+// Avant-goût de la page Hackathon : le seul endroit de l'accueil où le style casse.
+const HACKATHON: Lettre[] = [
+  ['H', 'jaune', 'large', -5, 3], ['A', 'noir', 'theatre', 4, -3], ['C', 'rose', 'serree', -3, 3], ['K', 'blanc', 'theatre', 4, -2], ['A', 'velours', 'large', -3, 3],
+  ['T', 'jaune', 'theatre', 3, -3], ['H', 'blanc', 'serree', -4, 2], ['O', 'noir', 'large', 3, 2], ['N', 'rose', 'theatre', -4, -2],
+];
 
 // Table ronde. À chaque intervenant confirmé : ajouter une ligne ici (photo carrée, au moins 480 px de côté).
 const INTERVENANTS = [
@@ -128,14 +136,19 @@ export default function Home() {
           </div>
         </div>
         <div className="wrap jour-duo">
-          <div className="jour-hackathon">
+          <div className={`jour-hackathon ${archivo.variable}`}>
             <div className="jour-photo">
               <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2500, 3050]} alt="Le Grand Foyer du Théâtre de Paris vu de la mezzanine" />
             </div>
-            <p className="moment">Matin</p>
-            <h3>Le hackathon</h3>
-            <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
-            <Link href="/hackathon" className="lien-etudiant">Étudiant à Paris ? Le hackathon est ouvert à tous.</Link>
+            <h3>
+              <span className="lu">Le hackathon</span>
+              <Decoupe lettres={HACKATHON} />
+            </h3>
+            <div className="jour-papier">
+              <p className="moment">Matin</p>
+              <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
+              <Link href="/hackathon" className="lien-etudiant">Étudiant à Paris ? Le hackathon est ouvert à tous.</Link>
+            </div>
           </div>
           <div className="jour-table">
             <div className="jour-photo">

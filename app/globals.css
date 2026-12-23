@@ -144,6 +144,17 @@ label { display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bo
   .jour-hackathon .jour-photo { aspect-ratio: 4 / 3; }
 }
 
+/* Avant-goût du hackathon : photocopie rose, lettres découpées, papier jaune. Rien d'autre ne casse sur l'accueil. */
+.jour-hackathon { container-type: inline-size; }
+.jour-hackathon .jour-photo { isolation: isolate; margin: 0; background: var(--rose); transform: rotate(-1.6deg); }
+.jour-hackathon .cadrage { filter: grayscale(1) contrast(1.5) brightness(1.25); mix-blend-mode: multiply; }
+.jour-hackathon .jour-photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(11,7,9,0.5) 26%, transparent 30%) 0 0 / 5px 5px; mix-blend-mode: soft-light; }
+.jour .jour-hackathon h3 { position: relative; z-index: 2; margin: -8cqw -1cqw 0; font-size: 12.7cqw; line-height: 1; letter-spacing: 0; filter: drop-shadow(0 0.8cqw 1cqw rgba(0,0,0,0.35)); }
+.jour .jour-papier { position: relative; z-index: 1; margin: -4cqw 2cqw 0; padding: 8.5cqw 6cqw 6.5cqw; background: var(--jaune); transform: rotate(1.1deg); clip-path: polygon(0 1.5%, 12% 0, 30% 1.2%, 52% 0.2%, 74% 1.4%, 100% 0, 99.2% 34%, 100% 68%, 99.4% 99%, 82% 98%, 63% 100%, 41% 98.4%, 20% 100%, 0.6% 98.6%, 0 60%, 0.8% 28%); }
+.jour .jour-papier p:not(.moment) { font-weight: 500; color: var(--noir); }
+.jour-papier .moment { margin-bottom: 0.25rem; font-family: var(--large); font-stretch: 125%; font-weight: 800; color: var(--noir); }
+.jour-papier .lien-etudiant { color: var(--noir); font-size: 1rem; }
+
 /* ── LE THÉÂTRE ──────────────────────────────────────────── */
 .lieu { padding: clamp(4rem, 8vw, 7rem) 0; }
 .lieu-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(1.75rem, 3.4vw, 2.75rem); }
