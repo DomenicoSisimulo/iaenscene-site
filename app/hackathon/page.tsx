@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { Archivo, Inter, Playfair_Display } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
+import { archivo } from '../polices';
 import EmailForm from './EmailForm';
 import Cadrage from '../Cadrage';
 import Nav from '../Nav';
 import Footer from '../Footer';
+import '../decoupe.css';
 import './hackathon.css';
 
-const archivo = Archivo({ subsets: ['latin'], display: 'swap', axes: ['wdth'], variable: '--font-archivo' });
 const inter = Inter({ subsets: ['latin'], display: 'swap', weight: ['400', '500', '600', '700'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], display: 'swap', weight: ['600', '700'], variable: '--font-playfair' });
 

@@ -7,12 +7,20 @@ import SchoolTicker from './SchoolTicker';
 import Cadrage from './Cadrage';
 import Nav from './Nav';
 import Footer from './Footer';
+import { archivo } from './polices';
+import './decoupe.css';
 
 type Taille = [number, number];
 type Zone = [number, number, number, number];
 
 const SALLE = '/salle.jpg';
 const TAILLE_SALLE: Taille = [5760, 3840];
+
+// Le mot « hackathon » en lettres découpées, comme sur sa page : [lettre, papier, police, rotation en degrés]
+const DECOUPE: [string, string, string, number][][] = [
+  [['H', 'jaune', 'large', -5], ['A', 'noir', 'theatre', 4], ['C', 'rose', 'serree', -3], ['K', 'blanc', 'theatre', 5]],
+  [['A', 'blanc', 'large', 3], ['T', 'jaune', 'theatre', -4], ['H', 'noir', 'serree', 3], ['O', 'rose', 'large', -3], ['N', 'jaune', 'theatre', 4]],
+];
 
 // Table ronde. À chaque intervenant confirmé : ajouter une ligne ici (photo carrée, au moins 480 px de côté).
 const INTERVENANTS = [
@@ -101,10 +109,8 @@ export default function Home() {
       <section className="salon">
         <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
         <div className="carton">
-          <p className="carton-hote">L&rsquo;Union des élèves de l&rsquo;IMT<br />a l&rsquo;honneur de vous convier à la</p>
           <h1>Journée de&nbsp;l&rsquo;IA<br />et de l&rsquo;innovation</h1>
-          <p className="carton-date">Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027<br />au Théâtre de Paris</p>
-          <p className="carton-prog">Rencontres B2B, table ronde et hackathon</p>
+          <p className="carton-date">Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027<br />Théâtre de Paris</p>
           <a href="#offres" className="btn btn-fill">Voir les offres</a>
         </div>
       </section>
@@ -112,39 +118,53 @@ export default function Home() {
       {/* TICKER */}
       <SchoolTicker />
 
-      {/* LA JOURNÉE */}
-      <section className="jour">
+      {/* LA JOURNÉE : trois loges d'un théâtre à l'italienne. Le corporate au centre, la table ronde à droite,
+          et le hackathon, à gauche, qui ne respecte pas le cadre. */}
+      <section className={`loges ${archivo.variable}`}>
         <div className="wrap">
           <h2 className="titre">La journée</h2>
-        </div>
-        <div className="jour-coulisses">
-          <div className="jour-photo">
-            <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
-          </div>
-          <div className="jour-texte">
-            <p className="moment">Toute la journée</p>
-            <h3>Les Coulisses</h3>
-            <p>Au Grand Foyer et à la Mezzanine, sous les lustres, les décideurs rencontrent des experts et des élèves ingénieurs, sur rendez-vous ciblés.</p>
-          </div>
-        </div>
-        <div className="wrap jour-duo">
-          <div className="jour-hackathon">
-            <div className="jour-photo">
-              <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2500, 3050]} alt="Le Grand Foyer du Théâtre de Paris vu de la mezzanine" />
-            </div>
-            <p className="moment">Matin</p>
-            <h3>Le hackathon</h3>
-            <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
-            <Link href="/hackathon" className="lien-etudiant">Étudiant à Paris ? Le hackathon est ouvert à tous.</Link>
-          </div>
-          <div className="jour-table">
-            <div className="jour-photo">
-              <Cadrage src="/scene-table-ronde.jpg" taille={[8192, 5464]} zone={[1632, 2445, 3392, 2544]} alt="Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024" />
-              <span className="credit">Photo : Tech.Rocks Summit 2024</span>
-            </div>
-            <p className="moment">Après-midi</p>
-            <h3>La table ronde</h3>
-            <p>Un débat sur l&rsquo;IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d&rsquo;autres intervenants annoncés en janvier.</p>
+          <div className="loges-grille">
+            <article className="loge loge-coulisses">
+              <div className="loge-arche">
+                <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[1130, 40, 880, 1180]} alt="Un homme en costume trois pièces rit avec d’autres invités lors d’une réception" />
+              </div>
+              <div className="loge-texte">
+                <p className="moment">Toute la journée</p>
+                <h3>Les Coulisses</h3>
+                <p>Au Grand Foyer et à la Mezzanine, sous les lustres, les décideurs rencontrent des experts et des élèves ingénieurs, sur rendez-vous ciblés.</p>
+              </div>
+            </article>
+            <article className="loge loge-hackathon">
+              <div className="loge-arche">
+                <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2300, 3050]} />
+              </div>
+              <h3>
+                <span className="hk-lu">Le hackathon</span>
+                {DECOUPE.map((mot, i) => (
+                  <span key={i} className="loge-mot" aria-hidden="true">
+                    {mot.map(([lettre, papier, police, r], j) => (
+                      <span key={j} className={`hk-lettre hk-${papier} hk-${police}`} style={{ transform: `rotate(${r}deg)` }}>{lettre}</span>
+                    ))}
+                  </span>
+                ))}
+              </h3>
+              <div className="loge-texte">
+                <p className="moment">Matin</p>
+                <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
+                <Link href="/hackathon">Étudiant à Paris ? C&rsquo;est ouvert à tous.</Link>
+              </div>
+            </article>
+            <article className="loge loge-table">
+              <div className="loge-arche">
+                <Cadrage src="/scene-table-ronde.jpg" taille={[8192, 5464]} zone={[3330, 2560, 1640, 2180]} alt="Deux intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024" />
+              </div>
+              <div className="loge-texte">
+                <p className="moment">Après-midi</p>
+                <h3>La table ronde</h3>
+                <p>Un débat sur l&rsquo;IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d&rsquo;autres intervenants annoncés en janvier.</p>
+                <p className="loge-credit">Photo : Tech.Rocks Summit 2024</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>

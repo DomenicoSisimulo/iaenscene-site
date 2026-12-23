@@ -1,0 +1,15 @@
+/* Lettres découpées du hackathon, communes à la page hackathon et à sa loge sur l'accueil */
+.hk, .loge-hackathon { --jaune: #FFE500; --rose: #FF3D8F; --velours: #9A0F1C; --noir: #0B0709; --large: var(--font-archivo), 'Arial Black', sans-serif; }
+.hk-lettre { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; height: 1.12em; margin: 0 -0.012em; padding: 0 0.07em; }
+.hk-large { font-family: var(--large); font-stretch: 125%; font-weight: 800; font-size: 0.86em; height: 1.302em; }
+.hk-serree { font-family: var(--large); font-stretch: 62%; font-weight: 900; font-size: 1.16em; height: 0.966em; }
+.hk-theatre { font-family: var(--serif); font-weight: 700; padding-bottom: 0.1em; }
+.hk-jaune { background: var(--jaune); color: var(--noir); }
+.hk-rose { background: var(--rose); color: var(--noir); }
+.hk-noir { background: var(--noir); color: #fff; }
+.hk-blanc { background: #fff; color: var(--noir); }
+.hk-velours { background: var(--velours); color: #fff; }
+/* Coups de ciseaux : aucun papier n'est vraiment droit */
+.hk-lettre:nth-child(odd) { clip-path: polygon(2% 4%, 97% 0, 100% 96%, 4% 100%); }
+.hk-lettre:nth-child(even) { clip-path: polygon(0 0, 100% 5%, 96% 100%, 1% 95%); }
+.hk-lettre:nth-child(3n) { clip-path: polygon(4% 2%, 62% 0, 100% 3%, 97% 97%, 0 100%); }

@@ -1,6 +1,6 @@
 /* Page hackathon : une affiche punk collée sur le théâtre. Jaune, rose et noir en aplats, papier déchiré,
    photocopie ; les photos de la salle et le Playfair des titres d'étapes gardent la tenue du lieu. */
-.hk { --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --ink: #0B0709; --bg-dark: #0B0709; --jaune: #FFE500; --rose: #FF3D8F; --velours: #9A0F1C; --noir: #0B0709; --large: var(--font-archivo), 'Arial Black', sans-serif; background: var(--noir); }
+.hk { --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --ink: #0B0709; --bg-dark: #0B0709; background: var(--noir); }
 .hk h2, .hk dt, .hk .hk-heure { font-family: var(--large); font-stretch: 125%; }
 .hk h2 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
 .hk a:focus-visible, .hk button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
@@ -26,24 +26,10 @@
 .hk-date { margin-bottom: 1.25rem; font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; }
 .hk-affiche { container-type: inline-size; position: relative; }
 .hk h1 { display: flex; flex-wrap: wrap; gap: 0.75cqw 0; margin: 0 -0.5cqw; font-size: 12.4cqw; line-height: 1; filter: drop-shadow(0 0.5cqw 0.6cqw rgba(0,0,0,0.45)); }
-.hk-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hk-mot { display: flex; }
 .hk-mot-1 { flex: 4 1 auto; }
 .hk-mot-2 { flex: 5 1 auto; }
 .hk-mot-3 { flex: 0 0 34cqw; font-size: 14.5cqw; }
-.hk-lettre { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; height: 1.12em; margin: 0 -0.012em; padding: 0 0.07em; }
-.hk-large { font-family: var(--large); font-stretch: 125%; font-weight: 800; font-size: 0.86em; height: 1.302em; }
-.hk-serree { font-family: var(--large); font-stretch: 62%; font-weight: 900; font-size: 1.16em; height: 0.966em; }
-.hk-theatre { font-family: var(--serif); font-weight: 700; padding-bottom: 0.1em; }
-.hk-jaune { background: var(--jaune); color: var(--noir); }
-.hk-rose { background: var(--rose); color: var(--noir); }
-.hk-noir { background: var(--noir); color: #fff; }
-.hk-blanc { background: #fff; color: var(--noir); }
-.hk-velours { background: var(--velours); color: #fff; }
-/* Coups de ciseaux : aucun papier n'est vraiment droit */
-.hk-lettre:nth-child(odd) { clip-path: polygon(2% 4%, 97% 0, 100% 96%, 4% 100%); }
-.hk-lettre:nth-child(even) { clip-path: polygon(0 0, 100% 5%, 96% 100%, 1% 95%); }
-.hk-lettre:nth-child(3n) { clip-path: polygon(4% 2%, 62% 0, 100% 3%, 97% 97%, 0 100%); }
 .hk-intro { position: absolute; right: 0; bottom: 1cqw; width: 60cqw; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
 .hk-intro p { max-width: 34ch; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); line-height: 1.45; }
 .hk .hk-btn { flex-shrink: 0; padding: 1rem 1.75rem; font-size: 1.0625rem; font-weight: 700; }
