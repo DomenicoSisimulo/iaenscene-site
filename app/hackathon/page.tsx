@@ -6,7 +6,6 @@ import Cadrage from '../Cadrage';
 import Decoupe, { type Lettre } from '../Decoupe';
 import Nav from '../Nav';
 import Footer from '../Footer';
-import '../decoupe.css';
 import './hackathon.css';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', weight: ['400', '500', '600', '700'], variable: '--font-inter' });
