@@ -69,7 +69,7 @@ export default async function ProgrammePage() {
             </ol>
           ) : (
             <p className="affiche-texte">
-              Une soirée de talks, avec un entracte et un temps d&rsquo;échange à la fin. Les noms des conférenciers et les
+              Huit talks, dont un en duo, un entracte et un temps d&rsquo;échange à la fin. Les noms des conférenciers et les
               titres des talks seront annoncés en janvier 2027.
             </p>
           )}

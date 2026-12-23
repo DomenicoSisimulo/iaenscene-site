@@ -2,7 +2,7 @@
  * Direction artistique du site public : un théâtre à l'italienne.
  * Le noir est celui de la scène, le rouge celui du velours, le texte est ivoire.
  * Tout ce qui porte une couleur ou un ornement vient des photos du Théâtre de Paris
- * (public/theatre) : pas de dégradé décoratif, pas de filet, pas de petite étiquette.
+ * (public/theatre) et du X de TEDx : pas de dégradé décoratif, pas de filet, pas de petite étiquette.
  */
 
 :root {
@@ -12,6 +12,8 @@
   --velours: #7d0a10;
   --rouge: #eb0028;
   --velours-photo: url('/theatre/velours.jpg');
+  /* Le rideau entier du théâtre, redressé de face ; le motif se répète sans raccord visible. */
+  --rideau-photo: url('/theatre/rideau.webp');
   --barre: 4.5rem;
   --marge: clamp(1.375rem, 8vw, 8rem);
   /* Largeur d'un pan ouvert, en part de la moitié d'écran qu'il couvre fermé. */
@@ -33,7 +35,7 @@ main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
 
 /* ── Titres ── */
 .page h1, .lever h1, .affiche h1, .fond-velours h1,
-.bloc h2, .colonne h2, .pole h2, .reponse h2, .texte-legal h2 {
+.bloc h2, .colonne h2, .reponse h2, .texte-legal h2 {
   font-family: var(--font-titres), Georgia, serif;
   font-weight: 400;
   line-height: 1;
@@ -124,10 +126,11 @@ main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
 }
 
 /* ── Velours ── */
-.rideau, .pan, .fond-velours, .menu-rideau, .loge, .portrait {
-  background-color: #4d0307;
-  background-image: var(--velours-photo);
-  background-size: cover;
+.loge, .loge-close {
+  background: #4d0307 var(--velours-photo) 0 0 / cover;
+}
+.rideau, .pan, .fond-velours, .menu-rideau {
+  background: #4d0307 var(--rideau-photo) 0 100% / auto 100% repeat-x;
 }
 
 /* Les pans ouverts, de part et d'autre de la page. */
@@ -140,7 +143,7 @@ main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
   pointer-events: none;
 }
 .pan-g { left: 0; transform: scaleX(var(--repli)); transform-origin: left; }
-.pan-d { right: 0; transform: scaleX(var(--repli)); transform-origin: right; background-position: 20% 0; }
+.pan-d { right: 0; transform: scaleX(var(--repli)); transform-origin: right; background-position: 40vh 100%; }
 .pan::after {
   content: '';
   position: absolute;
@@ -185,7 +188,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
   overflow: hidden;
   background: var(--noir);
 }
-.lever-salle { object-fit: cover; object-position: 62% 60%; }
+.lever-scene { object-fit: cover; object-position: 41% 88%; }
 .lever-noir { position: absolute; inset: 0; background: #000; opacity: calc(0.75 - 0.75 * var(--o)); }
 .rideau {
   position: absolute;
@@ -196,14 +199,14 @@ body:has(.fond-velours-plein) .pan { display: none; }
   will-change: transform;
 }
 .rideau-g { left: 0; transform-origin: left; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); }
-.rideau-d { right: 0; transform-origin: right; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); background-position: 20% 0; }
+.rideau-d { right: 0; transform-origin: right; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); background-position: 40vh 100%; }
 .rideau::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
     linear-gradient(to left, rgb(0 0 0 / calc(0.6 * var(--o))), transparent 7%),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 26%, transparent 68%, rgb(0 0 0 / 0.65));
+    linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 26%);
 }
 .rideau-d::after { scale: -1 1; }
 .rideau-g::before, .rideau-d::before {
@@ -225,12 +228,12 @@ body:has(.fond-velours-plein) .pan { display: none; }
   justify-content: center;
   gap: clamp(1.25rem, 3.2vh, 2.25rem);
   height: 100%;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem calc(13svh - 0.5rem);
   text-align: center;
   opacity: calc(1 - var(--o) * 3.4);
 }
 .lever[data-ouvert='oui'] .lever-titre { visibility: hidden; }
-.lever h1 { font-size: clamp(4.25rem, min(15vw, 21.5vh), 13rem); line-height: 0.86; letter-spacing: -0.025em; }
+.lever h1 { font-size: clamp(4.25rem, min(15vw, 19.5vh), 13rem); line-height: 0.86; letter-spacing: -0.025em; }
 .lever-titre p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45; }
 
 /* ── Sections ── */
@@ -249,7 +252,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .conferenciers > .lien { display: inline-block; margin-top: 2.5rem; }
 
 .soiree { padding-top: clamp(4.5rem, 11vw, 9.5rem); }
-.soiree > img { display: block; width: 100%; height: clamp(16rem, 42vw, 48rem); object-fit: cover; object-position: 50% 60%; }
+.soiree > img { display: block; width: 100%; height: clamp(16rem, 50vw, 56rem); object-fit: cover; object-position: 50% 62%; }
 .soiree .bloc { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
 
 .tedx h2 { font-size: clamp(1.875rem, 3vw, 2.75rem); }
@@ -264,8 +267,10 @@ body:has(.fond-velours-plein) .pan { display: none; }
   padding: 0;
   list-style: none;
 }
-.loges li { flex: 0 1 10.25rem; min-width: 0; }
-.loges:not(.loges-fermees) li { flex-basis: 14rem; }
+.loges li { flex: 0 1 14rem; min-width: 0; }
+.loges .duo { flex-basis: 26rem; }
+.loges .duo .loge { aspect-ratio: 26 / 20.07; border-radius: 30% 30% 0 0 / 22% 22% 0 0; }
+.loges .duo .loge::after { aspect-ratio: 8; }
 .loge {
   position: relative;
   aspect-ratio: 3 / 4.3;
@@ -291,12 +296,28 @@ body:has(.fond-velours-plein) .pan { display: none; }
   border-top: 5px solid #8f0c13;
   background: url('/theatre/devant-de-loge.jpg') 50% 0 / auto 100%;
 }
-.loges-fermees li:nth-child(2n) .loge { background-position: 60% 0; }
-.loges-fermees li:nth-child(3n) .loge { background-position: 100% 0; }
 .loges li:nth-child(2n) .loge::after { background-position: 2% 0; }
 .loges li:nth-child(2n + 1) .loge::after { background-position: 98% 0; }
 .loge-nom { margin-top: 1rem; font-family: var(--font-titres), Georgia, serif; font-size: 1.5rem; line-height: 1.1; }
 .loge-titre { margin-top: 0.375rem; color: var(--cendre); font-size: 0.9688rem; line-height: 1.4; }
+
+/* Loges fermées : deux étages, chacun derrière sa balustrade. */
+.balcons { --u: clamp(3.25rem, 9.2vw, 9.25rem); display: grid; justify-items: center; gap: calc(var(--u) * 0.2); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.etage { position: relative; display: flex; gap: calc(var(--u) * 0.07); padding: 0 calc(var(--u) * 0.12) calc(var(--u) * 0.24); }
+.etage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--u) * 0.34);
+  border-top: max(3px, calc(var(--u) * 0.035)) solid #8f0c13;
+  background: url('/theatre/devant-de-loge.jpg') 50% 0 / auto 100% repeat-x;
+}
+.loge-close { position: relative; width: var(--u); height: calc(var(--u) * 1.4); border-radius: 46% 46% 0 0 / 30% 30% 0 0; }
+.loge-duo { width: calc(var(--u) * 2.07); border-radius: 30% 30% 0 0 / 34% 34% 0 0; }
+.loge-close:nth-child(2n) { background-position: 60% 0; }
+.loge-close:nth-child(3n) { background-position: 100% 0; }
+.loge-close::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to bottom, rgb(0 0 0 / 0.75), transparent 40%, transparent 60%, rgb(0 0 0 / 0.55)); }
+.bloc-suite .balcons { margin-top: 0; }
 
 /* ── Pages intérieures ── */
 .page { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
@@ -329,12 +350,12 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .note { margin-top: 3.5rem !important; color: var(--cendre); text-align: center; }
 
 /* ── Programme : une affiche imprimée, posée devant le rideau ── */
-.fond-velours { position: relative; padding: clamp(2.5rem, 6vw, 5rem) 1.125rem clamp(3rem, 7vw, 6rem); background-position: center top; }
+.fond-velours { position: relative; padding: clamp(2.5rem, 6vw, 5rem) 1.125rem clamp(7rem, 13vw, 11rem); background-position: 50% 100%; background-size: auto max(100%, 48rem); }
 .fond-velours::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 30%, transparent 70%, rgb(0 0 0 / 0.8));
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 30%);
 }
 .affiche {
   position: relative;
@@ -393,20 +414,22 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .questions details[open] summary::after { content: '\2212'; }
 .questions details p { max-width: 40rem; padding-bottom: 1.75rem; color: var(--cendre); }
 
-/* ── Équipe ── */
-.pole { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--marge) 0; text-align: center; }
-.pole h2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
-.rang { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.25rem clamp(1rem, 2.4vw, 2rem); margin: 0; padding: 0; list-style: none; }
-.pole .rang { margin-top: 2.25rem; }
-.fiche { width: 9.5rem; text-align: center; color: var(--cendre); font-size: 0.9375rem; line-height: 1.4; }
-.fiche h3 { margin-top: 0.875rem; color: var(--ivoire); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
-.fiche h3 + p { margin-top: 0.25rem; }
-.fiche-role { color: var(--ivoire); }
-.portrait { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.portrait span { color: var(--ivoire); font-family: var(--font-titres), Georgia, serif; font-size: 3.5rem; line-height: 1; }
-.rang-direction .fiche { width: 13rem; }
-.rang-direction .portrait span { color: var(--ivoire); font-size: 5rem; }
+/* ── Équipe : une grille, tout le monde à la même taille ── */
+.equipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem clamp(0.875rem, 1.6vw, 1.5rem); max-width: 74rem; margin: 0 auto; padding: 0 var(--marge); list-style: none; }
+.equipe li { min-width: 0; text-align: center; color: var(--cendre); font-size: 0.9375rem; line-height: 1.4; }
+.equipe h2 { margin-top: 0.875rem; color: var(--ivoire); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.equipe .equipe-role { margin-top: 0.25rem; color: var(--ivoire); text-wrap: balance; }
+.portrait {
+  position: relative;
+  aspect-ratio: 184 / 196;
+  overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 184 196'%3E%3ClinearGradient id='r' x2='0' y2='1'%3E%3Cstop stop-color='%23eb0028'/%3E%3Cstop offset='1' stop-color='%238a0714'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23r)' d='M-22-18H40L206 202h-62zM144-18h62L40 202h-62z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    #0c0c0c;
+}
+.portrait img { position: absolute; inset: auto 0 0; width: 100%; height: auto; }
+.portrait .portrait-plein { inset: 0; height: 100%; object-fit: cover; object-position: top; }
+.portrait::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent); }
 
 /* ── Formulaires ── */
 .formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -487,14 +510,13 @@ body:has(.fond-velours-plein) .pan { display: none; }
   :root { --repli: 0.05; --barre: 4rem; }
   .barre { gap: 1rem; }
   .barre-logo img { width: 5rem; }
-  .loges { gap: 1.75rem 0.875rem; }
-  .loges li { flex: 0 0 calc((100% - 1.75rem) / 3); }
-  .loge-nom { font-size: 1rem; }
-  .rang { gap: 1.75rem 0.75rem; }
-  .fiche { width: calc((100% - 1.5rem) / 3); font-size: 0.8125rem; }
-  .fiche h3 { font-size: 0.9375rem; }
-  .portrait span { font-size: 2.75rem; }
-  .rang-direction .fiche { width: 11rem; }
+  .loges { gap: 2rem 0.875rem; }
+  .loges li { flex: 0 0 calc((100% - 0.875rem) / 2); }
+  .loges .duo { flex-basis: 100%; }
+  .loge-nom { font-size: 1.25rem; }
+  .equipe { grid-template-columns: repeat(3, 1fr); gap: 1.75rem 0.75rem; padding-inline: 1.375rem; }
+  .equipe li { font-size: 0.8125rem; }
+  .equipe h2 { font-size: 0.9375rem; }
   .intentions div { grid-template-columns: 1fr; }
   .formulaire { grid-template-columns: 1fr; }
   .newsletter-form { flex-direction: column; }

@@ -33,17 +33,18 @@ export default function HomeContent({ settings, speakers }: Props) {
 
         <section className="bloc conferenciers">
           <h2>Conférenciers</h2>
-          {speakers.length === 0 && <p>Leurs noms seront annoncés en janvier 2027.</p>}
+          {speakers.length === 0 && <p>Huit talks, dont un en duo. Les noms seront annoncés en janvier 2027.</p>}
           <Loges speakers={speakers} />
           {speakers.length > 0 && <Link href="/speakers" className="lien">Tous les conférenciers</Link>}
         </section>
 
         <section className="soiree">
           <Image
-            src="/theatre/frange.jpg"
-            alt="Le rideau de velours rouge du Théâtre de Paris et sa frange dorée, au ras du plateau."
-            width={1217}
-            height={987}
+            src="/theatre/scene-cote.jpg"
+            alt="La scène vue depuis le premier balcon du Théâtre de Paris."
+            width={2496}
+            height={1664}
+            quality={88}
             sizes="100vw"
           />
           <div className="bloc">

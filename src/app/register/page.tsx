@@ -16,8 +16,9 @@ export default function Register() {
         <Image
           src="/theatre/fauteuils.jpg"
           alt="Les rangées de fauteuils rouges du Théâtre de Paris."
-          width={1428}
-          height={812}
+          width={2460}
+          height={900}
+          quality={88}
           sizes="100vw"
           className="bandeau bandeau-fauteuils"
           priority

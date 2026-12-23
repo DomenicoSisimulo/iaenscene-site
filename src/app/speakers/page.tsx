@@ -32,7 +32,7 @@ export default async function Speakers() {
         <header className="entete">
           <h1>Conférenciers</h1>
           {speakers.length === 0 && (
-            <p>Leurs noms seront annoncés en janvier 2027.</p>
+            <p>Huit talks, dont un en duo. Les noms seront annoncés en janvier 2027.</p>
           )}
         </header>
         <div className="bloc bloc-suite">

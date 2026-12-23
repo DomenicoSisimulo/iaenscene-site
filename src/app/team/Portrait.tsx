@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 
-/* La photo si elle répond, sinon l'initiale sur le velours. */
-export default function Portrait({ photo, nom }: { photo: string; nom: string }) {
+/* Le X rouge de TEDx, et devant lui le portrait détouré. Sans photo, le X reste seul. */
+export default function Portrait({ detoure, photo, nom }: { detoure: string | null; photo: string; nom: string }) {
   const [absente, setAbsente] = useState(!photo);
   const ref = useRef<HTMLImageElement>(null);
 
-  // L'image a pu échouer avant que la page soit interactive.
+  // La photo a pu échouer avant que la page soit interactive.
   useEffect(() => {
     const img = ref.current;
     if (img?.complete && img.naturalWidth === 0) setAbsente(true);
@@ -15,12 +16,12 @@ export default function Portrait({ photo, nom }: { photo: string; nom: string })
 
   return (
     <div className="portrait">
-      {absente ? (
-        <span aria-hidden>{nom.charAt(0)}</span>
-      ) : (
+      {detoure ? (
+        <Image src={detoure} alt={nom} width={640} height={640} sizes="(max-width: 48rem) 33vw, 13rem" quality={88} />
+      ) : !absente ? (
         // eslint-disable-next-line @next/next/no-img-element -- hébergeur libre, choisi dans l'admin
-        <img ref={ref} src={photo} alt={nom} loading="lazy" onError={() => setAbsente(true)} />
-      )}
+        <img ref={ref} src={photo} alt={nom} className="portrait-plein" loading="lazy" onError={() => setAbsente(true)} />
+      ) : null}
     </div>
   );
 }

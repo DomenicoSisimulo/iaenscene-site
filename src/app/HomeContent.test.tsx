@@ -13,9 +13,10 @@ describe('Accueil', () => {
     expect(container).not.toHaveTextContent(/22 février/);
   });
 
-  it('garde les cinq loges fermées tant qu’aucun conférencier n’est publié', () => {
+  it('garde une loge fermée par talk, dont une double, tant qu’aucun conférencier n’est publié', () => {
     const { container } = render(<HomeContent settings={{}} speakers={[]} />);
-    expect(container.querySelectorAll('.loge')).toHaveLength(5);
+    expect(container.querySelectorAll('.loge-close')).toHaveLength(8);
+    expect(container.querySelectorAll('.loge-duo')).toHaveLength(1);
     expect(screen.queryByRole('link', { name: 'Tous les conférenciers' })).toBeNull();
   });
 

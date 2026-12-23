@@ -20,8 +20,9 @@ export default function AboutContent() {
         <Image
           src="/theatre/balcons.jpg"
           alt="Les balcons du Théâtre de Paris, leurs dorures et leurs appliques allumées."
-          width={2052}
-          height={748}
+          width={2790}
+          height={960}
+          quality={88}
           sizes="100vw"
           className="bandeau"
           priority

@@ -8,7 +8,7 @@ import { EVENEMENT } from '@/lib/evenement';
 
 /*
  * L'accueil commence rideau fermé. En descendant, les deux pans s'écartent et
- * découvrent la salle du Théâtre de Paris. Le script ne fait qu'écrire --o
+ * découvrent la scène du Théâtre de Paris. Le script ne fait qu'écrire --o
  * (0 = fermé, 1 = ouvert) ; tout le mouvement est décrit dans theatre.css.
  */
 export default function LeverDeRideau({ date, lieu }: { date: string; lieu: string }) {
@@ -40,11 +40,12 @@ export default function LeverDeRideau({ date, lieu }: { date: string; lieu: stri
     <section className="lever" ref={ref}>
       <div className="lever-cadre">
         <Image
-          src="/theatre/salle.jpg"
-          alt="La salle du Théâtre de Paris vue de la scène : fauteuils rouges, balcons et loges."
+          src="/theatre/scene-face.jpg"
+          alt="La scène du Théâtre de Paris, rideau ouvert, avec les lettres TEDxIMT Paris et le rond rouge."
           fill
-          sizes="100vw"
-          className="lever-salle"
+          quality={88}
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+          className="lever-scene"
         />
         <div className="lever-noir" aria-hidden />
         <div className="rideau rideau-g" aria-hidden />
