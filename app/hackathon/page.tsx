@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo } from 'next/font/google';
+import { Archivo, Inter, Playfair_Display } from 'next/font/google';
 import EmailForm from './EmailForm';
 import Cadrage from '../Cadrage';
 import Nav from '../Nav';
@@ -7,6 +7,8 @@ import Footer from '../Footer';
 import './hackathon.css';
 
 const archivo = Archivo({ subsets: ['latin'], display: 'swap', axes: ['wdth'], variable: '--font-archivo' });
+const inter = Inter({ subsets: ['latin'], display: 'swap', weight: ['400', '500', '600', '700'], variable: '--font-inter' });
+const playfair = Playfair_Display({ subsets: ['latin'], display: 'swap', weight: ['600', '700'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
   title: "Hackathon IA · Journée de l'IA et de l'innovation · 1er mars 2027",
@@ -31,7 +33,7 @@ const FAITS = [
 
 export default function HackathonPage() {
   return (
-    <div className={`hk ${archivo.variable}`}>
+    <div className={`hk ${archivo.variable} ${inter.variable} ${playfair.variable}`}>
       <Nav actif="hackathon" action={<a href="#inscription" className="btn btn-fill barre-action">Participer</a>} />
 
       <main>

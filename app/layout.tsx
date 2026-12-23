@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", weight: ["400", "500", "600", "700"], variable: "--font-inter" });
-const playfair = Playfair_Display({ subsets: ["latin"], display: "swap", weight: ["400", "600", "700"], variable: "--font-playfair" });
+// Le Didot des affiches et des maisons parisiennes, et une linéale géométrique des années 1920. La page hackathon a ses propres polices.
+const bodoni = Bodoni_Moda({ subsets: ["latin"], display: "swap", axes: ["opsz"], variable: "--font-bodoni" });
+const jost = Jost({ subsets: ["latin"], display: "swap", variable: "--font-jost" });
 
 export const metadata: Metadata = {
   title: "Journée de l'IA et de l'innovation · 1er mars 2027 · Théâtre de Paris",
@@ -47,7 +48,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="fr" className={`${bodoni.variable} ${jost.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>

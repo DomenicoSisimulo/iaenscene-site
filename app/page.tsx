@@ -24,7 +24,7 @@ const A_ANNONCER = 'D’autres intervenants annoncés en janvier';
 // Programme : trois actes. L'Acte III, vendu aux entreprises (siège au jury), a la scène éclairée et un bouton.
 const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; jury?: boolean; image: { src: string; taille: Taille; zone: Zone } }[] = [
   {
-    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Six heures pour construire un prototype. Les Coulisses B2B se tiennent en parallèle.',
+    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Un prototype en six heures. Les Coulisses B2B en parallèle.',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [60, 1690, 760, 720] },
   },
   {
@@ -97,27 +97,15 @@ export default function Home() {
         action={<button className="btn btn-fill barre-action" onClick={() => goContact()}>Recevoir l&rsquo;offre</button>}
       />
 
-      {/* HERO */}
-      <section style={{ position: 'relative', minHeight: '100dvh', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingTop: '5rem', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0 }}>
-          <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
-          <div className="hero-voile" />
-        </div>
-        <div className="wrap" style={{ position: 'relative', zIndex: 1, width: '100%', paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-          <p className="hero-date">Lundi 1er mars 2027, Théâtre&nbsp;de&nbsp;Paris</p>
-          <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(2.75rem, 9vw, 8rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 0.9, color: '#F6F1E9', marginBottom: '2rem' }}>
-            Journée<br />
-            <span style={{ color: 'var(--gold)' }}>de l&rsquo;IA</span><br />
-            &amp; Innovation
-          </h1>
-          <p style={{ fontSize: 'clamp(0.9375rem, 1.5vw, 1.125rem)', color: 'rgba(246,241,233,0.72)', maxWidth: '44ch', lineHeight: 1.65, marginBottom: '2.5rem' }}>
-            Hackathon, rencontres B2B et table ronde : entreprises et élèves ingénieurs réunis autour de l&rsquo;IA.
-          </p>
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <a href="#offres" style={{ background: '#F6F1E9', border: '2px solid #F6F1E9', color: '#141110', padding: '0.875rem 2rem', fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', letterSpacing: '0.03em' }}>
-              Voir les offres
-            </a>
-          </div>
+      {/* EN-TÊTE : le carton d'invitation */}
+      <section className="salon">
+        <Image src="/salle.jpg" alt="Grande Salle du Théâtre de Paris, fauteuils rouges et balcons dorés" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center' }} unoptimized priority />
+        <div className="carton">
+          <p className="carton-hote">L&rsquo;Union des élèves de l&rsquo;IMT<br />a l&rsquo;honneur de vous convier à la</p>
+          <h1>Journée de&nbsp;l&rsquo;IA<br />et de l&rsquo;innovation</h1>
+          <p className="carton-date">Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027<br />au Théâtre de Paris</p>
+          <p className="carton-prog">Rencontres B2B, table ronde et hackathon</p>
+          <a href="#offres" className="btn btn-fill">Voir les offres</a>
         </div>
       </section>
 
@@ -125,46 +113,39 @@ export default function Home() {
       <SchoolTicker />
 
       {/* LA JOURNÉE */}
-      <section style={{ background: 'var(--bg)', padding: 'clamp(3.5rem, 7vw, 7rem) 0' }}>
-        <div className="wrap" style={{ marginBottom: '3rem' }}>
+      <section className="jour">
+        <div className="wrap">
           <h2 className="titre">La journée</h2>
         </div>
-        <div className="g3 wrap" style={{ gap: 0 }}>
-          {[
-            {
-              image: { src: '/mezzanine.jpg', taille: [5760, 3840] as Taille, zone: [900, 300, 4600, 3450] as Zone, alt: 'Le Grand Foyer du Théâtre de Paris vu de la mezzanine' },
-              label: 'Matin',
-              title: 'Le hackathon',
-              text: 'Des équipes d’étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.',
-              lien: { href: '/hackathon', texte: 'Étudiant à Paris ? Le hackathon est ouvert à tous.' },
-            },
-            {
-              image: { src: '/photos/coulisses.jpg', taille: [1280, 853] as Taille, zone: [130, 0, 1010, 853] as Zone, alt: 'Des professionnels discutent, un verre à la main' },
-              label: 'Toute la journée',
-              title: 'Les Coulisses',
-              text: 'Le Grand Foyer et la Mezzanine accueillent les rencontres B2B : rendez-vous ciblés entre décideurs, experts et élèves.',
-            },
-            {
-              image: { src: '/scene-table-ronde.jpg', taille: [8192, 5464] as Taille, zone: [1632, 2445, 3392, 2544] as Zone, alt: 'Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024' },
-              credit: 'Photo : Tech.Rocks Summit 2024',
-              label: 'Après-midi',
-              title: 'La table ronde',
-              text: 'Un débat sur l’IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d’autres intervenants annoncés en janvier.',
-            },
-          ].map(({ image, label, title, text, lien, credit }) => (
-            <div key={title}>
-              <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
-                <Cadrage {...image} />
-                {credit && <span className="credit">{credit}</span>}
-              </div>
-              <div style={{ padding: '1.75rem 1.5rem 2.5rem', background: 'var(--bg)' }}>
-                <p className="moment">{label}</p>
-                <h3 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>{title}</h3>
-                <p style={{ fontSize: '1rem', color: 'var(--ink-muted)', lineHeight: 1.6 }}>{text}</p>
-                {lien && <Link href={lien.href} className="lien-etudiant">{lien.texte}</Link>}
-              </div>
+        <div className="jour-coulisses">
+          <div className="jour-photo">
+            <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
+          </div>
+          <div className="jour-texte">
+            <p className="moment">Toute la journée</p>
+            <h3>Les Coulisses</h3>
+            <p>Au Grand Foyer et à la Mezzanine, sous les lustres, les décideurs rencontrent des experts et des élèves ingénieurs, sur rendez-vous ciblés.</p>
+          </div>
+        </div>
+        <div className="wrap jour-duo">
+          <div className="jour-hackathon">
+            <div className="jour-photo">
+              <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2500, 3050]} alt="Le Grand Foyer du Théâtre de Paris vu de la mezzanine" />
             </div>
-          ))}
+            <p className="moment">Matin</p>
+            <h3>Le hackathon</h3>
+            <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
+            <Link href="/hackathon" className="lien-etudiant">Étudiant à Paris ? Le hackathon est ouvert à tous.</Link>
+          </div>
+          <div className="jour-table">
+            <div className="jour-photo">
+              <Cadrage src="/scene-table-ronde.jpg" taille={[8192, 5464]} zone={[1632, 2445, 3392, 2544]} alt="Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024" />
+              <span className="credit">Photo : Tech.Rocks Summit 2024</span>
+            </div>
+            <p className="moment">Après-midi</p>
+            <h3>La table ronde</h3>
+            <p>Un débat sur l&rsquo;IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d&rsquo;autres intervenants annoncés en janvier.</p>
+          </div>
         </div>
       </section>
 
@@ -258,18 +239,21 @@ export default function Home() {
       </section>
 
       {/* LIEU */}
-      <section style={{ background: 'var(--bg)', padding: 'clamp(3rem, 6vw, 5rem) 0' }}>
+      <section className="lieu">
         <div className="wrap">
-          <h2 className="titre" style={{ marginBottom: '2.25rem' }}>Le Théâtre de Paris</h2>
-          <div className="g2" style={{ gap: '2rem' }}>
+          <div className="lieu-tete">
+            <h2 className="titre">Le Théâtre de Paris</h2>
+            <p>Un théâtre à l&rsquo;italienne de 1&nbsp;100&nbsp;places, inauguré en 1891 dans le 9<sup>e</sup>&nbsp;arrondissement.</p>
+          </div>
+          <div className="lieu-photos">
             {[
-              { img: '/facade.jpg', alt: 'Façade du Théâtre de Paris, 15 rue Blanche' },
               { img: '/salle-variante.jpg', alt: 'Grande Salle du Théâtre de Paris vue de face, rideau rouge' },
+              { img: '/facade.jpg', alt: 'Façade du Théâtre de Paris, 15 rue Blanche' },
               { img: '/foyer.jpg', alt: 'Grand Foyer éclairé du Théâtre de Paris' },
               { img: '/mezzanine.jpg', alt: 'Vue depuis la mezzanine du Théâtre de Paris' },
             ].map(({ img, alt }) => (
-              <div key={img} style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
-                <Image src={img} alt={alt} fill sizes="(max-width:900px) 100vw, 50vw" style={{ objectFit: 'cover' }} unoptimized loading="lazy" />
+              <div key={img}>
+                <Image src={img} alt={alt} fill sizes="(max-width:900px) 100vw, 66vw" style={{ objectFit: 'cover' }} unoptimized loading="lazy" />
               </div>
             ))}
           </div>
@@ -277,7 +261,7 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" style={{ background: '#fff', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
+      <section id="contact" style={{ background: 'var(--zinc)', padding: 'clamp(4rem, 8vw, 7rem) 0' }}>
         <div className="wrap g2r">
           <div>
             <h2 className="titre">Recevoir l&rsquo;offre</h2>
@@ -289,8 +273,8 @@ export default function Home() {
           </div>
           <div>
             {sent ? (
-              <div style={{ padding: '3rem 2rem', background: 'var(--accent-light)', borderLeft: '3px solid var(--accent)', textAlign: 'center' }}>
-                <p style={{ fontWeight: 700, fontSize: '1.125rem', marginBottom: '0.5rem', fontFamily: "'Playfair Display', Georgia, serif" }}>Message reçu.</p>
+              <div style={{ padding: '3rem 2rem', background: 'var(--accent-light)', textAlign: 'center' }}>
+                <p style={{ fontWeight: 700, fontSize: '1.125rem', marginBottom: '0.5rem', fontFamily: 'var(--serif)' }}>Message reçu.</p>
                 <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem' }}>Nous revenons vers vous sous 48 h.</p>
               </div>
             ) : (
