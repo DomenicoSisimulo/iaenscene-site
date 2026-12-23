@@ -128,26 +128,47 @@ label { display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bo
 .soutien img { display: block; width: 88px; height: auto; margin: 1.25rem auto 0; }
 
 /* ── PIED DE PAGE ────────────────────────────────────────── */
-.pied { background: var(--bg-dark); color: rgba(246,241,233,0.65); padding: 2.5rem 0; }
-.pied .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.75rem 3rem; font-size: 0.9375rem; line-height: 1.6; }
-.pied .pied-titre { font-family: 'Playfair Display', Georgia, serif; font-size: 1.125rem; font-weight: 600; color: var(--bg); }
-.pied-liens { display: flex; gap: 1.5rem; }
+.pied { background: var(--bg-dark); color: rgba(246,241,233,0.7); padding: 1.5rem 0; }
+.pied .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem 2.5rem; text-align: center; font-size: 0.875rem; line-height: 1.5; }
+.pied strong { font-weight: 600; color: var(--bg); }
+.pied-liens { display: flex; justify-content: center; gap: 1.25rem; }
 .pied-liens a { text-decoration: none; }
 
-/* ── BARRE DU HAUT ET ONGLETS ────────────────────────────── */
-.barre { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0.875rem 0; background: rgba(246,241,233,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(20,17,16,0.1); }
-.barre-ligne { display: flex; align-items: center; gap: 0.5rem 2rem; }
-.barre-titre { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(0.8125rem, 2vw, 0.9375rem); font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
-.onglets { display: flex; gap: 1.75rem; margin-left: auto; }
-.onglets a { padding: 0.5rem 0; font-size: 0.875rem; font-weight: 600; text-decoration: none; color: var(--ink-muted); border-bottom: 2px solid transparent; transition: color var(--t) var(--ease); }
-.onglets a:hover { color: var(--ink); }
-.onglets a[aria-current] { color: var(--accent); border-color: var(--accent); }
-.barre .barre-action { flex-shrink: 0; padding: 0.5rem 1.125rem; font-size: 0.8125rem; }
+/* ── ÉCOLES : bandeau qui défile ─────────────────────────── */
+.ecoles { display: flex; align-items: center; background: #fff; border-bottom: 1px solid var(--border); padding: 1.875rem 0; }
+.ecoles > p { flex-shrink: 0; padding: 0 2.5rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8F6C2C; }
+.ecoles-fenetre { flex: 1; overflow: hidden; border-left: 1px solid var(--border-dark); }
+.ecoles-defile { display: flex; align-items: center; width: max-content; animation: ecoles 44s linear infinite; }
+.ecoles-defile > div { flex-shrink: 0; display: flex; align-items: center; padding: 0 2.75rem; }
+.ecoles-defile img { display: block; height: var(--h); width: auto; max-width: 230px; object-fit: contain; }
+.ecoles-defile span { display: none; font-size: 1.0625rem; font-weight: 600; white-space: nowrap; color: var(--ink-muted); }
+@keyframes ecoles { to { transform: translateX(calc(-100% / 3)); } }
+@media (prefers-reduced-motion: reduce) { .ecoles-defile { animation: none; } }
 @media (max-width: 760px) {
-  .barre { padding: 0.625rem 0 0; }
-  .barre-ligne { flex-wrap: wrap; justify-content: space-between; column-gap: 0.75rem; }
-  .barre .barre-action { padding: 0.5rem 0.875rem; }
-  .onglets { order: 1; flex-basis: 100%; margin: 0; }
+  .ecoles { flex-direction: column; gap: 1.125rem; padding: 1.5rem 0 1.625rem; }
+  .ecoles-fenetre { flex: none; width: 100%; border-left: 0; }
+  .ecoles-defile > div { padding: 0 1.625rem; }
+  .ecoles-defile img { height: calc(var(--h) * 0.92); }
+}
+
+/* ── BARRE DU HAUT ET ONGLETS ────────────────────────────── */
+.barre { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0.75rem 0; background: rgba(246,241,233,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(20,17,16,0.1); }
+.onglets { display: flex; align-items: center; justify-content: center; gap: clamp(0.5rem, 3vw, 2.25rem); }
+.onglets > a:not(.btn) { padding: 0.5rem 0; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--ink-muted); border-bottom: 2px solid transparent; transition: color var(--t) var(--ease); }
+.onglets > a:not(.btn):hover { color: var(--ink); }
+.onglets > a[aria-current] { color: var(--accent) !important; border-color: var(--accent) !important; }
+.barre .barre-action { flex-shrink: 0; padding: 0.5rem 1.125rem; font-size: 0.875rem; }
+/* Téléphone : les trois onglets et le bouton tiennent sur une ligne */
+@media (max-width: 640px) {
+  .barre { padding: 0.5rem 0; }
+  .barre .onglets { justify-content: space-between; padding: 0 clamp(0.75rem, 4vw, 1.25rem); }
+  .onglets > a:not(.btn) { font-size: clamp(0.75rem, 3.45vw, 0.875rem); }
+  .onglet-suite { display: none; }
+  .barre .barre-action { padding: 0.4375rem clamp(0.5rem, 2.4vw, 0.75rem); font-size: clamp(0.71875rem, 3.2vw, 0.8125rem); }
+}
+@media (max-width: 345px) {
+  .barre .onglets { gap: 0.375rem; }
+  .onglets > a:not(.btn), .barre .barre-action { font-size: 0.6875rem; }
 }
 
 .moment { margin-bottom: 0.5rem; font-size: 1rem; font-weight: 600; color: var(--accent); }
