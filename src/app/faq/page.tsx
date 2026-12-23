@@ -44,21 +44,23 @@ export default async function FaqPage() {
     <>
       <Navigation />
       <main className="page">
-        <header className="entete">
-          <h1>Vos questions</h1>
-        </header>
-        <div className="colonne colonne-suite">
-          {hasCategories
-            ? Object.entries(grouped).map(([category, items]) => (
-                <section key={category}>
-                  {category && <h2>{category}</h2>}
-                  <FaqAccordion items={items} />
-                </section>
-              ))
-            : <FaqAccordion items={faqs} />}
-          <p className="note">
-            Une autre question&nbsp;? <Link href="/contact" className="lien">Écrivez-nous</Link>
-          </p>
+        <div className="partage">
+          <header>
+            <h1>Vos questions</h1>
+            <p>
+              Une autre question&nbsp;? <Link href="/contact" className="lien">Écrivez-nous</Link>
+            </p>
+          </header>
+          <div>
+            {hasCategories
+              ? Object.entries(grouped).map(([category, items]) => (
+                  <section key={category}>
+                    {category && <h2>{category}</h2>}
+                    <FaqAccordion items={items} />
+                  </section>
+                ))
+              : <FaqAccordion items={faqs} />}
+          </div>
         </div>
       </main>
       <Footer />

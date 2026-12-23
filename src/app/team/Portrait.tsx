@@ -1,27 +1,16 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
-/* Le X rouge de TEDx, et devant lui le portrait détouré. Sans photo, le X reste seul. */
-export default function Portrait({ detoure, photo, nom }: { detoure: string | null; photo: string; nom: string }) {
-  const [absente, setAbsente] = useState(!photo);
-  const ref = useRef<HTMLImageElement>(null);
-
-  // La photo a pu échouer avant que la page soit interactive.
-  useEffect(() => {
-    const img = ref.current;
-    if (img?.complete && img.naturalWidth === 0) setAbsente(true);
-  }, []);
-
+/* Le X rouge de TEDx et, devant lui, le portrait détouré. Sans photo : une silhouette à contre-jour. */
+export default function Portrait({ photo, nom }: { photo?: string; nom: string }) {
   return (
     <div className="portrait">
-      {detoure ? (
-        <Image src={detoure} alt={nom} width={640} height={640} sizes="(max-width: 48rem) 33vw, 13rem" quality={88} />
-      ) : !absente ? (
-        // eslint-disable-next-line @next/next/no-img-element -- hébergeur libre, choisi dans l'admin
-        <img ref={ref} src={photo} alt={nom} className="portrait-plein" loading="lazy" onError={() => setAbsente(true)} />
-      ) : null}
+      {photo ? (
+        <Image src={`/equipe/${photo}`} alt={nom} width={640} height={640} sizes="(max-width: 48rem) 33vw, 12rem" quality={88} />
+      ) : (
+        <svg viewBox="0 0 184 184" aria-hidden>
+          <path d="M92 38c-20 0-33 16-33 37 0 16 7 30 17 37v13c-26 5-50 17-58 59h148c-8-42-32-54-58-59v-13c10-7 17-21 17-37 0-21-13-37-33-37z" />
+        </svg>
+      )}
     </div>
   );
 }

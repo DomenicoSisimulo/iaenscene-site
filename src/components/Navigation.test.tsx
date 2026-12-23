@@ -9,7 +9,7 @@ describe('Navigation', () => {
     render(<Navigation />);
     const menu = screen.getByRole('navigation', { name: 'Menu principal' });
     const liens = [...menu.querySelectorAll('a')].map((a) => a.getAttribute('href'));
-    expect(liens).toEqual(['/about', '/speakers', '/programme', '/team', '/faq', '/contact']);
+    expect(liens).toEqual(['/', '/about', '/speakers', '/programme', '/team', '/faq', '/contact']);
     expect(menu.querySelector('[aria-current="page"]')).toHaveTextContent('Programme');
   });
 

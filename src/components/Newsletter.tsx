@@ -19,7 +19,7 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="bloc newsletter">
+    <div className="newsletter">
       <h2>Recevoir les annonces</h2>
       <p>Les conférenciers et le programme, par e-mail.</p>
       {etat === 'fait' ? (
@@ -43,6 +43,6 @@ export default function Newsletter() {
       {etat === 'erreur' && (
         <p className="message message-erreur" role="alert">L&rsquo;inscription n&rsquo;est pas passée. Vérifiez l&rsquo;adresse et réessayez.</p>
       )}
-    </section>
+    </div>
   );
 }

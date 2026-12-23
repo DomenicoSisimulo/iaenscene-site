@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import DateFr from '@/components/DateFr';
+import Fils from '@/components/Fils';
 import LeverDeRideau from '@/components/LeverDeRideau';
 import Loges from '@/components/Loges';
 import Navigation from '@/components/Navigation';
@@ -23,13 +24,7 @@ export default function HomeContent({ settings, speakers }: Props) {
       <main>
         <LeverDeRideau date={date} lieu={lieu} />
 
-        <section className="bloc theme">
-          <h2>Quels fils invisibles nous unissent, à travers les cultures, les disciplines et les générations&nbsp;?</h2>
-          <p>
-            Nous sommes plus connectés que jamais, et pourtant plus isolés. TEDxIMT Paris réunit penseurs, ingénieurs,
-            artistes et entrepreneurs autour de ce qui nous relie, et parfois nous divise.
-          </p>
-        </section>
+        <Fils />
 
         <section className="bloc conferenciers">
           <h2>Conférenciers</h2>
@@ -38,20 +33,22 @@ export default function HomeContent({ settings, speakers }: Props) {
           {speakers.length > 0 && <Link href="/speakers" className="lien">Tous les conférenciers</Link>}
         </section>
 
-        <section className="soiree">
-          <Image
-            src="/theatre/scene-cote.jpg"
-            alt="La scène vue depuis le premier balcon du Théâtre de Paris."
-            width={2496}
-            height={1664}
-            quality={88}
-            sizes="100vw"
-          />
-          <div className="bloc">
+        <section className="vis-a-vis">
+          <figure className="moulure">
+            <Image
+              src="/theatre/scene-cote.jpg"
+              alt="La scène vue depuis le premier balcon du Théâtre de Paris."
+              width={2496}
+              height={1664}
+              quality={88}
+              sizes="(max-width: 62rem) 92vw, 56vw"
+            />
+          </figure>
+          <div>
             <h2>Une soirée au théâtre</h2>
             <p>
-              Le <DateFr>{date}</DateFr>, {EVENEMENT.horaires}, dans la grande salle du Théâtre de Paris. Des talks sur scène,
-              un entracte et un temps d&rsquo;échange à la fin.
+              Le <DateFr>{date}</DateFr>, {EVENEMENT.horaires}, dans la grande salle du Théâtre de Paris. Des talks sur
+              scène, un entracte et un temps d&rsquo;échange à la fin.
             </p>
             <div className="actions">
               <Link href="/register" className="bouton">Réserver ma place</Link>
@@ -60,21 +57,22 @@ export default function HomeContent({ settings, speakers }: Props) {
           </div>
         </section>
 
-        <section className="bloc tedx">
-          <h2>Qu&rsquo;est-ce que TEDx&nbsp;?</h2>
-          <p>
-            Dans l&rsquo;esprit des idées qui méritent d&rsquo;être partagées, TEDxIMT Paris est un événement TEDx organisé de
-            manière indépendante. Lors de cet événement, des intervenants partageront des idées qui vous inspireront, vous
-            feront réfléchir et vous connecteront à une communauté d&rsquo;esprits curieux.
-          </p>
-          <p>
-            <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" className="lien">
-              Le programme TEDx sur ted.com
-            </a>
-          </p>
+        <section className="deux">
+          <div>
+            <h2>Qu&rsquo;est-ce que TEDx&nbsp;?</h2>
+            <p>
+              Dans l&rsquo;esprit des idées qui méritent d&rsquo;être partagées, TEDxIMT Paris est un événement TEDx organisé
+              de manière indépendante. Lors de cet événement, des intervenants partageront des idées qui vous inspireront,
+              vous feront réfléchir et vous connecteront à une communauté d&rsquo;esprits curieux.
+            </p>
+            <p>
+              <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" className="lien">
+                Le programme TEDx sur ted.com
+              </a>
+            </p>
+          </div>
+          <Newsletter />
         </section>
-
-        <Newsletter />
       </main>
     </>
   );

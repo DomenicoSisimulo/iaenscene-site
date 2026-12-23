@@ -2,7 +2,7 @@
  * Direction artistique du site public : un théâtre à l'italienne.
  * Le noir est celui de la scène, le rouge celui du velours, le texte est ivoire.
  * Tout ce qui porte une couleur ou un ornement vient des photos du Théâtre de Paris
- * (public/theatre) et du X de TEDx : pas de dégradé décoratif, pas de filet, pas de petite étiquette.
+ * (public/theatre), du X et du rond rouge de TEDx. Un seul ornement dessiné : le fil, parce que c'est le thème.
  */
 
 :root {
@@ -14,10 +14,12 @@
   --velours-photo: url('/theatre/velours.jpg');
   /* Le rideau entier du théâtre, redressé de face ; le motif se répète sans raccord visible. */
   --rideau-photo: url('/theatre/rideau.webp');
+  --serif: var(--font-titres), Georgia, serif;
   --barre: 4.5rem;
   --marge: clamp(1.375rem, 8vw, 8rem);
-  /* Largeur d'un pan ouvert, en part de la moitié d'écran qu'il couvre fermé. */
-  --repli: 0.1;
+  /* Rideau ouvert : --repli est la part de sa moitié d'écran encore visible, --plis le resserrement des plis. */
+  --repli: 0.075;
+  --plis: 0.4;
 }
 
 html { scroll-behavior: auto; background: var(--noir); }
@@ -35,7 +37,7 @@ main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
 
 /* ── Titres ── */
 .page h1, .lever h1, .affiche h1, .fond-velours h1,
-.bloc h2, .colonne h2, .reponse h2, .texte-legal h2 {
+.bloc h2, .vis-a-vis h2, .deux h2, .partage h2, .fils h2, .reponse h2, .texte-legal h2 {
   font-family: var(--font-titres), Georgia, serif;
   font-weight: 400;
   line-height: 1;
@@ -142,15 +144,15 @@ main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
   width: 50vw;
   pointer-events: none;
 }
-.pan-g { left: 0; transform: scaleX(var(--repli)); transform-origin: left; }
-.pan-d { right: 0; transform: scaleX(var(--repli)); transform-origin: right; background-position: 40vh 100%; }
+.pan-g { left: 0; transform: translateX(calc((var(--repli) - var(--plis)) * 100%)) scaleX(var(--plis)); transform-origin: left; }
+.pan-d { right: 0; transform: translateX(calc((var(--plis) - var(--repli)) * 100%)) scaleX(var(--plis)); transform-origin: right; background-position: 40vh 100%; }
 .pan::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
     linear-gradient(to bottom, rgb(0 0 0 / 0.75), transparent 28%),
-    linear-gradient(to left, rgb(0 0 0 / 0.7), transparent 45%);
+    linear-gradient(to left, rgb(0 0 0 / 0.75), transparent 12%);
 }
 .pan-d::after { scale: -1 1; }
 body:has(.fond-velours-plein) .pan { display: none; }
@@ -198,8 +200,8 @@ body:has(.fond-velours-plein) .pan { display: none; }
   box-shadow: 0 0 5rem rgb(0 0 0 / calc(0.85 * var(--o)));
   will-change: transform;
 }
-.rideau-g { left: 0; transform-origin: left; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); }
-.rideau-d { right: 0; transform-origin: right; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); background-position: 40vh 100%; }
+.rideau-g { left: 0; transform-origin: left; transform: translateX(calc(var(--o) * (var(--repli) - var(--plis)) * 100%)) scaleX(calc(1 - var(--o) * (1 - var(--plis)))); }
+.rideau-d { right: 0; transform-origin: right; transform: translateX(calc(var(--o) * (var(--plis) - var(--repli)) * 100%)) scaleX(calc(1 - var(--o) * (1 - var(--plis)))); background-position: 40vh 100%; }
 .rideau::after {
   content: '';
   position: absolute;
@@ -236,26 +238,74 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .lever h1 { font-size: clamp(4.25rem, min(15vw, 19.5vh), 13rem); line-height: 0.86; letter-spacing: -0.025em; }
 .lever-titre p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45; }
 
+/* ── Le thème : trois mots suspendus à des fils ── */
+.fils { max-width: 72rem; margin: 0 auto; padding: clamp(5rem, 10vw, 9rem) 1.25rem 0; text-align: center; }
+.fils-question { display: block; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.15; }
+.fils-cadre { position: relative; display: block; height: clamp(23rem, 42vw, 36rem); margin-top: 0.75rem; }
+.fils-cadre svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fils-cadre path { fill: none; stroke: url(#fil); stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
+.fils-mot {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0.05em 0.3em 0.15em;
+  background: var(--noir);
+  box-shadow: 0 0 0.7em 0.35em var(--noir);
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.fils-rond { width: clamp(6rem, 11vw, 10rem); aspect-ratio: 5; margin: -0.6rem auto 0; border-radius: 50%; background: var(--rouge); box-shadow: 0 0 4.5rem 0.5rem rgb(235 0 40 / 0.4); }
+.fils p { max-width: 34rem; margin: 2.75rem auto 0; color: var(--cendre); text-wrap: balance; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fils-cadre svg { animation: fils linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
+  }
+}
+@keyframes fils { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -1% 0); } }
+
 /* ── Sections ── */
-.bloc { max-width: 76rem; margin: 0 auto; padding: clamp(4.5rem, 11vw, 9.5rem) var(--marge) 0; text-align: center; }
-.bloc h2 { font-size: clamp(2.375rem, 5vw, 4.5rem); }
-.bloc h2 + p { margin-top: 1.375rem; }
-.bloc > p, .soiree p { max-width: 38rem; margin-inline: auto; color: var(--cendre); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
-.bloc > p + p { margin-top: 1rem; }
-.bloc .lien { color: var(--ivoire); }
-.bloc .actions { margin-top: 2.25rem; }
+.bloc { max-width: 76rem; margin: 0 auto; padding: clamp(5rem, 10vw, 9rem) var(--marge) 0; text-align: center; }
+.bloc h2, .vis-a-vis h2 { font-size: clamp(2.125rem, 3.8vw, 3.5rem); }
+.bloc h2 + p { margin-top: 1rem; }
+.bloc > p { max-width: 38rem; margin-inline: auto; color: var(--cendre); }
 .bloc-suite { padding-top: 0; }
 .bloc-suite .loges { margin-top: 0; }
-:is(.bloc, .entete, .pied, .affiche, .note, .reponse) p { text-wrap: balance; }
-.theme h2 { max-width: 20ch; margin-inline: auto; font-size: clamp(2.5rem, 6.4vw, 6rem); }
-.theme h2 + p { margin-top: 2rem; }
+:is(.bloc, .pied, .affiche, .note, .reponse, .newsletter, .partage > header) p { text-wrap: balance; }
 .conferenciers > .lien { display: inline-block; margin-top: 2.5rem; }
 
-.soiree { padding-top: clamp(4.5rem, 11vw, 9.5rem); }
-.soiree > img { display: block; width: 100%; height: clamp(16rem, 50vw, 56rem); object-fit: cover; object-position: 50% 62%; }
-.soiree .bloc { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
+/* Une image et un texte face à face, le texte calé en bas de l'image. */
+.vis-a-vis {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 9rem) var(--marge) 0;
+}
+.vis-a-vis p { margin-top: 1.25rem; color: var(--cendre); }
+.vis-a-vis .actions { justify-content: flex-start; margin-top: 2rem; }
 
-.tedx h2 { font-size: clamp(1.875rem, 3vw, 2.75rem); }
+/* Deux textes côte à côte, comme les pages d'un programme de salle. */
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2.5rem, 8vw, 8rem); max-width: 74rem; margin: 0 auto; padding: clamp(5rem, 9vw, 8rem) var(--marge) 0; }
+.deux h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+.deux p { margin-top: 1rem; color: var(--cendre); }
+:is(.deux, .partage, .bloc) .lien { color: var(--ivoire); }
+
+/* ── Images : l'arc de la scène, et le panneau mouluré des murs du théâtre ── */
+.arche { position: relative; --arc: 50% 50% 0 0 / 30% 30% 0 0; }
+.arche img { display: block; width: 100%; height: 100%; border-radius: var(--arc); object-fit: cover; }
+.arche::after { content: ''; position: absolute; inset: -0.75rem -0.75rem 0; border: 1px solid rgb(245 238 226 / 0.38); border-bottom: 0; border-radius: var(--arc); pointer-events: none; }
+.moulure { position: relative; }
+.moulure img { display: block; width: 100%; height: auto; }
+.moulure::after {
+  content: '';
+  position: absolute;
+  inset: 0.875rem;
+  border: 18px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23f5eee2' stroke-opacity='.6'%3E%3Cpath d='M14 .5H46A13.5 13.5 0 0 0 59.5 14V46A13.5 13.5 0 0 0 46 59.5H14A13.5 13.5 0 0 0 .5 46V14A13.5 13.5 0 0 0 14 .5z'/%3E%3C/svg%3E") 18 / 18px stretch;
+  pointer-events: none;
+}
 
 /* ── Loges ── */
 .loges {
@@ -321,31 +371,44 @@ body:has(.fond-velours-plein) .pan { display: none; }
 
 /* ── Pages intérieures ── */
 .page { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-.entete { max-width: 62rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) var(--marge) clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
-.entete h1 { font-size: clamp(3.5rem, 9.5vw, 8.5rem); line-height: 0.92; letter-spacing: -0.02em; }
-.entete p { max-width: 38rem; margin: 1.75rem auto 0; color: var(--cendre); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
-.entete .entete-email { margin-top: 1.25rem; }
-.entete-email a { color: var(--ivoire); font-family: var(--font-titres), Georgia, serif; font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-decoration: none; }
-.entete-email a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.entete .entete-date { color: var(--ivoire); }
+.page h1 { font-size: clamp(3rem, 6.4vw, 6rem); line-height: 0.95; letter-spacing: -0.02em; }
+.entete { max-width: 62rem; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) var(--marge) clamp(2.5rem, 4vw, 3.5rem); text-align: center; }
+.entete p { margin-top: 1.25rem; color: var(--cendre); }
+.chapo { color: var(--ivoire); font-family: var(--serif); font-size: clamp(1.4375rem, 2vw, 1.875rem); line-height: 1.32; }
 
-.bandeau { display: block; width: 100%; height: clamp(15rem, 40vw, 40rem); object-fit: cover; }
-.bandeau-fauteuils { height: clamp(12rem, 27vw, 28rem); object-position: 50% 60%; }
+/* Ouverture : le titre et les premiers mots à gauche, une arche à droite qui descend dans la suite. */
+.ouverture { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); max-width: 82rem; margin: 0 auto; padding: clamp(3rem, 5vw, 4.5rem) var(--marge) 0; }
+.ouverture .chapo { max-width: 27ch; margin-top: 2rem; }
+.ouverture p { max-width: 32rem; margin-top: 1.5rem; color: var(--cendre); }
+.ouverture p.chapo { max-width: 24em; color: var(--ivoire); }
+.ouverture .arche { width: 100%; max-width: 27rem; margin-left: auto; aspect-ratio: 934 / 1194; }
+.ouverture-ligne { align-items: end; max-width: 74rem; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.ouverture-ligne p { margin: 0 0 0.5rem auto; text-wrap: balance; }
+.vis-a-vis-remonte { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); padding-top: clamp(4rem, 7vw, 6rem); }
 
-.colonne { max-width: 46rem; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) 1.375rem 0; }
-.colonne-suite { padding-top: 0; }
-.colonne h2 { margin-top: clamp(3rem, 6vw, 5rem); font-size: clamp(2.125rem, 4vw, 3.5rem); }
-.colonne > h2:first-child { margin-top: 0; }
-.colonne h2 + p { margin-top: 1.25rem; }
-.colonne > p { color: var(--cendre); font-size: 1.125rem; }
-.colonne > p + p { margin-top: 1.125rem; }
-.colonne .lien { color: var(--ivoire); }
-.colonne .actions { justify-content: flex-start; margin-top: 3rem; }
+/* Inspirer, connecter, collaborer : le même fil que sur l'accueil. */
+.suspendus { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); max-width: 74rem; margin: 0 auto !important; padding: clamp(3rem, 5vw, 4.5rem) var(--marge) 0; text-align: center; }
+.suspendus div::before { content: ''; display: block; width: 1px; height: var(--fil, 7rem); margin: 0 auto 1.125rem; background: linear-gradient(to bottom, transparent, rgb(245 238 226 / 0.55) 45%, var(--rouge)); }
+.suspendus div:nth-child(1) { --fil: 5rem; }
+.suspendus div:nth-child(2) { --fil: 8.5rem; }
+.suspendus div:nth-child(3) { --fil: 6.5rem; }
+.suspendus dt { font-family: var(--serif); font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.1; }
+.suspendus dd { max-width: 19rem; margin: 0.75rem auto 0; color: var(--cendre); text-wrap: balance; }
+.actions-fin { margin-top: clamp(3.5rem, 6vw, 5rem); }
 
-.intentions { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
-.intentions div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 2rem; align-items: baseline; }
-.intentions dt { font-family: var(--font-titres), Georgia, serif; font-size: 2rem; line-height: 1; }
-.intentions dd { color: var(--cendre); }
+/* Titre d'un côté, contenu de l'autre : questions, contact, réservation. */
+.partage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 3rem clamp(2.5rem, 7vw, 7rem); max-width: 82rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) var(--marge) 0; }
+.partage > header p { max-width: 26rem; margin-top: 1.5rem; color: var(--cendre); }
+.partage > header p.chapo { margin-top: 1.75rem; color: var(--ivoire); }
+.partage > header p.chapo + p { margin-top: 0.375rem; }
+.partage .arche { width: min(100%, 21rem); margin-top: 3.25rem; aspect-ratio: 3 / 3.4; }
+.partage .partage-email { margin-top: 1rem; }
+.partage-email a { color: var(--ivoire); font-family: var(--serif); font-size: clamp(1.375rem, 2vw, 1.75rem); text-decoration: none; }
+.partage-email a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.partage h2 { margin-bottom: 0.75rem; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.partage-contact { grid-template-rows: auto 1fr; }
+.partage-contact .formulaire, .partage-contact .reponse { grid-column: 2; grid-row: 1 / span 2; }
+.partage .newsletter p { color: var(--cendre); }
 
 .note { margin-top: 3.5rem !important; color: var(--cendre); text-align: center; }
 
@@ -396,7 +459,8 @@ body:has(.fond-velours-plein) .pan { display: none; }
 
 /* ── Questions ── */
 .questions details { border-top: 1px solid rgb(245 238 226 / 0.22); }
-.questions details:last-child { border-bottom: 1px solid rgb(245 238 226 / 0.22); }
+.questions details:first-child { border-top: 0; }
+.questions details:first-child summary { padding-top: 0.375rem; }
 .questions summary {
   display: flex;
   align-items: baseline;
@@ -404,7 +468,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
   gap: 1.5rem;
   padding: 1.375rem 0;
   font-family: var(--font-titres), Georgia, serif;
-  font-size: clamp(1.4375rem, 2.6vw, 1.9375rem);
+  font-size: clamp(1.375rem, 2vw, 1.6875rem);
   line-height: 1.15;
   cursor: pointer;
   list-style: none;
@@ -415,7 +479,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .questions details p { max-width: 40rem; padding-bottom: 1.75rem; color: var(--cendre); }
 
 /* ── Équipe : une grille, tout le monde à la même taille ── */
-.equipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem clamp(0.875rem, 1.6vw, 1.5rem); max-width: 74rem; margin: 0 auto; padding: 0 var(--marge); list-style: none; }
+.equipe { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5rem clamp(0.875rem, 1.6vw, 1.5rem); max-width: 74rem; margin: 0 auto; padding: 0 var(--marge); list-style: none; }
 .equipe li { min-width: 0; text-align: center; color: var(--cendre); font-size: 0.9375rem; line-height: 1.4; }
 .equipe h2 { margin-top: 0.875rem; color: var(--ivoire); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .equipe .equipe-role { margin-top: 0.25rem; color: var(--ivoire); text-wrap: balance; }
@@ -427,39 +491,41 @@ body:has(.fond-velours-plein) .pan { display: none; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 184 196'%3E%3ClinearGradient id='r' x2='0' y2='1'%3E%3Cstop stop-color='%23eb0028'/%3E%3Cstop offset='1' stop-color='%238a0714'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23r)' d='M-22-18H40L206 202h-62zM144-18h62L40 202h-62z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
     #0c0c0c;
 }
-.portrait img { position: absolute; inset: auto 0 0; width: 100%; height: auto; }
-.portrait .portrait-plein { inset: 0; height: 100%; object-fit: cover; object-position: top; }
+.portrait :is(img, svg) { position: absolute; inset: auto 0 0; width: 100%; height: auto; }
+.portrait path { fill: #0b0708; }
 .portrait::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent); }
 
 /* ── Formulaires ── */
-.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.25rem; }
 .champ-large, .formulaire .mention { grid-column: 1 / -1; }
 .formulaire .bouton { justify-self: start; grid-column: 1 / -1; }
-.champ label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.champ label { display: block; font-size: 0.9375rem; font-weight: 500; }
 .champ label span { color: var(--cendre); font-weight: 400; }
 .champ :is(input, select, textarea), .newsletter-form input {
   width: 100%;
-  min-height: 3.25rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  background: var(--ivoire);
-  color: #17090a;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(245 238 226 / 0.5);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivoire);
+  color-scheme: dark;
   font: inherit;
 }
+.champ :is(input, select, textarea):focus, .newsletter-form input:focus { outline: 0; border-bottom-color: var(--rouge); box-shadow: 0 1px 0 var(--rouge); }
+.champ option { background: #14090a; }
 .champ textarea { display: block; resize: vertical; }
-.champ :is(input, textarea)::placeholder, .newsletter-form input::placeholder { color: #75665d; opacity: 1; }
+.champ :is(input, textarea)::placeholder, .newsletter-form input::placeholder { color: #8f857a; opacity: 1; }
 .mention { color: var(--cendre); font-size: 0.9375rem; }
 .message { color: var(--ivoire); font-weight: 500; }
 .message-erreur { color: #ff8d92 !important; }
-.reponse { text-align: center; }
-.reponse h2 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); }
-.reponse p { margin: 1.25rem auto 1.75rem; color: var(--cendre); font-size: 1.125rem; }
+.reponse h2 { margin: 0; font-size: clamp(2rem, 3.4vw, 3rem); }
+.reponse p { margin: 1rem 0 1.5rem; color: var(--cendre); }
 
-.newsletter h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
-.newsletter-form { display: flex; gap: 0.625rem; max-width: 33rem; margin: 2rem auto 0; }
-.newsletter-form .bouton { flex: none; }
-.newsletter .message { margin-top: 1.5rem; }
+.newsletter-form { display: flex; align-items: end; gap: 1.25rem; max-width: 30rem; margin-top: 1.25rem; }
+.newsletter-form .bouton { flex: none; min-height: 3rem; padding-inline: 1.375rem; }
+.newsletter .message { margin-top: 1.25rem; }
 
 /* ── Mentions légales et confidentialité ── */
 .texte-legal { max-width: 46rem; margin: 0 auto; padding-inline: 1.375rem; color: var(--cendre); }
@@ -501,13 +567,16 @@ body:has(.fond-velours-plein) .pan { display: none; }
 
 /* ── Écrans étroits ── */
 @media (max-width: 62rem) {
+  .equipe { grid-template-columns: repeat(5, 1fr); }
   .barre-liens { display: none; }
   .barre-menu { display: block; }
   .barre .bouton { margin-left: auto; }
   .menu-rideau { display: flex; }
 }
 @media (max-width: 48rem) {
-  :root { --repli: 0.05; --barre: 4rem; }
+  /* Sur téléphone, le rideau sort entièrement de l'écran : toute la largeur va au contenu. */
+  :root { --repli: 0; --barre: 4rem; }
+  .pan { display: none; }
   .barre { gap: 1rem; }
   .barre-logo img { width: 5rem; }
   .loges { gap: 2rem 0.875rem; }
@@ -517,9 +586,17 @@ body:has(.fond-velours-plein) .pan { display: none; }
   .equipe { grid-template-columns: repeat(3, 1fr); gap: 1.75rem 0.75rem; padding-inline: 1.375rem; }
   .equipe li { font-size: 0.8125rem; }
   .equipe h2 { font-size: 0.9375rem; }
-  .intentions div { grid-template-columns: 1fr; }
+  .ouverture, .vis-a-vis, .vis-a-vis-remonte, .partage, .deux { grid-template-columns: 1fr; }
+  .ouverture .arche { max-width: 24rem; margin: 1rem auto 0; }
+  .ouverture-ligne { padding-inline: 1.375rem; }
+  .ouverture-ligne p { margin: 0; }
+  .suspendus { grid-template-columns: 1fr; gap: 1.5rem; }
+  .suspendus div:nth-child(n) { --fil: 4rem; }
+  .fils-question { max-width: 13em; margin-inline: auto; }
+  .moulure { margin-inline: calc(var(--marge) * -0.35); }
+  .partage .arche { width: 100%; margin-top: 2.5rem; aspect-ratio: 5 / 3.4; --arc: 50% 50% 0 0 / 42% 42% 0 0; }
   .formulaire { grid-template-columns: 1fr; }
-  .newsletter-form { flex-direction: column; }
+  .partage-contact :is(.formulaire, .reponse) { grid-column: 1; grid-row: 2; }
 }
 
 /* Mouvement réduit : le rideau reste fermé derrière le titre, la page défile normalement. */

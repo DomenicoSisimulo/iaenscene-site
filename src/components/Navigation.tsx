@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const liens = [
+  { href: '/', nom: 'Accueil' },
   { href: '/about', nom: 'À propos' },
   { href: '/speakers', nom: 'Conférenciers' },
   { href: '/programme', nom: 'Programme' },

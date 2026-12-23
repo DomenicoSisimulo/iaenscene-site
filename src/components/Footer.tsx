@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { EVENEMENT } from '@/lib/evenement';
 
 const liens = [
+  { nom: 'Accueil', href: '/' },
   { nom: 'À propos', href: '/about' },
   { nom: 'Conférenciers', href: '/speakers' },
   { nom: 'Programme', href: '/programme' },
