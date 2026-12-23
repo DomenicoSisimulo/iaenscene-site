@@ -5,7 +5,7 @@ function shell(content: string): string {
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>TEDx IMT Paris</title>
+<title>TEDxIMT Paris</title>
 </head>
 <body style="margin:0;padding:0;background:#070706;font-family:'Helvetica Neue',Arial,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#070706;padding:48px 16px;">
@@ -18,7 +18,7 @@ function shell(content: string): string {
           <table cellpadding="0" cellspacing="0">
             <tr>
               <td style="font-size:18px;font-weight:700;color:#e62b1e;letter-spacing:-0.5px;">TED<span style="color:#e62b1e;">x</span></td>
-              <td style="padding-left:10px;font-size:11px;font-weight:600;color:rgba(200,190,175,0.5);letter-spacing:0.2em;text-transform:uppercase;">× IMT Paris</td>
+              <td style="padding-left:10px;font-size:11px;font-weight:600;color:rgba(200,190,175,0.5);letter-spacing:0.2em;text-transform:uppercase;">IMT Paris</td>
             </tr>
           </table>
         </td>
@@ -34,7 +34,7 @@ function shell(content: string): string {
       <!-- Footer -->
       <tr>
         <td style="padding-top:28px;font-size:11px;color:rgba(200,190,175,0.25);text-align:center;line-height:1.7;">
-          TEDx IMT Paris · Théâtre de Paris<br/>
+          TEDxIMT Paris · Théâtre de Paris<br/>
           Cet email a été envoyé suite à une action sur <a href="https://tedximtparis.com" style="color:rgba(200,190,175,0.4);">tedximtparis.com</a>
         </td>
       </tr>
@@ -83,12 +83,12 @@ export function registrationPendingEmail(name: string): string {
   return shell(`
     ${eyebrow('Inscription reçue')}
     ${h1(`Merci, ${name} !`)}
-    ${body('Nous avons bien reçu votre demande d\'inscription à <strong style="color:#f4f0e8;">TEDx IMT Paris 2027</strong>. Votre dossier est en cours d\'examen par notre équipe.')}
-    ${body('Vous recevrez un email de confirmation dès que votre place sera validée. La capacité est limitée — nous vous remercions de votre patience.')}
+    ${body('Nous avons bien reçu votre demande d\'inscription à <strong style="color:#f4f0e8;">TEDxIMT Paris 2027</strong>. Votre dossier est en cours d\'examen par notre équipe.')}
+    ${body('Vous recevrez un email de confirmation dès que votre place sera validée. La capacité est limitée : nous vous remercions de votre patience.')}
     ${divider()}
     <table cellpadding="0" cellspacing="0" width="100%">
-      ${infoRow('Évènement', 'TEDx IMT Paris 2027')}
-      ${infoRow('Date', '22 février 2027')}
+      ${infoRow('Évènement', 'TEDxIMT Paris 2027')}
+      ${infoRow('Date', '1er mars 2027, de 19 h à 22 h')}
       ${infoRow('Statut', badge('En attente de validation', '#f59e0b'))}
     </table>
     ${cta('Voir le site', 'https://tedximtparis.com')}
@@ -99,12 +99,12 @@ export function registrationConfirmedEmail(name: string): string {
   return shell(`
     ${eyebrow('Place confirmée')}
     ${h1(`Votre place est confirmée !`)}
-    ${body(`Félicitations, <strong style="color:#f4f0e8;">${name}</strong> ! Votre inscription à <strong style="color:#f4f0e8;">TEDx IMT Paris 2027</strong> est officiellement confirmée.`)}
-    ${body('Conservez cet email — nous vous enverrons les informations pratiques (lieu exact, programme, accès) dans les semaines précédant l\'événement.')}
+    ${body(`Félicitations, <strong style="color:#f4f0e8;">${name}</strong> ! Votre inscription à <strong style="color:#f4f0e8;">TEDxIMT Paris 2027</strong> est officiellement confirmée.`)}
+    ${body('Conservez cet email : nous vous enverrons les informations pratiques (lieu exact, programme, accès) dans les semaines précédant l\'événement.')}
     ${divider()}
     <table cellpadding="0" cellspacing="0" width="100%">
-      ${infoRow('Évènement', 'TEDx IMT Paris 2027')}
-      ${infoRow('Date', '22 février 2027')}
+      ${infoRow('Évènement', 'TEDxIMT Paris 2027')}
+      ${infoRow('Date', '1er mars 2027, de 19 h à 22 h')}
       ${infoRow('Lieu', 'Théâtre de Paris')}
       ${infoRow('Statut', badge('Confirmé', '#22c55e'))}
     </table>
@@ -117,11 +117,11 @@ export function registrationWaitlistedEmail(name: string): string {
   return shell(`
     ${eyebrow('Liste d\'attente')}
     ${h1(`Vous êtes sur la liste d'attente`)}
-    ${body(`<strong style="color:#f4f0e8;">${name}</strong>, merci de votre intérêt pour TEDx IMT Paris 2027. L'évènement affiche complet, mais vous êtes inscrit(e) sur notre liste d'attente.`)}
+    ${body(`<strong style="color:#f4f0e8;">${name}</strong>, merci de votre intérêt pour TEDxIMT Paris 2027. L'évènement affiche complet, mais vous êtes inscrit(e) sur notre liste d'attente.`)}
     ${body('Si une place se libère, vous serez automatiquement notifié(e) par email. Nous vous recontacterons dans les meilleurs délais.')}
     ${divider()}
     <table cellpadding="0" cellspacing="0" width="100%">
-      ${infoRow('Évènement', 'TEDx IMT Paris 2027')}
+      ${infoRow('Évènement', 'TEDxIMT Paris 2027')}
       ${infoRow('Statut', badge('Liste d\'attente', '#60a5fa'))}
     </table>
     ${cta('Voir le site', 'https://tedximtparis.com')}
@@ -132,12 +132,12 @@ export function registrationWaitlistPromotedEmail(name: string): string {
   return shell(`
     ${eyebrow('Bonne nouvelle !')}
     ${h1('Une place s\'est libérée pour vous')}
-    ${body(`<strong style="color:#f4f0e8;">${name}</strong>, une place vient de se libérer à <strong style="color:#f4f0e8;">TEDx IMT Paris 2027</strong> et nous l'avons réservée pour vous !`)}
+    ${body(`<strong style="color:#f4f0e8;">${name}</strong>, une place vient de se libérer à <strong style="color:#f4f0e8;">TEDxIMT Paris 2027</strong> et nous l'avons réservée pour vous !`)}
     ${body('Votre inscription est maintenant <strong style="color:#f4f0e8;">confirmée</strong>. Conservez cet email comme preuve de votre place.')}
     ${divider()}
     <table cellpadding="0" cellspacing="0" width="100%">
-      ${infoRow('Évènement', 'TEDx IMT Paris 2027')}
-      ${infoRow('Date', '22 février 2027')}
+      ${infoRow('Évènement', 'TEDxIMT Paris 2027')}
+      ${infoRow('Date', '1er mars 2027, de 19 h à 22 h')}
       ${infoRow('Lieu', 'Théâtre de Paris')}
       ${infoRow('Statut', badge('Confirmé', '#22c55e'))}
     </table>

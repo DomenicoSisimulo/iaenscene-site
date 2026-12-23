@@ -1,0 +1,507 @@
+/*
+ * Direction artistique du site public : un théâtre à l'italienne.
+ * Le noir est celui de la scène, le rouge celui du velours, le texte est ivoire.
+ * Tout ce qui porte une couleur ou un ornement vient des photos du Théâtre de Paris
+ * (public/theatre) : pas de dégradé décoratif, pas de filet, pas de petite étiquette.
+ */
+
+:root {
+  --noir: #000;
+  --ivoire: #f5eee2;
+  --cendre: #b9ada0;
+  --velours: #7d0a10;
+  --rouge: #eb0028;
+  --velours-photo: url('/theatre/velours.jpg');
+  --barre: 4.5rem;
+  --marge: clamp(1.375rem, 8vw, 8rem);
+  /* Largeur d'un pan ouvert, en part de la moitié d'écran qu'il couvre fermé. */
+  --repli: 0.1;
+}
+
+html { scroll-behavior: auto; background: var(--noir); }
+
+body {
+  background: var(--noir);
+  color: var(--ivoire);
+  font-family: var(--font-texte), 'Franklin Gothic Medium', Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+.ordinal { position: relative; top: -0.5em; font-size: 0.6em; line-height: 0; vertical-align: baseline; }
+
+/* ── Titres ── */
+.page h1, .lever h1, .affiche h1, .fond-velours h1,
+.bloc h2, .colonne h2, .pole h2, .reponse h2, .texte-legal h2 {
+  font-family: var(--font-titres), Georgia, serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* ── Boutons et liens ── */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--rouge);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.bouton:hover { background: #c40021; }
+.bouton:disabled { opacity: 0.6; cursor: default; }
+.bouton-ivoire { background: var(--ivoire); color: #1a0406; }
+.bouton-ivoire:hover { background: #fff; }
+.bouton-petit { min-height: 2.5rem; padding: 0.5rem 1.125rem; font-size: 0.9375rem; }
+
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.lien:hover { text-decoration-thickness: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+
+:is(.barre, .menu-rideau, main, .pied) :focus-visible {
+  outline: 2px solid var(--ivoire);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ── Barre du haut ── */
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--barre);
+  padding: 0 clamp(1.125rem, 2.5vw, 2.5rem);
+  background: var(--noir);
+}
+.barre-logo img { display: block; width: 5.75rem; height: auto; }
+.barre-liens { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); margin: 0 auto; }
+.barre-liens a {
+  padding: 0.5rem 0 0.375rem;
+  border-bottom: 2px solid transparent;
+  color: var(--cendre);
+  font-size: 0.9688rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.barre-liens a:hover, .barre-liens a[aria-current] { color: var(--ivoire); }
+.barre-liens a[aria-current] { border-bottom-color: var(--rouge); }
+.barre-menu {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ivoire);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ── Velours ── */
+.rideau, .pan, .fond-velours, .menu-rideau, .loge, .portrait {
+  background-color: #4d0307;
+  background-image: var(--velours-photo);
+  background-size: cover;
+}
+
+/* Les pans ouverts, de part et d'autre de la page. */
+.pan {
+  position: fixed;
+  top: var(--barre);
+  bottom: 0;
+  z-index: 10;
+  width: 50vw;
+  pointer-events: none;
+}
+.pan-g { left: 0; transform: scaleX(var(--repli)); transform-origin: left; }
+.pan-d { right: 0; transform: scaleX(var(--repli)); transform-origin: right; background-position: 20% 0; }
+.pan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.75), transparent 28%),
+    linear-gradient(to left, rgb(0 0 0 / 0.7), transparent 45%);
+}
+.pan-d::after { scale: -1 1; }
+body:has(.fond-velours-plein) .pan { display: none; }
+
+.menu-rideau {
+  position: fixed;
+  inset: var(--barre) 0 0;
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.375rem;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.2, 1), visibility 0s 0.55s;
+}
+.menu-rideau[data-ouvert='true'] { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
+.menu-rideau a {
+  color: var(--ivoire);
+  font-family: var(--font-titres), Georgia, serif;
+  font-size: 2.375rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.menu-rideau a[aria-current] { border-bottom: 2px solid var(--ivoire); }
+
+/* ── Accueil : le lever de rideau ── */
+.lever { --o: 0; position: relative; z-index: 11; height: calc(200vh - var(--barre)); height: calc(200lvh - var(--barre)); }
+.lever-cadre {
+  position: sticky;
+  top: var(--barre);
+  height: calc(100vh - var(--barre));
+  height: calc(100svh - var(--barre));
+  overflow: hidden;
+  background: var(--noir);
+}
+.lever-salle { object-fit: cover; object-position: 62% 60%; }
+.lever-noir { position: absolute; inset: 0; background: #000; opacity: calc(0.75 - 0.75 * var(--o)); }
+.rideau {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  box-shadow: 0 0 5rem rgb(0 0 0 / calc(0.85 * var(--o)));
+  will-change: transform;
+}
+.rideau-g { left: 0; transform-origin: left; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); }
+.rideau-d { right: 0; transform-origin: right; transform: scaleX(calc(1 - var(--o) * (1 - var(--repli)))); background-position: 20% 0; }
+.rideau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to left, rgb(0 0 0 / calc(0.6 * var(--o))), transparent 7%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 26%, transparent 68%, rgb(0 0 0 / 0.65));
+}
+.rideau-d::after { scale: -1 1; }
+.rideau-g::before, .rideau-d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: calc(1 - var(--o));
+}
+.rideau-g::before { background: radial-gradient(ellipse 85% 62% at 100% 48%, rgb(190 14 22 / 0.55), transparent 72%); }
+.rideau-d::before { background: radial-gradient(ellipse 85% 62% at 0 48%, rgb(190 14 22 / 0.55), transparent 72%); }
+
+.lever-titre {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.2vh, 2.25rem);
+  height: 100%;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  opacity: calc(1 - var(--o) * 3.4);
+}
+.lever[data-ouvert='oui'] .lever-titre { visibility: hidden; }
+.lever h1 { font-size: clamp(4.25rem, min(15vw, 21.5vh), 13rem); line-height: 0.86; letter-spacing: -0.025em; }
+.lever-titre p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45; }
+
+/* ── Sections ── */
+.bloc { max-width: 76rem; margin: 0 auto; padding: clamp(4.5rem, 11vw, 9.5rem) var(--marge) 0; text-align: center; }
+.bloc h2 { font-size: clamp(2.375rem, 5vw, 4.5rem); }
+.bloc h2 + p { margin-top: 1.375rem; }
+.bloc > p, .soiree p { max-width: 38rem; margin-inline: auto; color: var(--cendre); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+.bloc > p + p { margin-top: 1rem; }
+.bloc .lien { color: var(--ivoire); }
+.bloc .actions { margin-top: 2.25rem; }
+.bloc-suite { padding-top: 0; }
+.bloc-suite .loges { margin-top: 0; }
+:is(.bloc, .entete, .pied, .affiche, .note, .reponse) p { text-wrap: balance; }
+.theme h2 { max-width: 20ch; margin-inline: auto; font-size: clamp(2.5rem, 6.4vw, 6rem); }
+.theme h2 + p { margin-top: 2rem; }
+.conferenciers > .lien { display: inline-block; margin-top: 2.5rem; }
+
+.soiree { padding-top: clamp(4.5rem, 11vw, 9.5rem); }
+.soiree > img { display: block; width: 100%; height: clamp(16rem, 42vw, 48rem); object-fit: cover; object-position: 50% 60%; }
+.soiree .bloc { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
+
+.tedx h2 { font-size: clamp(1.875rem, 3vw, 2.75rem); }
+
+/* ── Loges ── */
+.loges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem clamp(0.875rem, 1.8vw, 1.75rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: 0;
+  list-style: none;
+}
+.loges li { flex: 0 1 10.25rem; min-width: 0; }
+.loges:not(.loges-fermees) li { flex-basis: 14rem; }
+.loge {
+  position: relative;
+  aspect-ratio: 3 / 4.3;
+  border-radius: 46% 46% 0 0 / 22% 22% 0 0;
+}
+.loge img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: top; filter: grayscale(1); }
+.loge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.75), transparent 40%, transparent 65%, rgb(0 0 0 / 0.55));
+}
+.loge:has(img)::before { background: linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.5)); }
+/* Le devant de loge : la vraie balustrade du théâtre, avec son accoudoir de velours. */
+.loge::after {
+  content: '';
+  position: absolute;
+  inset: auto -4% 0;
+  z-index: 2;
+  aspect-ratio: 4.3;
+  border-top: 5px solid #8f0c13;
+  background: url('/theatre/devant-de-loge.jpg') 50% 0 / auto 100%;
+}
+.loges-fermees li:nth-child(2n) .loge { background-position: 60% 0; }
+.loges-fermees li:nth-child(3n) .loge { background-position: 100% 0; }
+.loges li:nth-child(2n) .loge::after { background-position: 2% 0; }
+.loges li:nth-child(2n + 1) .loge::after { background-position: 98% 0; }
+.loge-nom { margin-top: 1rem; font-family: var(--font-titres), Georgia, serif; font-size: 1.5rem; line-height: 1.1; }
+.loge-titre { margin-top: 0.375rem; color: var(--cendre); font-size: 0.9688rem; line-height: 1.4; }
+
+/* ── Pages intérieures ── */
+.page { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.entete { max-width: 62rem; margin: 0 auto; padding: clamp(3.5rem, 8vw, 7rem) var(--marge) clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
+.entete h1 { font-size: clamp(3.5rem, 9.5vw, 8.5rem); line-height: 0.92; letter-spacing: -0.02em; }
+.entete p { max-width: 38rem; margin: 1.75rem auto 0; color: var(--cendre); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+.entete .entete-email { margin-top: 1.25rem; }
+.entete-email a { color: var(--ivoire); font-family: var(--font-titres), Georgia, serif; font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-decoration: none; }
+.entete-email a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.entete .entete-date { color: var(--ivoire); }
+
+.bandeau { display: block; width: 100%; height: clamp(15rem, 40vw, 40rem); object-fit: cover; }
+.bandeau-fauteuils { height: clamp(12rem, 27vw, 28rem); object-position: 50% 60%; }
+
+.colonne { max-width: 46rem; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) 1.375rem 0; }
+.colonne-suite { padding-top: 0; }
+.colonne h2 { margin-top: clamp(3rem, 6vw, 5rem); font-size: clamp(2.125rem, 4vw, 3.5rem); }
+.colonne > h2:first-child { margin-top: 0; }
+.colonne h2 + p { margin-top: 1.25rem; }
+.colonne > p { color: var(--cendre); font-size: 1.125rem; }
+.colonne > p + p { margin-top: 1.125rem; }
+.colonne .lien { color: var(--ivoire); }
+.colonne .actions { justify-content: flex-start; margin-top: 3rem; }
+
+.intentions { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
+.intentions div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 2rem; align-items: baseline; }
+.intentions dt { font-family: var(--font-titres), Georgia, serif; font-size: 2rem; line-height: 1; }
+.intentions dd { color: var(--cendre); }
+
+.note { margin-top: 3.5rem !important; color: var(--cendre); text-align: center; }
+
+/* ── Programme : une affiche imprimée, posée devant le rideau ── */
+.fond-velours { position: relative; padding: clamp(2.5rem, 6vw, 5rem) 1.125rem clamp(3rem, 7vw, 6rem); background-position: center top; }
+.fond-velours::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 30%, transparent 70%, rgb(0 0 0 / 0.8));
+}
+.affiche {
+  position: relative;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.375rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+  background: var(--ivoire);
+  color: #17090a;
+  text-align: center;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.55);
+}
+.affiche hr { height: 6px; margin: 1.625rem 0; border: solid #17090a; border-width: 3px 0 1px; }
+.affiche :is(h1, .affiche-theme, .affiche-date, .affiche-lieu, .affiche-heure) { font-family: var(--font-titres), Georgia, serif; line-height: 1; }
+.affiche-lieu { font-size: clamp(1.5rem, 4vw, 2.125rem); }
+.affiche h1 { margin-top: 0.5rem; font-size: clamp(3.5rem, 13vw, 7rem); line-height: 0.9; letter-spacing: -0.02em; }
+.affiche-nom { font-size: 1.125rem; font-weight: 600; }
+.affiche .affiche-theme { margin-top: 0.75rem; font-size: clamp(2.375rem, 8.2vw, 4.375rem); }
+.affiche .affiche-date { margin-top: 1.25rem; color: #a3000f; font-size: clamp(1.875rem, 6vw, 3.125rem); }
+.affiche .affiche-heure { margin-top: 0.5rem; font-size: clamp(1.375rem, 4vw, 1.875rem); }
+.affiche-texte { max-width: 30rem; margin: 0 auto; }
+.affiche .bouton { margin-top: 2rem; background: #17090a; }
+.affiche .bouton:hover { background: #a3000f; }
+.affiche-deroule { display: grid; gap: 1.125rem; padding: 0; list-style: none; text-align: left; }
+.affiche-deroule li { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; }
+.affiche-deroule span { font-family: var(--font-titres), Georgia, serif; font-size: 1.375rem; line-height: 1.2; }
+
+.fond-velours-plein {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: calc(100svh - var(--barre));
+  text-align: center;
+}
+.fond-velours-plein > * { position: relative; }
+.fond-velours-plein h1 { max-width: 14ch; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.94; }
+
+/* ── Questions ── */
+.questions details { border-top: 1px solid rgb(245 238 226 / 0.22); }
+.questions details:last-child { border-bottom: 1px solid rgb(245 238 226 / 0.22); }
+.questions summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.375rem 0;
+  font-family: var(--font-titres), Georgia, serif;
+  font-size: clamp(1.4375rem, 2.6vw, 1.9375rem);
+  line-height: 1.15;
+  cursor: pointer;
+  list-style: none;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: '+'; color: var(--rouge); font-family: var(--font-texte), sans-serif; font-weight: 400; }
+.questions details[open] summary::after { content: '\2212'; }
+.questions details p { max-width: 40rem; padding-bottom: 1.75rem; color: var(--cendre); }
+
+/* ── Équipe ── */
+.pole { max-width: 76rem; margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) var(--marge) 0; text-align: center; }
+.pole h2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
+.rang { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.25rem clamp(1rem, 2.4vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.pole .rang { margin-top: 2.25rem; }
+.fiche { width: 9.5rem; text-align: center; color: var(--cendre); font-size: 0.9375rem; line-height: 1.4; }
+.fiche h3 { margin-top: 0.875rem; color: var(--ivoire); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
+.fiche h3 + p { margin-top: 0.25rem; }
+.fiche-role { color: var(--ivoire); }
+.portrait { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.portrait span { color: var(--ivoire); font-family: var(--font-titres), Georgia, serif; font-size: 3.5rem; line-height: 1; }
+.rang-direction .fiche { width: 13rem; }
+.rang-direction .portrait span { color: var(--ivoire); font-size: 5rem; }
+
+/* ── Formulaires ── */
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.champ-large, .formulaire .mention { grid-column: 1 / -1; }
+.formulaire .bouton { justify-self: start; grid-column: 1 / -1; }
+.champ label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.champ label span { color: var(--cendre); font-weight: 400; }
+.champ :is(input, select, textarea), .newsletter-form input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--ivoire);
+  color: #17090a;
+  font: inherit;
+}
+.champ textarea { display: block; resize: vertical; }
+.champ :is(input, textarea)::placeholder, .newsletter-form input::placeholder { color: #75665d; opacity: 1; }
+.mention { color: var(--cendre); font-size: 0.9375rem; }
+.message { color: var(--ivoire); font-weight: 500; }
+.message-erreur { color: #ff8d92 !important; }
+.reponse { text-align: center; }
+.reponse h2 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.reponse p { margin: 1.25rem auto 1.75rem; color: var(--cendre); font-size: 1.125rem; }
+
+.newsletter h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.newsletter-form { display: flex; gap: 0.625rem; max-width: 33rem; margin: 2rem auto 0; }
+.newsletter-form .bouton { flex: none; }
+.newsletter .message { margin-top: 1.5rem; }
+
+/* ── Mentions légales et confidentialité ── */
+.texte-legal { max-width: 46rem; margin: 0 auto; padding-inline: 1.375rem; color: var(--cendre); }
+.texte-legal > div:first-child { margin: 0 0 1rem; padding-top: clamp(3.5rem, 7vw, 6rem); text-align: left; }
+.texte-legal h1 { font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -0.02em; }
+.texte-legal > div:first-child p { margin-top: 1.25rem; font-size: 1.125rem; }
+.texte-legal section { margin: 3.5rem 0 0; }
+.texte-legal :is(p + p, p + div, div + div, li + li) { margin-top: 1rem; }
+.texte-legal ul { padding: 0; list-style: none; }
+.texte-legal .nuclear-card { padding: 0; border: 0; border-radius: 0; background: none; }
+.texte-legal h2 { display: block; margin-bottom: 1.25rem; font-size: clamp(1.875rem, 3.4vw, 2.75rem); }
+.texte-legal h3 { font-size: 1.125rem; }
+.texte-legal dt { color: var(--ivoire); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.texte-legal :is(dd, p, li) { color: var(--cendre); }
+.texte-legal strong { color: var(--ivoire); }
+.texte-legal a { color: var(--ivoire); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+/* ── Pied de page ── */
+.pied {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(4rem, 8vw, 7rem) var(--marge) 2.5rem;
+  background: var(--noir);
+  color: var(--cendre);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.pied p { margin: 0; }
+.pied-logo { width: 7.5rem; height: auto; }
+.pied-phrase { max-width: 32rem; }
+.pied a { color: var(--ivoire); text-decoration: none; }
+.pied a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.pied-contact, .pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
+.pied .pied-liens a { color: var(--cendre); }
+.pied-licence { max-width: 44rem; font-size: 0.8125rem; line-height: 1.5; }
+
+/* ── Écrans étroits ── */
+@media (max-width: 62rem) {
+  .barre-liens { display: none; }
+  .barre-menu { display: block; }
+  .barre .bouton { margin-left: auto; }
+  .menu-rideau { display: flex; }
+}
+@media (max-width: 48rem) {
+  :root { --repli: 0.05; --barre: 4rem; }
+  .barre { gap: 1rem; }
+  .barre-logo img { width: 5rem; }
+  .loges { gap: 1.75rem 0.875rem; }
+  .loges li { flex: 0 0 calc((100% - 1.75rem) / 3); }
+  .loge-nom { font-size: 1rem; }
+  .rang { gap: 1.75rem 0.75rem; }
+  .fiche { width: calc((100% - 1.5rem) / 3); font-size: 0.8125rem; }
+  .fiche h3 { font-size: 0.9375rem; }
+  .portrait span { font-size: 2.75rem; }
+  .rang-direction .fiche { width: 11rem; }
+  .intentions div { grid-template-columns: 1fr; }
+  .formulaire { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+}
+
+/* Mouvement réduit : le rideau reste fermé derrière le titre, la page défile normalement. */
+@media (prefers-reduced-motion: reduce) {
+  .lever { height: auto; }
+  .lever-cadre { position: relative; top: 0; }
+}

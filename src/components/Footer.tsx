@@ -3,169 +3,70 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { EVENEMENT } from '@/lib/evenement';
 
-const navLinks = [
-  { label: 'Accueil', href: '/' },
-  { label: 'Conférenciers', href: '/speakers' },
-  { label: 'Programme', href: '/programme' },
-  { label: 'Équipe', href: '/team' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Inscription', href: '/register' },
-  { label: 'Contact', href: '/contact' },
+const liens = [
+  { nom: 'À propos', href: '/about' },
+  { nom: 'Conférenciers', href: '/speakers' },
+  { nom: 'Programme', href: '/programme' },
+  { nom: 'Équipe', href: '/team' },
+  { nom: 'FAQ', href: '/faq' },
+  { nom: 'Contact', href: '/contact' },
+  { nom: 'Mentions légales', href: '/legal' },
+  { nom: 'Confidentialité', href: '/privacy' },
 ];
 
-const socialDefs = [
-  { key: 'social_instagram', label: 'Instagram', Icon: Instagram },
-  { key: 'social_linkedin', label: 'LinkedIn', Icon: Linkedin },
-  { key: 'social_twitter', label: 'Twitter / X', Icon: Twitter },
-  { key: 'social_youtube', label: 'YouTube', Icon: Youtube },
+const reseaux = [
+  { cle: 'social_instagram', nom: 'Instagram' },
+  { cle: 'social_linkedin', nom: 'LinkedIn' },
+  { cle: 'social_twitter', nom: 'X' },
+  { cle: 'social_youtube', nom: 'YouTube' },
 ];
-
-type Social = Record<string, string>;
 
 export default function Footer() {
-  const [social, setSocial] = useState<Social>({});
+  const [reglages, setReglages] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const key = 'tedx_footer_social';
-    const cached = sessionStorage.getItem(key);
-    if (cached) { setSocial(JSON.parse(cached)); return; }
+    const cle = 'tedx_footer_social';
+    const enCache = sessionStorage.getItem(cle);
+    if (enCache) { setReglages(JSON.parse(enCache)); return; }
     import('@/lib/supabase/client').then(({ createClient }) => {
       const supabase = createClient();
       supabase
         .from('site_settings')
         .select('key, value')
-        .in('key', ['social_instagram', 'social_linkedin', 'social_twitter', 'social_youtube', 'contact_email'])
+        .in('key', [...reseaux.map((r) => r.cle), 'contact_email'])
         .then(({ data }) => {
-          if (data) {
-            const map = Object.fromEntries(data.map(s => [s.key, s.value ?? '']));
-            setSocial(map);
-            sessionStorage.setItem(key, JSON.stringify(map));
-          }
+          if (!data) return;
+          const map = Object.fromEntries(data.map((s) => [s.key, s.value ?? '']));
+          setReglages(map);
+          sessionStorage.setItem(cle, JSON.stringify(map));
         });
-    });
+    }).catch(() => { /* sans base de données, le pied de page reste complet sans les réseaux */ });
   }, []);
 
-  const activeSocial = socialDefs.filter(s => social[s.key]);
+  const email = reglages['contact_email'] || EVENEMENT.email;
 
   return (
-    <footer
-      className="relative z-20 mt-16"
-      style={{
-        background: '#000000',
-        borderTop: '1px solid rgba(255,255,255,0.06)',
-      }}
-    >
-      <div className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-
-          {/* Colonne 1 — Identité */}
-          <div className="flex flex-col gap-6">
-            <Image
-              src="https://i.imgur.com/NSU2tVP.png"
-              alt="TEDx IMT Paris"
-              width={200}
-              height={60}
-              className="h-16 w-auto object-contain"
-              unoptimized
-            />
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--grey-500)', maxWidth: '22rem' }}>
-              Un événement TEDx organisé de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.
-            </p>
-          </div>
-
-          {/* Colonne 2 — Navigation */}
-          <div className="flex flex-col gap-5">
-            <p className="eyebrow" style={{ color: 'var(--grey-600)' }}>Navigation</p>
-            <nav aria-label="Liens du pied de page">
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
-                {navLinks.map(({ label, href }) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="text-sm transition-colors duration-200"
-                      style={{ color: 'var(--grey-500)' }}
-                      onMouseEnter={e => (e.currentTarget.style.color = 'var(--off-white)')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'var(--grey-500)')}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          {/* Colonne 3 — Réseaux */}
-          <div className="flex flex-col gap-5">
-            <p className="eyebrow" style={{ color: 'var(--grey-600)' }}>Suivez-nous</p>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--grey-500)' }}>
-              Premières annonces de conférenciers, coulisses et mises à jour de l&apos;événement.
-            </p>
-            {activeSocial.length > 0 ? (
-              <div className="flex flex-col gap-3">
-                {activeSocial.map(({ key, label, Icon }) => (
-                  <a
-                    key={key}
-                    href={social[key]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="inline-flex items-center gap-3 text-sm transition-colors duration-200"
-                    style={{ color: 'var(--grey-500)' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--off-white)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--grey-500)')}
-                  >
-                    <Icon size={15} strokeWidth={1.5} />
-                    {label}
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className="flex flex-col gap-3">
-                {socialDefs.map(({ key, label, Icon }) => (
-                  <span key={key} className="inline-flex items-center gap-3 text-sm" style={{ color: 'var(--grey-700)' }}>
-                    <Icon size={15} strokeWidth={1.5} />
-                    {label}
-                  </span>
-                ))}
-              </div>
-            )}
-            {social['contact_email'] && (
-              <a
-                href={`mailto:${social['contact_email']}`}
-                className="text-xs mt-1 transition-colors"
-                style={{ color: 'var(--grey-600)' }}
-              >
-                {social['contact_email']}
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-12 pt-6" style={{ borderTop: '1px solid var(--border-subtle)' }}>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
-              <span className="text-xs" style={{ color: 'var(--grey-600)' }}>
-                © {new Date().getFullYear()} TEDx IMT Paris
-              </span>
-              <span className="text-xs italic" style={{ color: 'var(--grey-700)' }}>
-                This independent TEDx event is operated under license from TED. Cet événement TEDx indépendant est organisé sous licence de TED.
-              </span>
-            </div>
-            <div className="flex items-center gap-5">
-              <Link href="/legal" className="text-xs transition-colors" style={{ color: 'var(--grey-600)' }}>
-                Mentions légales
-              </Link>
-              <Link href="/privacy" className="text-xs transition-colors" style={{ color: 'var(--grey-600)' }}>
-                Confidentialité
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+    <footer className="pied">
+      <Image src="/logo-tedximtparis.png" alt="TEDxIMT Paris" width={604} height={256} sizes="130px" className="pied-logo" />
+      <p className="pied-phrase">
+        Un événement TEDx organisé de manière indépendante par des élèves des écoles du réseau des Mines et des Télécoms.
+      </p>
+      <p className="pied-contact">
+        <a href={`mailto:${email}`}>{email}</a>
+        {reseaux.filter((r) => reglages[r.cle]).map((r) => (
+          <a key={r.cle} href={reglages[r.cle]} target="_blank" rel="noopener noreferrer">{r.nom}</a>
+        ))}
+      </p>
+      <nav className="pied-liens" aria-label="Liens du pied de page">
+        {liens.map(({ nom, href }) => (
+          <Link key={href} href={href}>{nom}</Link>
+        ))}
+      </nav>
+      <p className="pied-licence">
+        This independent TEDx event is operated under license from TED. Cet événement TEDx indépendant est organisé sous licence de TED.
+      </p>
     </footer>
   );
 }

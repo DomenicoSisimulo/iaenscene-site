@@ -24,7 +24,7 @@ export async function submitRegistration(data: {
     const ip = await getClientIp();
 
     if (!rateLimit(`register:${ip}`, 2, 300_000).success) {
-      return { success: false, error: 'Too many registration attempts. Please try again later.' };
+      return { success: false, error: 'Trop d’essais à la suite. Réessayez plus tard.' };
     }
 
     const parsed = registrationSchema.safeParse(data);
@@ -41,13 +41,13 @@ export async function submitRegistration(data: {
 
     if (countError) {
       console.error('registration count error:', countError.message);
-      return { success: false, error: 'Could not complete registration. Please try again.' };
+      return { success: false, error: 'Votre inscription n’a pas pu être enregistrée. Réessayez.' };
     }
 
     const totalRegistrations = count ?? 0;
 
     if (totalRegistrations >= 300) {
-      return { success: false, error: 'Sorry, the event is fully booked. Join the waitlist via the contact form.' };
+      return { success: false, error: 'La soirée est complète. Écrivez-nous depuis la page Contact pour la liste d’attente.' };
     }
 
     const isWaitlisted = totalRegistrations >= 250;
@@ -59,7 +59,7 @@ export async function submitRegistration(data: {
       .maybeSingle();
 
     if (existing) {
-      return { success: false, error: 'This email is already registered.' };
+      return { success: false, error: 'Cette adresse e-mail est déjà inscrite.' };
     }
 
     const { error } = await supabase.from('registrations').insert({
@@ -70,7 +70,7 @@ export async function submitRegistration(data: {
 
     if (error) {
       console.error('registration insert error:', error.message);
-      return { success: false, error: 'Could not complete registration. Please try again.' };
+      return { success: false, error: 'Votre inscription n’a pas pu être enregistrée. Réessayez.' };
     }
 
     // Send emails in parallel, fire-and-forget (don't block on failure)
@@ -78,7 +78,7 @@ export async function submitRegistration(data: {
       ? resend.emails.send({
           from: FROM,
           to: parsed.data.email,
-          subject: 'TEDx IMT Paris 2027 — Vous êtes sur la liste d\'attente',
+          subject: 'TEDx IMT Paris 2027 — Vous êtes sur la liste d’attente',
           html: registrationWaitlistedEmail(parsed.data.name),
         })
       : resend.emails.send({
@@ -100,6 +100,6 @@ export async function submitRegistration(data: {
     return { success: true };
   } catch (err) {
     console.error('submitRegistration error:', err);
-    return { success: false, error: 'An unexpected error occurred.' };
+    return { success: false, error: 'Un problème est survenu. Réessayez dans un instant.' };
   }
 }
