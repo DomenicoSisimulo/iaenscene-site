@@ -8,35 +8,35 @@ import type { Speaker } from '@/types/database';
  */
 const r = (n: number) => Math.round(n * 10) / 10;
 const LARGEUR = 130;
-const DUO = 282;
 const HAUTEUR = 178;
 const PILASTRE = 22;
-const DEMI = 461;
 const TRAVEE = LARGEUR + PILASTRE;
+const GRANDE = 3 * LARGEUR + 2 * PILASTRE; // la loge du duo occupe trois travées : les deux étages restent alignés
+const MILIEU = 435;
+const DEMI = (5 * TRAVEE + PILASTRE) / 2;
 const ETAGES = [
-  { y: 306, fleche: 18, loges: [LARGEUR, LARGEUR, LARGEUR], ombres: ['loge-1', 'loge-2', 'loge-3'] },
-  { y: 582, fleche: 26, loges: [LARGEUR, LARGEUR, DUO, LARGEUR, LARGEUR], ombres: ['loge-4', 'loge-5', 'loge-duo', 'loge-6', 'loge-7'] },
+  { y: 240, loges: [LARGEUR, GRANDE, LARGEUR], ombres: ['loge-1', 'loge-duo', 'loge-3'] },
+  { y: 516, loges: [LARGEUR, LARGEUR, LARGEUR, LARGEUR, LARGEUR], ombres: ['loge-4', 'loge-5', 'loge-2', 'loge-6', 'loge-7'] },
 ];
+const FLECHE = 20;
 
-function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { rang: number }) {
-  const total = loges.reduce((s, l) => s + l, 0) + PILASTRE * (loges.length + 1);
-  const demi = DEMI; // les deux balcons vont d'un mur à l'autre, même quand les loges n'en occupent que le centre
-  const gauche = 500 - total / 2;
+function Etage({ y, loges, ombres, rang }: (typeof ETAGES)[number] & { rang: number }) {
+  const gauche = MILIEU - DEMI;
   // Le balcon est vu de la scène : ses extrémités viennent vers nous et remontent.
-  const h = (x: number) => y - fleche * ((x - 500) / demi) ** 2;
+  const h = (x: number) => y - FLECHE * ((x - MILIEU) / DEMI) ** 2;
   const pose = (x: number) => {
-    const pente = (-2 * fleche * (x - 500)) / demi ** 2;
+    const pente = (-2 * FLECHE * (x - MILIEU)) / DEMI ** 2;
     return `translate(${r(x)} ${r(h(x))}) skewY(${r((Math.atan(pente) * 180) / Math.PI)})`;
   };
-  const ligne = (d: number, deb = 0, large = 2 * DEMI) => {
+  const ligne = (d: number, deb = 0) => {
     const pts = Array.from({ length: 41 }, (_, i) => {
-      const x = 500 - large / 2 - deb + ((large + 2 * deb) * i) / 40;
+      const x = MILIEU - DEMI - deb + (2 * (DEMI + deb) * i) / 40;
       return `${r(x)} ${r(h(x) + d)}`;
     });
     return `M${pts.join('L')}`;
   };
-  const bande = (d1: number, d2: number, deb = 0, large = 2 * DEMI) =>
-    `${ligne(d1, deb, large)}L${ligne(d2, deb, large).slice(1).split('L').reverse().join('L')}Z`;
+  const bande = (d1: number, d2: number, deb = 0) =>
+    `${ligne(d1, deb)}L${ligne(d2, deb).slice(1).split('L').reverse().join('L')}Z`;
 
   const centres: number[] = [];
   const pilastres: number[] = [gauche + PILASTRE / 2];
@@ -49,13 +49,15 @@ function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { r
 
   return (
     <g>
+      <path d={bande(-HAUTEUR - 13, 2, -5)} fill="url(#loge-mur)" />
       {centres.map((cx, i) => {
         const l = loges[i];
         const d = l / 2;
         const arc = 46;
         const baie = (e: number) =>
           `M${-d - e} 0V${-(HAUTEUR - arc)}A${d + e} ${arc + e} 0 0 1 ${d + e} ${-(HAUTEUR - arc)}V0`;
-        const festons = l > LARGEUR ? 5 : 3;
+        const duo = l > LARGEUR;
+        const festons = duo ? 7 : 3;
         const pas = l / festons;
         const bas = -HAUTEUR + 32;
         const cle = `loge${rang}${i}`;
@@ -68,8 +70,8 @@ function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { r
             </clipPath>
             <g clipPath={`url(#${cle})`}>
               <path d={`${baie(0)}Z`} fill="url(#loge-lumiere)" />
-              <image href={`/theatre/ombres/${ombres[i]}.svg`} x={-d} y={-118} width={l} height={124} />
-              <Drapes id={`drape${rang}${i}`} d={d} haut={-HAUTEUR} bas={0} large={l > LARGEUR ? 34 : 25} />
+              <image href={`/theatre/ombres/${ombres[i]}.svg`} x={duo ? -141 : -65} y={-118} width={duo ? 282 : 130} height={124} />
+              <Drapes id={`drape${rang}${i}`} d={d} haut={-HAUTEUR} bas={0} large={duo ? 62 : 25} />
               <path d={`${baie(4)}Z`} fill="none" stroke="#1a0203" strokeOpacity="0.7" strokeWidth="14" filter="url(#loge-flou)" />
               {/* Le lambrequin : trois festons de velours et leur frange. */}
               <path d={`M${-d} ${bas + 7}${chute(7)}V${-HAUTEUR}H${-d}Z`} fill="#000" fillOpacity="0.55" filter="url(#loge-flou-court)" />
@@ -101,12 +103,12 @@ function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { r
       ))}
 
       {/* La corniche portée par les pilastres. */}
-      <path d={bande(-HAUTEUR - 25, -HAUTEUR - 13, 4, total)} fill="#0b0506" stroke="#f5eee2" strokeWidth="1.1" />
-      <path d={ligne(-HAUTEUR - 18, 3, total)} fill="none" stroke="#f5eee2" strokeWidth="4" strokeDasharray="1.6 3.4" strokeOpacity="0.65" />
-      <path d={ligne(-HAUTEUR - 28, 8, total)} fill="none" stroke="#f5eee2" strokeWidth="1.4" />
+      <path d={bande(-HAUTEUR - 25, -HAUTEUR - 13, 4)} fill="#0b0506" stroke="#f5eee2" strokeWidth="1.1" />
+      <path d={ligne(-HAUTEUR - 18, 3)} fill="none" stroke="#f5eee2" strokeWidth="4" strokeDasharray="1.6 3.4" strokeOpacity="0.65" />
+      <path d={ligne(-HAUTEUR - 28, 8)} fill="none" stroke="#f5eee2" strokeWidth="1.4" />
 
       {/* Le devant du balcon : accoudoir de velours, guirlandes et coquilles. */}
-      <path d={bande(6, 60, 8)} fill="url(#loge-stuc)" />
+      <path d={bande(6, 60, 9)} fill="url(#loge-stuc)" stroke="#f5eee2" strokeWidth="1.1" />
       <path d={ligne(1, 12)} fill="none" stroke="#3d0205" strokeWidth="13" strokeLinecap="round" />
       <path d={ligne(0, 12)} fill="none" stroke="#a30d18" strokeWidth="8.5" strokeLinecap="round" />
       <path d={ligne(-2.4, 10)} fill="none" stroke="#e0444c" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round" />
@@ -119,8 +121,8 @@ function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { r
         <path d={bande(6, 60, 4)} />
       </clipPath>
       <g clipPath={`url(#balcon${rang})`}>
-        {[-3, -2, -1, 0, 1, 2, 3].map((k) => (
-          <g key={k} transform={pose(500 + k * TRAVEE)} fill="none" stroke="#f5eee2" strokeWidth="0.9">
+        {[-2, -1, 0, 1, 2].map((k) => (
+          <g key={k} transform={pose(MILIEU + k * TRAVEE)} fill="none" stroke="#f5eee2" strokeWidth="0.9">
             <path d="M-76 20Q-38 35 0 20Q38 35 76 20" strokeWidth="2.4" strokeDasharray="0.1 3.1" strokeLinecap="round" />
             <path d="M-76 20Q-38 30 0 20Q38 30 76 20" strokeOpacity="0.4" strokeWidth="0.6" />
             <path d="M-25 52C-25 38-13 30 0 30S25 38 25 52M-20 52C-20 42-11 35 0 35S20 42 20 52" />
@@ -131,7 +133,7 @@ function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { r
         ))}
       </g>
       {/* Les globes allumés, entre deux guirlandes. */}
-      {[-3, -2, -1, 0, 1, 2].map((k) => 500 + (k + 0.5) * TRAVEE).map((px) => (
+      {[-3, -2, -1, 0, 1, 2].map((k) => MILIEU + (k + 0.5) * TRAVEE).map((px) => (
         <g key={px} transform={`translate(${r(px)} ${r(h(px) + 20)})`}>
           <circle r="30" fill="url(#loge-lueur)" />
           <circle r="3.2" fill="#fff6df" />
@@ -167,7 +169,7 @@ export function Drapes({ id, d, haut, bas, large }: { id: string; d: number; hau
 
 function LogesEnAttente(): ReactNode {
   return (
-    <svg className="elevation" viewBox="0 0 1000 664" aria-hidden>
+    <svg className="elevation" viewBox="0 0 870 586" aria-hidden>
       <defs>
         <radialGradient id="loge-lumiere" cx="0.5" cy="0.62" r="0.72">
           <stop offset="0" stopColor="#ffe9bf" />
@@ -188,31 +190,14 @@ function LogesEnAttente(): ReactNode {
           <stop offset="0.35" stopColor="#ffcf86" stopOpacity="0.16" />
           <stop offset="1" stopColor="#ffcf86" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="loge-salle" cx="0.5" cy="0.75" r="0.75">
-          <stop offset="0" stopColor="#2a0306" />
-          <stop offset="1" stopColor="#060102" />
-        </radialGradient>
-        <pattern id="loge-hachure" width="4.5" height="8" patternUnits="userSpaceOnUse">
-          <path d="M2 0V8" stroke="#a5121d" strokeOpacity="0.38" strokeWidth="0.8" />
-        </pattern>
+        <linearGradient id="loge-mur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#120304" />
+          <stop offset="1" stopColor="#2a0508" />
+        </linearGradient>
         <filter id="loge-flou" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
         <filter id="loge-flou-court" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="3.5" /></filter>
       </defs>
-      {/* Le grand arc qui enferme les deux étages. */}
-      <path d="M14 660V332A486 316 0 0 1 986 332V660Z" fill="url(#loge-salle)" />
-      <path d="M14 660V332A486 316 0 0 1 986 332V660" fill="none" stroke="#f5eee2" strokeWidth="1.8" />
-      <path d="M5 660V332A495 325 0 0 1 995 332V660" fill="none" stroke="#f5eee2" strokeOpacity="0.45" strokeWidth="0.8" />
-      <path d="M22 660V332A478 308 0 0 1 978 332V660" fill="none" stroke="#f5eee2" strokeOpacity="0.55" strokeWidth="3" strokeDasharray="1 4" />
-      {/* Les murs de part et d'autre du second balcon : deux panneaux tendus de rouge, qui suivent l'arc. */}
-      {[1, -1].map((sens) => (
-        <g key={sens} transform={`translate(500 0) scale(${sens} 1) translate(-500 0)`}>
-          <path d="M238 276V104A454 288 0 0 0 48 276Z" fill="#26030699" />
-          <path d="M238 276V104A454 288 0 0 0 48 276Z" fill="url(#loge-hachure)" stroke="#f5eee2" strokeWidth="1" />
-          <path d="M230 268V117A446 280 0 0 0 58 268Z" fill="none" stroke="#f5eee2" strokeOpacity="0.45" strokeWidth="0.7" />
-        </g>
-      ))}
       {ETAGES.map((e, i) => <Etage key={e.y} {...e} rang={i} />)}
-      <path d="M0 661H1000" stroke="#f5eee2" strokeWidth="1.6" />
     </svg>
   );
 }

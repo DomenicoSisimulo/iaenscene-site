@@ -303,7 +303,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
 }
 
 /* ── Loges ── */
-.elevation { display: block; width: min(100%, 60rem); height: auto; margin: clamp(2.25rem, 4vw, 3.5rem) auto 0; }
+.elevation { display: block; width: min(100%, 58rem); height: auto; margin: clamp(2.25rem, 4vw, 3.5rem) auto 0; }
 .loges {
   display: flex;
   flex-wrap: wrap;
