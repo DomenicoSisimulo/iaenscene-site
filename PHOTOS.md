@@ -8,6 +8,10 @@ Dans `public/theatre` :
   - Source : https://www.theatredeparis.com/app/uploads/sites/5/2025/06/F6A9145-Modifier-copie2.jpg
   - Autorisation d'usage à obtenir auprès du théâtre : evenements@theatredeparis.com
 
+- `masque.webp` : le masque du programme, un masque neutre (celui des écoles de théâtre, sans expression), sculpté et gravé pour le site.
+
+Le site affiche les versions déjà réduites de `public/img`. Après avoir ajouté ou remplacé une photo, lancer `npm run images`, puis envoyer aussi `public/img` et `src/lib/tailles-images.json`.
+
 Dans `public/theatre/ombres` : les silhouettes des loges et des trois tableaux du thème, en tracés vectoriels. Elles ne représentent personne : ce sont des poses dessinées pour le site à partir du modèle humain de MakeHuman (licence CC0, libre de droits).
 
 Dans `public/equipe` : les portraits détourés (PNG à fond transparent). La liste de l'équipe, avec le nom de chaque fichier, est dans `src/lib/equipe.ts`.

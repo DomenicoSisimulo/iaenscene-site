@@ -7,10 +7,10 @@ export type Membre = { nom: string; role: string; ecole: string; photo?: string 
 export type Pole = { nom: string; membres: Membre[] };
 
 export const POLES: Pole[] = [
-  { nom: 'Direction', membres: [{ nom: 'Théo', role: 'Directeur', ecole: 'IMT Atlantique', photo: 'theo-pereira.png' }] },
-  { nom: 'Technique', membres: [{ nom: 'Clovis', role: 'Support technique', ecole: 'IMT Atlantique', photo: 'clovis.png' }] },
+  { nom: 'Direction', membres: [{ nom: 'Théo Pereira de Araujo', role: 'Directeur', ecole: 'IMT Atlantique', photo: 'theo-pereira.png' }] },
+  { nom: 'Équipe technique', membres: [{ nom: 'Clovis Sfeir', role: 'Support technique', ecole: 'IMT Atlantique', photo: 'clovis.png' }] },
   {
-    nom: 'Conférenciers',
+    nom: 'Équipe intervenants',
     membres: [
       { nom: 'Clarissa', role: 'Responsable', ecole: 'IMT Atlantique', photo: 'clarissa.png' },
       { nom: 'Théo Menoux', role: 'Support', ecole: 'IMT Mines Alès', photo: 'theo-menoux.png' },
@@ -19,7 +19,7 @@ export const POLES: Pole[] = [
     ],
   },
   {
-    nom: 'Partenariats',
+    nom: 'Équipe partenariat',
     membres: [
       { nom: 'Charles Husson', role: 'Responsable', ecole: 'Télécom SudParis', photo: 'charles-husson.png' },
       { nom: 'Oscar Hu', role: 'Support', ecole: 'Télécom Paris', photo: 'oscar-hu.png' },
@@ -27,15 +27,15 @@ export const POLES: Pole[] = [
     ],
   },
   {
-    nom: 'Logistique',
+    nom: 'Équipe logistique',
     membres: [
-      { nom: 'Daner', role: 'Responsable', ecole: 'IMT Atlantique', photo: 'daner.png' },
+      { nom: 'Daner Şerîfî', role: 'Responsable', ecole: 'IMT Atlantique', photo: 'daner.png' },
       { nom: 'Arthur Melo Cavalcanti de Arruda', role: 'Support', ecole: 'IMT Atlantique' },
       { nom: 'Konogan Godefroy', role: 'Support', ecole: 'IMT Nord Europe', photo: 'konogan-godefroy.png' },
     ],
   },
   {
-    nom: 'Communication',
+    nom: 'Équipe communication',
     membres: [
       { nom: 'Tiago', role: 'Responsable', ecole: 'IMT Atlantique', photo: 'tiago.png' },
       { nom: 'Raphaël Le Corvic', role: 'Support', ecole: 'IMT Atlantique', photo: 'raphael-le-corvic.png' },
