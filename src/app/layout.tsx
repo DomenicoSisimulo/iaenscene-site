@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Libre_Franklin, Oranienbaum } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./theatre.css";
 
 // Le couple des affiches de théâtre imprimées : une didone pour les titres, une linéale Franklin pour le reste.
-const titres = Oranienbaum({
+// Les fichiers sont dans le dépôt : la construction du site ne dépend pas de Google Fonts.
+const titres = localFont({
+  src: "./polices/oranienbaum.woff2",
   variable: "--font-titres",
-  subsets: ["latin"],
   display: "swap",
   weight: "400",
+  adjustFontFallback: "Times New Roman",
 });
 
-const texte = Libre_Franklin({
+const texte = localFont({
+  src: "./polices/libre-franklin.woff2",
   variable: "--font-texte",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
 const TITRE = "TEDxIMT Paris 2027 | What Connects Us";
