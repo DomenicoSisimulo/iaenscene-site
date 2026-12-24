@@ -8,7 +8,9 @@ Dans `public/theatre` :
   - Source : https://www.theatredeparis.com/app/uploads/sites/5/2025/06/F6A9145-Modifier-copie2.jpg
   - Autorisation d'usage à obtenir auprès du théâtre : evenements@theatredeparis.com
 
-- `masque.webp` : le masque du programme, un masque neutre (celui des écoles de théâtre, sans expression), sculpté et gravé pour le site.
+- `masques.webp` : les deux masques du programme, des masques neutres (ceux des écoles de théâtre, sans expression) reliés par un même ruban, sculptés et gravés pour le site.
+
+`favicon.ico`, `favicon.png` et `apple-touch-icon.png` : le logo TEDxIMT Paris officiel sur trois lignes, pour tenir dans un carré. TED interdit « TEDx » ou le « x » seuls, et tout autre rouge que #EB0028.
 
 Le site affiche les versions déjà réduites de `public/img`. Après avoir ajouté ou remplacé une photo, lancer `npm run images`, puis envoyer aussi `public/img` et `src/lib/tailles-images.json`.
 

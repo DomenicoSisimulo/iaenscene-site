@@ -9,7 +9,7 @@ import sharp from 'sharp';
 const PHOTOS = [
   ...['scene-face.jpg', 'scene-cote.jpg', 'scene-rond.jpg', 'balcon-arche.jpg', 'fauteuils.jpg', 'salle-nuit.jpg', 'salle-nuit-mobile.jpg', 'cordon.webp', 'cordon-mobile.webp']
     .map((f) => [`/theatre/${f}`, [640, 1080, 1600, 2560]]),
-  ['/theatre/masque.webp', [384, 640, 900]],
+  ['/theatre/masques.webp', [384, 640, 1200]],
   ...readdirSync('public/equipe').map((f) => [`/equipe/${f}`, [256, 384, 640]]),
   ['/logo-tedximtparis.png', [256, 640]],
 ];

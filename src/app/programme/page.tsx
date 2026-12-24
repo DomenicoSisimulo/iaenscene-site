@@ -75,11 +75,11 @@ export default async function ProgrammePage() {
             ) : (
               <>
                 <Image
-                  src="/theatre/masque.webp"
-                  alt="Un masque de théâtre au visage calme, son ruban rouge dénoué."
-                  width={900}
-                  height={839}
-                  sizes="17rem"
+                  src="/theatre/masques.webp"
+                  alt="Deux masques de théâtre au visage calme, reliés par un même ruban rouge."
+                  width={1200}
+                  height={639}
+                  sizes="21rem"
                   className="affiche-masque"
                   priority
                 />
