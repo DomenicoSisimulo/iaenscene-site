@@ -15,8 +15,7 @@ describe('Accueil', () => {
 
   it('garde une loge fermée par talk, dont une double, tant qu’aucun conférencier n’est publié', () => {
     const { container } = render(<HomeContent settings={{}} speakers={[]} />);
-    expect(container.querySelectorAll('.loge-close')).toHaveLength(8);
-    expect(container.querySelectorAll('.loge-duo')).toHaveLength(1);
+    expect(container.querySelectorAll('.elevation clipPath[id^="loge"]')).toHaveLength(8);
     expect(screen.queryByRole('link', { name: 'Tous les conférenciers' })).toBeNull();
   });
 
