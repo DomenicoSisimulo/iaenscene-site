@@ -1,5 +1,5 @@
 /* Papier découpé et déchiré, commun aux pages Hackathon (.hk) et Questions (.qs) */
-.hk, .qs, .jour-hackathon { --jaune: #FFE500; --rose: #FF3D8F; --velours: #9A0F1C; --noir: #0B0709; --large: var(--font-archivo), 'Arial Black', sans-serif; }
+.hk, .qs, .coaching { --jaune: #FFE500; --rose: #FF3D8F; --velours: #9A0F1C; --noir: #0B0709; --large: var(--font-archivo), 'Arial Black', sans-serif; }
 
 .mot { display: flex; }
 .lettre { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; height: 1.12em; margin: 0 -0.012em; padding: 0 0.07em; }

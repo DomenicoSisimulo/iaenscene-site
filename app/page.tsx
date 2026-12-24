@@ -33,15 +33,15 @@ const A_ANNONCER = 'Dirigeants et responsables IA, annoncés en janvier';
 // Le programme : trois actes, et les Coulisses toute la journée. « place » dit au décideur ce qu'il y fait ; « lien » mène au détail plus bas.
 const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; place: string; lien: string; image: { src: string; taille: Taille; zone: Zone } }[] = [
   {
-    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Des étudiants construisent un prototype d’IA en six heures.', place: 'Coach d’une équipe', lien: 'acte-1',
+    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Un défi IA, six heures.', place: 'Coach', lien: 'acte-1',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [60, 1690, 760, 720] },
   },
   {
-    heure: '15h00 à 17h00', nom: 'Acte II', titre: 'La table ronde', detail: 'Deux heures de débat sur l’IA en entreprise.', place: 'Sur scène ou dans la salle', lien: 'acte-2',
+    heure: '15h00 à 17h00', nom: 'Acte II', titre: 'La table ronde', detail: 'L’IA en entreprise, en débat.', place: 'Sur scène ou dans la salle', lien: 'acte-2',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [560, 1690, 700, 720] },
   },
   {
-    heure: '17h00 à 18h30', nom: 'Acte III', titre: 'La finale du hackathon', detail: 'Les meilleures équipes présentent leur prototype à toute la salle.', place: 'Membre du jury', lien: 'acte-3',
+    heure: '17h00 à 18h30', nom: 'Acte III', titre: 'La finale du hackathon', detail: 'Les meilleurs prototypes, sur la grande scène.', place: 'Au jury', lien: 'acte-3',
     image: { src: '/salle-variante.jpg', taille: [1280, 720], zone: [385, 205, 510, 500] },
   },
 ];
@@ -54,21 +54,21 @@ const PACKS: {
   {
     nom: 'Le fauteuil',
     offre: 'Venir à titre individuel',
-    points: ['Vos rendez-vous dans les Coulisses', 'Votre place à la table ronde', 'Votre place à la finale', 'Un temps d’échange en fin de journée'],
+    points: ['Vos rendez-vous en Coulisses', 'La table ronde', 'La finale', 'Un temps d’échange en fin de journée'],
     pied: 'Facture à votre nom',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [3900, 2987, 1280, 853], alt: 'Les fauteuils rouges de la Grande Salle' },
   },
   {
     nom: 'Le foyer',
     offre: 'Venir avec son équipe',
-    points: ['Vos collaborateurs se relaient selon leur agenda', 'Vos rendez-vous ciblés avec les étudiants', 'Vos places à la table ronde et à la finale', 'Un tarif dégressif par personne'],
+    points: ['Vos équipes se relaient librement', 'Vos rendez-vous avec les étudiants', 'La table ronde et la finale', 'Un tarif dégressif'],
     pied: 'Facture au nom de votre entreprise',
     image: { src: '/foyer.jpg', taille: [1024, 683], zone: [52, 0, 847, 683], alt: 'Le Grand Foyer, ses lustres et ses tables' },
   },
   {
     nom: 'La scène',
     offre: "Venir et s'impliquer",
-    points: ['Tout ce qui précède', 'Votre siège au jury du hackathon', 'Vos experts auprès des équipes', 'Votre prise de parole sur scène', 'Votre logo parmi les entreprises présentes'],
+    points: ['Tout ce qui précède', 'Votre siège au jury', 'Vos experts auprès des équipes', 'Votre prise de parole sur scène', 'Votre logo parmi les entreprises présentes'],
     pied: 'Places limitées, sur validation',
     vedette: true,
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [536, 1152, 2041, 2136], alt: 'Le bord de scène, le rideau rouge et sa frange dorée' },
@@ -83,6 +83,25 @@ function Reperes({ passe, role, gain }: { passe: string; role: string; gain: str
       <div><dt>Votre rôle</dt><dd>{role}</dd></div>
       <div><dt>Vous y gagnez</dt><dd>{gain}</dd></div>
     </dl>
+  );
+}
+
+// Tête de chaque acte : son nom en très grand, et sa place dans la journée (de 9h à 18h30).
+const HEURES: [string, number][] = [['9h', 9], ['15h', 15], ['17h', 17], ['18h30', 18.5]];
+const position = (heure: number) => `${((heure - 9) / 9.5) * 100}%`;
+
+function TeteActe({ nom, titre, heures, de, a }: { nom: string; titre?: string; heures: string; de: number; a: number }) {
+  return (
+    <header className="tete">
+      <h2>{nom}{titre && <span>{titre}</span>}</h2>
+      <p>{heures}</p>
+      <div className="tete-fil" aria-hidden="true">
+        <i style={{ left: position(de), right: `calc(100% - ${position(a)})` }} />
+        {HEURES.map(([texte, heure]) => (
+          <span key={texte} className={heure === de || heure === a ? 'actif' : undefined} style={{ left: position(heure) }}>{texte}</span>
+        ))}
+      </div>
+    </header>
   );
 }
 
@@ -158,7 +177,7 @@ export default function Home() {
               <p className="acte-heure">Toute la journée</p>
               <h3>Les Coulisses</h3>
             </div>
-            <p className="acte-detail">Des rencontres au Grand Foyer et à la Mezzanine, en parallèle des trois actes.</p>
+            <p className="acte-detail">Au Grand Foyer et à la Mezzanine, en parallèle des trois actes.</p>
             <div>
               <p className="acte-place"><span>Votre place</span> En rendez-vous</p>
               <a href="#coulisses" className="acte-lien" aria-label="Voir plus : les Coulisses">Voir plus</a>
@@ -167,89 +186,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* LES COULISSES : le réseau, et qui on y rencontre */}
-      <section id="coulisses" className="coulisses">
-        <div className="coulisses-scene">
-          <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
-          <div className="coulisses-texte">
-            <p className="moment">Toute la journée, les Coulisses</p>
-            <h2>Vous élargissez votre&nbsp;réseau</h2>
-            <p>Sous les lustres du Grand Foyer et à la Mezzanine, des rendez-vous ciblés avec les personnes que vous voulez rencontrer, selon votre agenda.</p>
-          </div>
-        </div>
-        <div className="wrap distribution">
-          <h3>Qui vous rencontrez</h3>
-          <dl>
-            <div>
-              <dt>D&rsquo;autres décideurs</dt>
-              <dd>Nous invitons des directions innovation, IA, data et numérique, de grands groupes, d&rsquo;ETI et de start-up.</dd>
-              <dd className="gain">Pour ouvrir des portes</dd>
-            </div>
-            <div>
-              <dt>Des experts de l&rsquo;IA</dt>
-              <dd>
-                {INTERVENANTS.map(({ nom, fonction, linkedin }) => (
-                  <span key={nom}><a href={linkedin} target="_blank" rel="noopener noreferrer">{nom}</a>, {fonction}, </span>
-                ))}
-                et d&rsquo;autres dirigeants tech annoncés en janvier.
-              </dd>
-              <dd className="gain">Pour comparer vos projets</dd>
-            </div>
-            <div>
-              <dt>De futurs ingénieurs</dt>
-              <dd>
-                En priorité des élèves des Mines, des Télécoms et d&rsquo;IP Paris, formés à l&rsquo;IA, à la data, à la cybersécurité et à l&rsquo;industrie. Parmi les employeurs des diplômés 2025 de Télécom Paris&nbsp;: Google, Microsoft, Mistral AI et Thales
-                {' '}(<a href="https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2026/07/Emploi-Employment-2026.pdf" target="_blank" rel="noopener noreferrer">enquête 2026 de l&rsquo;école</a>).
-              </dd>
-              <dd className="gain">Pour recruter</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* ACTE I : l'avant-goût du hackathon à gauche, la place du décideur à droite */}
+      {/* ACTE I */}
       <section id="acte-1" className="detail">
-        <div className="wrap detail-grille">
-          <div className={`jour-hackathon ${archivo.variable}`}>
-            <div className="jour-photo">
-              <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2500, 3050]} alt="Le Grand Foyer du Théâtre de Paris vu de la mezzanine" />
-            </div>
-            <h3>
-              <span className="lu">Le hackathon</span>
+        <div className="wrap">
+          <TeteActe nom="Acte I" titre="Le hackathon" heures="9h00 à 15h00" de={9} a={15} />
+          <div className="detail-grille">
+            <div className={`coaching ${archivo.variable}`}>
+              <div className="detail-photo">
+                <Cadrage src="/photos/coaching.jpg" taille={[1160, 870]} zone={[0, 0, 1160, 870]} alt="Un mentor montre l’écran à une étudiante, au milieu d’autres équipes" />
+              </div>
               <Decoupe lettres={HACKATHON} />
-            </h3>
-            <div className="jour-papier">
-              <p>Étudiant à Paris&nbsp;? <Link href="/hackathon">Le hackathon est ouvert à tous.</Link></p>
+              <p className="coaching-papier">Étudiant à Paris&nbsp;? <Link href="/hackathon">Le hackathon est ouvert à tous.</Link></p>
             </div>
-          </div>
-          <div className="detail-texte">
-            <p className="moment">Acte I, de 9h00 à 15h00</p>
-            <h2>Vous coachez une équipe</h2>
-            <Reperes
-              passe="Des équipes de 3 à 5 étudiants reçoivent un défi IA. Elles ont six heures pour construire un prototype."
-              role="Vous, ou l’un de vos experts, passez d’une équipe à l’autre. Vous débloquez une question technique, vous racontez comment ça se passe chez vous."
-              gain="Vous repérez des talents en les voyant travailler, bien mieux que sur un CV."
-            />
-            <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill">Devenir coach</button>
+            <div className="detail-texte">
+              <h3>Vous coachez une équipe</h3>
+              <Reperes
+                passe="3 à 5 étudiants par équipe, un défi IA, un prototype à rendre à 15h."
+                role="Vous, ou vos experts, débloquez les équipes et partagez votre expérience."
+                gain="Des talents repérés à l’œuvre, pas sur un CV."
+              />
+              <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill">Devenir coach</button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ACTE II : la table ronde */}
-      <section id="acte-2" className="tr">
+      {/* ACTE II */}
+      <section id="acte-2" className="detail tr">
         <div className="wrap">
+          <TeteActe nom="Acte II" titre="La table ronde" heures="15h00 à 17h00" de={15} a={17} />
           <div className="detail-grille detail-inverse">
-            <div className="tr-photo">
+            <div className="detail-photo">
               <Cadrage src="/scene-table-ronde.jpg" taille={[8192, 5464]} zone={[1632, 2445, 3392, 2544]} alt="Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024" />
               <span className="credit">Photo : Tech.Rocks Summit 2024</span>
             </div>
             <div className="detail-texte">
-              <p className="moment">Acte II, de 15h00 à 17h00</p>
-              <h2>Vous débattez sur&nbsp;scène</h2>
+              <h3>Vous débattez sur&nbsp;scène</h3>
               <Reperes
-                passe="Une table ronde sur la grande scène, « L’IA en entreprise : entre ambition et terrain »."
-                role="Sur scène, si vous menez un projet d’IA. Dans la salle, si vous venez écouter."
-                gain="Des retours d’expérience concrets et, sur scène, de la visibilité pour votre entreprise."
+                passe="« L’IA en entreprise : entre ambition et terrain », deux heures sur la grande scène."
+                role="Sur scène avec votre projet d’IA, ou dans la salle."
+                gain="Des retours concrets et, sur scène, de la visibilité pour votre entreprise."
               />
               <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">Demander un siège sur scène</button>
             </div>
@@ -277,26 +253,26 @@ export default function Home() {
             <li className="siege">
               <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4610, 3110, 290, 560]} />
               <h4>Et pourquoi pas&nbsp;vous&nbsp;?</h4>
-              <p>Si vous menez un projet d&rsquo;IA dans votre entreprise</p>
+              <p>Si vous menez un projet d&rsquo;IA</p>
             </li>
           </ul>
         </div>
       </section>
 
-      {/* ACTE III : la finale, puis la soirée */}
+      {/* ACTE III, puis la soirée */}
       <section id="acte-3" className="detail">
         <div className="wrap">
+          <TeteActe nom="Acte III" titre="La finale du hackathon" heures="17h00 à 18h30" de={17} a={18.5} />
           <div className="detail-grille">
-            <div className="finale-photo">
-              <Cadrage src="/salle-variante.jpg" taille={[1280, 720]} zone={[230, 40, 820, 660]} alt="La grande scène du Théâtre de Paris, rideau rouge éclairé" />
+            <div className="detail-photo">
+              <Cadrage src="/salle-variante.jpg" taille={[1280, 720]} zone={[200, 30, 880, 660]} alt="La grande scène du Théâtre de Paris, rideau rouge éclairé" />
             </div>
             <div className="detail-texte">
-              <p className="moment">Acte III, de 17h00 à 18h30</p>
-              <h2>Vous siégez au jury</h2>
+              <h3>Vous siégez au jury</h3>
               <Reperes
-                passe="Les meilleures équipes du hackathon présentent leur prototype devant toute la salle."
-                role="Vous regardez les démonstrations, vous délibérez, vous choisissez les gagnants."
-                gain="Votre entreprise sur la grande scène, et votre logo parmi les entreprises présentes."
+                passe="Les meilleures équipes présentent leur prototype à toute la salle."
+                role="Vous jugez les démonstrations et désignez les gagnants."
+                gain="Votre entreprise sur la grande scène, votre logo parmi les entreprises présentes."
               />
               <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill">Rejoindre le jury</button>
             </div>
@@ -309,13 +285,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LES COULISSES, toute la journée : le réseau, et qui on y rencontre */}
+      <section id="coulisses" className="coulisses">
+        <div className="wrap">
+          <TeteActe nom="Les Coulisses" heures="Toute la journée" de={9} a={18.5} />
+        </div>
+        <div className="coulisses-scene">
+          <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
+          <div className="coulisses-texte">
+            <h3>Vous élargissez votre&nbsp;réseau</h3>
+            <p>Sous les lustres du Grand Foyer et à la Mezzanine, vos rendez-vous ciblés, à l&rsquo;heure qui vous arrange.</p>
+          </div>
+        </div>
+        <div className="wrap distribution">
+          <h3>Qui vous rencontrez</h3>
+          <dl>
+            <div>
+              <dt>D&rsquo;autres décideurs</dt>
+              <dd>Nos invités&nbsp;: directions innovation, IA, data et numérique, du grand groupe à la start-up.</dd>
+              <dd className="gain">Pour ouvrir des portes</dd>
+            </div>
+            <div>
+              <dt>Des experts de l&rsquo;IA</dt>
+              <dd>
+                {INTERVENANTS.map(({ nom, fonction, linkedin }) => (
+                  <span key={nom}><a href={linkedin} target="_blank" rel="noopener noreferrer">{nom}</a>, {fonction}. </span>
+                ))}
+                D&rsquo;autres dirigeants tech annoncés en janvier.
+              </dd>
+              <dd className="gain">Pour comparer vos projets</dd>
+            </div>
+            <div>
+              <dt>De futurs ingénieurs</dt>
+              <dd>
+                Élèves des Mines, des Télécoms et d&rsquo;IP Paris en priorité&nbsp;: IA, data, cybersécurité, industrie. Avant eux, des diplômés de Télécom Paris ont rejoint Google, Microsoft, Mistral AI et Thales
+                {' '}(<a href="https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2026/07/Emploi-Employment-2026.pdf" target="_blank" rel="noopener noreferrer">enquête 2026</a>).
+              </dd>
+              <dd className="gain">Pour recruter</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       {/* OFFRES */}
       <section id="offres" className="packs">
         <div className="wrap">
           <div className="packs-grille">
             <div className="packs-tete">
               <h2 className="titre">Trois façons de venir</h2>
-              <p>Vous réglez une participation, sur budget événement ou formation. Tarifs envoyés sous&nbsp;48&nbsp;h.</p>
+              <p>Une participation, sur budget événement ou formation. Vos tarifs sous&nbsp;48&nbsp;h.</p>
             </div>
             {PACKS.map(({ nom, offre, points, pied, vedette, image }) => (
               <article key={nom} className={vedette ? 'pack pack-vedette' : 'pack'}>
@@ -344,7 +362,7 @@ export default function Home() {
         <div className="wrap">
           <div className="lieu-tete">
             <h2 className="titre">Le Théâtre de Paris</h2>
-            <p>Un théâtre à l&rsquo;italienne de 1&nbsp;100&nbsp;places, inauguré en 1891 dans le 9<sup>e</sup>&nbsp;arrondissement.</p>
+            <p>1&nbsp;100 places à l&rsquo;italienne, depuis 1891. Paris&nbsp;9<sup>e</sup>.</p>
           </div>
           <div className="lieu-photos">
             {[
@@ -367,7 +385,7 @@ export default function Home() {
           <div>
             <h2 className="titre">Recevoir l&rsquo;offre</h2>
             <p style={{ color: 'var(--ink-muted)', fontSize: '1.0625rem', margin: '1.25rem 0 1.5rem' }}>
-              Réponse sous 48 h, avec un devis clair et les détails pratiques.
+              Un devis clair sous 48&nbsp;h, avec les détails pratiques.
             </p>
             <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)' }}>contact@union-eleves-imt.org</p>
             <Link href="/questions" className="lien-discret">Accès, facturation, annulation : voir les questions</Link>
