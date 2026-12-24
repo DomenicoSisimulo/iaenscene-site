@@ -40,3 +40,6 @@ Fichier manquant : equipe.jpg — identité de l'équipe organisatrice à confir
 
 photos/rencontres.jpg — Réception professionnelle, 2372 × 1252. Illustration : ce n'est pas le Théâtre de Paris. Photo de Filip Rankovic Grobgaard, licence Unsplash (usage gratuit, y compris commercial).
 https://unsplash.com/photos/man-in-suit-laughing-with-friends-at-a-party-XQu534-OKkM
+
+photos/coaching.jpg — Un mentor aide une étudiante lors d'un atelier de code, 1160 × 870, recadrée. Illustration : ce n'est pas le Théâtre de Paris. Photo de fran innocenti (@frani), licence Unsplash (usage gratuit, y compris commercial).
+https://unsplash.com/photos/a-group-of-people-sitting-at-a-table-with-laptops-I_LxDFIIRIA
