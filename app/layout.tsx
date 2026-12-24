@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // Le Didot des affiches et des maisons parisiennes, et une linéale géométrique des années 1920. La page hackathon a ses propres polices.
-const bodoni = Bodoni_Moda({ subsets: ["latin"], display: "swap", axes: ["opsz"], variable: "--font-bodoni" });
-const jost = Jost({ subsets: ["latin"], display: "swap", variable: "--font-jost" });
+// Les fichiers sont dans le dépôt : la construction du site ne dépend pas de Google Fonts.
+const bodoni = localFont({ src: "./fontes/bodoni-moda.woff2", weight: "400 900", display: "swap", variable: "--font-bodoni", adjustFontFallback: "Times New Roman" });
+const jost = localFont({ src: "./fontes/jost.woff2", weight: "100 900", display: "swap", variable: "--font-jost" });
 
 export const metadata: Metadata = {
   title: "Journée de l'IA et de l'innovation · 1er mars 2027 · Théâtre de Paris",

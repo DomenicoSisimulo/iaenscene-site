@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import { archivo } from '../polices';
 import EmailForm from './EmailForm';
 import Cadrage from '../Cadrage';
@@ -8,8 +8,8 @@ import Nav from '../Nav';
 import Footer from '../Footer';
 import './hackathon.css';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', weight: ['400', '500', '600', '700'], variable: '--font-inter' });
-const playfair = Playfair_Display({ subsets: ['latin'], display: 'swap', weight: ['600', '700'], variable: '--font-playfair' });
+const inter = localFont({ src: '../fontes/inter.woff2', weight: '100 900', display: 'swap', variable: '--font-inter' });
+const playfair = localFont({ src: '../fontes/playfair-display.woff2', weight: '400 900', display: 'swap', variable: '--font-playfair', adjustFontFallback: 'Times New Roman' });
 
 export const metadata: Metadata = {
   title: "Hackathon IA · Journée de l'IA et de l'innovation · 1er mars 2027",
