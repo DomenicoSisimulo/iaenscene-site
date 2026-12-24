@@ -36,6 +36,15 @@ export default function LeverDeRideau({ date, lieu }: { date: string; lieu: stri
     };
   }, []);
 
+  const descendre = () => {
+    const el = ref.current;
+    if (!el) return;
+    // Rideau animé : on va jusqu'à son ouverture complète. Mouvement réduit : directement à la suite de la page.
+    const course = el.offsetHeight - window.innerHeight;
+    const arrivee = course > 0 ? course : el.offsetHeight;
+    window.scrollTo({ top: el.offsetTop + arrivee, behavior: course > 0 ? 'smooth' : 'auto' });
+  };
+
   return (
     <section className="lever" ref={ref}>
       <div className="lever-cadre">
@@ -64,6 +73,10 @@ export default function LeverDeRideau({ date, lieu }: { date: string; lieu: stri
             <Link href="/programme" className="lien">Voir le programme</Link>
           </div>
         </div>
+        <button type="button" className="lever-descendre" onClick={descendre}>
+          <span>Faites défiler vers le bas pour découvrir la soirée</span>
+          <svg viewBox="0 0 28 16" aria-hidden><path d="M2 2l12 12L26 2" /></svg>
+        </button>
       </div>
     </section>
   );

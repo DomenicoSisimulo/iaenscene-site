@@ -23,7 +23,7 @@ export default function Team() {
                   <li key={m.nom}>
                     <Portrait photo={m.photo} nom={m.nom} />
                     <h3>{m.nom}</h3>
-                    {m.role && <p className="equipe-role">{m.role}</p>}
+                    <p className="equipe-role">{m.role}</p>
                     <p>{m.ecole}</p>
                   </li>
                 ))}

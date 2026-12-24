@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
 import DateFr from '@/components/DateFr';
 import Footer from '@/components/Footer';
@@ -15,6 +16,9 @@ export const metadata: Metadata = { title: 'Programme' };
  * Une fois la soirée à jour dans l'admin, passer cette valeur à true pour l'imprimer sur l'affiche.
  */
 const DEROULE_PUBLIC = false;
+
+/* En attendant l'annonce, chaque nom est caché par un morceau de velours : une ligne par talk, deux morceaux pour le duo (largeurs en rem). */
+const NOMS_CACHES = [[11], [14.5], [9.5], [13], [7.5, 9], [12], [15.5], [10.5]];
 
 async function getSettings(): Promise<Record<string, string>> {
   try {
@@ -44,7 +48,8 @@ export default async function ProgrammePage() {
     <>
       <Navigation />
       <main className="fond-velours">
-        <article className="affiche">
+        <article className="affiche livret">
+          <div className="feuillet">
           <p className="affiche-lieu">{lieu}</p>
           <h1>Programme</h1>
           <hr />
@@ -55,6 +60,9 @@ export default async function ProgrammePage() {
           </p>
           <p className="affiche-heure">{EVENEMENT.horaires}</p>
           <hr />
+          <Link href="/register" className="bouton">Réserver ma place</Link>
+          </div>
+          <div className="feuillet">
           {sessions.length > 0 ? (
             <ol className="affiche-deroule">
               {sessions.map((s) => (
@@ -68,12 +76,29 @@ export default async function ProgrammePage() {
               ))}
             </ol>
           ) : (
-            <p className="affiche-texte">
-              Huit talks, dont un en duo, un entracte et un temps d&rsquo;échange à la fin. Les noms des conférenciers et les
-              titres des talks seront annoncés en janvier 2027.
-            </p>
+            <>
+              <h2>Huit talks</h2>
+              <p>dont un en duo</p>
+              <ol className="affiche-noms" aria-label="Les conférenciers, encore cachés">
+                {NOMS_CACHES.map((noms, i) => (
+                  <li key={i}>
+                    {noms.map((largeur, k) => (
+                      <Fragment key={k}>
+                        {k > 0 && 'et'}
+                        <span style={{ width: `${largeur}rem` }} />
+                      </Fragment>
+                    ))}
+                  </li>
+                ))}
+              </ol>
+              <p className="affiche-question">Qui montera sur scène, et dans quel ordre&nbsp;?</p>
+              <p className="affiche-reponse">Réponse en janvier 2027</p>
+              <Link href="/contact#annonces" className="lien">Être prévenu de l&rsquo;annonce</Link>
+              <hr />
+              <p>Avec un entracte, et un temps d&rsquo;échange pour finir la soirée.</p>
+            </>
           )}
-          <Link href="/register" className="bouton">Réserver ma place</Link>
+          </div>
         </article>
       </main>
       <Footer />
