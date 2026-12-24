@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import type { Speaker } from '@/types/database';
 
 /*
- * L'élévation des loges, dessinée comme une planche d'architecture : le trait et les moulures sont vectoriels
- * (nets à toutes les tailles), seul le velours est une photo. Une loge fermée par talk, celle du duo est double.
+ * L'élévation des loges : le trait et les moulures sont vectoriels, seul le velours est une photo.
+ * Une loge par talk, celle du duo est double. Les conférenciers y attendent en ombres (public/theatre/ombres)
+ * jusqu'à l'annonce de leurs noms.
  */
 const r = (n: number) => Math.round(n * 10) / 10;
 const LARGEUR = 130;
@@ -13,11 +14,11 @@ const PILASTRE = 22;
 const DEMI = 461;
 const TRAVEE = LARGEUR + PILASTRE;
 const ETAGES = [
-  { y: 306, fleche: 18, loges: [LARGEUR, LARGEUR, LARGEUR] },
-  { y: 582, fleche: 26, loges: [LARGEUR, LARGEUR, DUO, LARGEUR, LARGEUR] },
+  { y: 306, fleche: 18, loges: [LARGEUR, LARGEUR, LARGEUR], ombres: ['loge-1', 'loge-2', 'loge-3'] },
+  { y: 582, fleche: 26, loges: [LARGEUR, LARGEUR, DUO, LARGEUR, LARGEUR], ombres: ['loge-4', 'loge-5', 'loge-duo', 'loge-6', 'loge-7'] },
 ];
 
-function Etage({ y, fleche, loges, rang }: (typeof ETAGES)[number] & { rang: number }) {
+function Etage({ y, fleche, loges, ombres, rang }: (typeof ETAGES)[number] & { rang: number }) {
   const total = loges.reduce((s, l) => s + l, 0) + PILASTRE * (loges.length + 1);
   const demi = DEMI; // les deux balcons vont d'un mur à l'autre, même quand les loges n'en occupent que le centre
   const gauche = 500 - total / 2;
@@ -56,7 +57,7 @@ function Etage({ y, fleche, loges, rang }: (typeof ETAGES)[number] & { rang: num
           `M${-d - e} 0V${-(HAUTEUR - arc)}A${d + e} ${arc + e} 0 0 1 ${d + e} ${-(HAUTEUR - arc)}V0`;
         const festons = l > LARGEUR ? 5 : 3;
         const pas = l / festons;
-        const bas = -HAUTEUR + 47;
+        const bas = -HAUTEUR + 32;
         const cle = `loge${rang}${i}`;
         const chute = (dy: number) =>
           Array.from({ length: festons }, (_, k) => `Q${r(-d + pas * (k + 0.5))} ${bas + 24 + dy} ${r(-d + pas * (k + 1))} ${bas + dy}`).join('');
@@ -66,16 +67,10 @@ function Etage({ y, fleche, loges, rang }: (typeof ETAGES)[number] & { rang: num
               <path d={`${baie(0)}Z`} />
             </clipPath>
             <g clipPath={`url(#${cle})`}>
-              <image
-                href="/theatre/velours.jpg"
-                x={r(-d - ((i * 47 + rang * 29) % 90))}
-                y={-HAUTEUR}
-                width={l > LARGEUR ? 400 : 250}
-                height={l > LARGEUR ? 400 : 250}
-                preserveAspectRatio="none"
-              />
-              <path d={`${baie(0)}Z`} fill="url(#loge-ombre)" />
-              <path d={`${baie(4)}Z`} fill="none" stroke="#000" strokeOpacity="0.85" strokeWidth="26" filter="url(#loge-flou)" />
+              <path d={`${baie(0)}Z`} fill="url(#loge-lumiere)" />
+              <image href={`/theatre/ombres/${ombres[i]}.svg`} x={-d} y={-118} width={l} height={124} />
+              <Drapes id={`drape${rang}${i}`} d={d} haut={-HAUTEUR} bas={0} large={l > LARGEUR ? 34 : 25} />
+              <path d={`${baie(4)}Z`} fill="none" stroke="#1a0203" strokeOpacity="0.7" strokeWidth="14" filter="url(#loge-flou)" />
               {/* Le lambrequin : trois festons de velours et leur frange. */}
               <path d={`M${-d} ${bas + 7}${chute(7)}V${-HAUTEUR}H${-d}Z`} fill="#000" fillOpacity="0.55" filter="url(#loge-flou-court)" />
               <path d={`M${-d} ${bas}${chute(0)}V${-HAUTEUR}H${-d}Z`} fill="url(#loge-lambrequin)" />
@@ -146,15 +141,40 @@ function Etage({ y, fleche, loges, rang }: (typeof ETAGES)[number] & { rang: num
   );
 }
 
-function LogesFermees(): ReactNode {
+/** Deux pans de velours retenus sur les côtés d'une baie de demi-largeur d. */
+export function Drapes({ id, d, haut, bas, large }: { id: string; d: number; haut: number; bas: number; large: number }) {
+  const h = bas - haut;
+  const noeud = bas - h * 0.3;
+  const pan = `M${-d - 2} ${haut}H${r(-d + large * 1.35)}C${r(-d + large * 1.25)} ${r(haut + h * 0.4)} ${r(-d + large * 0.75)} ${r(noeud - h * 0.1)} ${r(-d + large * 0.4)} ${r(noeud)}C${r(-d + large * 0.62)} ${r(noeud + h * 0.1)} ${r(-d + large * 0.66)} ${r(bas - h * 0.08)} ${r(-d + large * 0.68)} ${bas}H${-d - 2}Z`;
+  return (
+    <>
+      <clipPath id={id}>
+        <path d={pan} />
+      </clipPath>
+      {[1, -1].map((sens) => (
+        <g key={sens} transform={`scale(${sens} 1)`}>
+          <g clipPath={`url(#${id})`}>
+            <image href="/theatre/velours.jpg" x={r(-d - large)} y={haut} width={r(h * 1.05)} height={r(h * 1.05)} preserveAspectRatio="none" />
+            <path d={pan} fill="none" stroke="#000" strokeOpacity="0.55" strokeWidth="5" />
+          </g>
+          <path d={pan} fill="none" stroke="#e0444c" strokeOpacity="0.5" strokeWidth="0.7" />
+          <path d={`M${-d} ${r(noeud - 3)}Q${r(-d + large * 0.2)} ${r(noeud + 3)} ${r(-d + large * 0.42)} ${r(noeud - 1)}`} fill="none" stroke="#ecd9ae" strokeWidth="2" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+function LogesEnAttente(): ReactNode {
   return (
     <svg className="elevation" viewBox="0 0 1000 664" aria-hidden>
       <defs>
-        <linearGradient id="loge-ombre" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.15" stopColor="#000" stopOpacity="0.75" />
-          <stop offset="0.6" stopColor="#000" stopOpacity="0.05" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.5" />
-        </linearGradient>
+        <radialGradient id="loge-lumiere" cx="0.5" cy="0.62" r="0.72">
+          <stop offset="0" stopColor="#ffe9bf" />
+          <stop offset="0.45" stopColor="#f0b765" />
+          <stop offset="0.8" stopColor="#a4481d" />
+          <stop offset="1" stopColor="#4a0e0a" />
+        </radialGradient>
         <linearGradient id="loge-lambrequin" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3a0205" />
           <stop offset="1" stopColor="#8f0d17" />
@@ -198,11 +218,11 @@ function LogesFermees(): ReactNode {
 }
 
 /*
- * Dès qu'un conférencier est publié dans l'admin, son portrait remplace les loges fermées.
+ * Dès qu'un conférencier est publié dans l'admin, son portrait remplace les loges en ombres.
  * Pour un duo : une seule fiche, « Prénom Nom et Prénom Nom », et l'arche devient double.
  */
 export default function Loges({ speakers }: { speakers: Speaker[] }) {
-  if (speakers.length === 0) return <LogesFermees />;
+  if (speakers.length === 0) return <LogesEnAttente />;
   return (
     <ul className="loges">
       {speakers.map((s) => (

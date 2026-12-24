@@ -336,19 +336,22 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .ouverture .arche { width: 100%; max-width: 27rem; margin-left: auto; aspect-ratio: 934 / 1194; }
 .vis-a-vis-remonte { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); padding-top: clamp(4rem, 7vw, 6rem); }
 
-/* Le thème en trois plans de salle : la scène vers tous, chacun vers chacun, tous vers la scène. */
+/* Le thème en théâtre d'ombres : trois arches qui se touchent, un fil rouge qui les traverse. */
 .theme { max-width: 84rem; margin: 0 auto; padding: clamp(5rem, 10vw, 8.5rem) var(--marge) 0; text-align: center; }
 .theme h2 { font-size: clamp(2.375rem, 4.6vw, 4.25rem); }
 .theme > p { max-width: 35rem; margin: 1.25rem auto 0; color: var(--cendre); text-wrap: balance; }
-.theme ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding: 0; list-style: none; }
+.theme ol { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2.5rem, 5vw, 4rem); padding: 0; list-style: none; }
 .theme h3 { margin-top: 1.5rem; font-family: var(--serif); font-size: clamp(1.625rem, 2.4vw, 2.25rem); font-weight: 400; line-height: 1.1; }
-.theme li p { max-width: 18rem; margin: 0.625rem auto 0; color: var(--cendre); text-wrap: balance; }
-.plan { display: block; width: 100%; height: auto; }
-.plan-fils path { stroke-width: 0.8px; stroke-opacity: 0.85; stroke-dasharray: 1; }
-.plan-fils .plan-toron { stroke-width: 1.8px; stroke-opacity: 1; }
+.theme li p { max-width: 18rem; margin: 0.625rem auto 0; padding: 0 0.75rem; color: var(--cendre); text-wrap: balance; }
+.tableau { display: block; width: calc(100% + 1px); height: auto; }
+.tableau-fil { stroke-dasharray: 1; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .plan-fils path { animation: tirer-le-fil linear both; animation-timeline: view(); animation-range: entry 60% cover 45%; }
+    .tableau-fil { animation: tirer-le-fil linear both; animation-timeline: view(); }
+    /* Le fil avance d'une arche à l'autre à mesure que la page défile. */
+    .theme li:nth-child(1) .tableau-fil { animation-range: entry 55% cover 32%; }
+    .theme li:nth-child(2) .tableau-fil { animation-range: cover 32% cover 40%; }
+    .theme li:nth-child(3) .tableau-fil { animation-range: cover 40% cover 48%; }
   }
 }
 @keyframes tirer-le-fil { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -539,7 +542,7 @@ body:has(.fond-velours-plein) .pan { display: none; }
   .barre { gap: 1rem; }
   .barre-logo img { width: 5rem; }
   .theme ol { grid-template-columns: 1fr; gap: 3.5rem; }
-  .plan { width: min(100%, 19rem); margin: 0 auto; }
+  .theme li:nth-child(n) .tableau-fil { animation-range: entry 40% cover 38%; }
   .elevation { width: calc(100% + var(--marge) * 1.2); margin-inline: calc(var(--marge) * -0.6); }
   .loges { gap: 2.5rem 1.75rem; }
   .loges li { flex: 0 0 calc((100% - 1.75rem) / 2); }

@@ -8,5 +8,5 @@ export const EVENEMENT = {
   lieu: 'Théâtre de Paris',
   adresse: '15 rue Blanche, 75009 Paris',
   talks: 8, // dont un en duo
-  email: 'contact@tedximtparis.com',
+  email: 'tedx.imt2026@gmail.com',
 } as const;

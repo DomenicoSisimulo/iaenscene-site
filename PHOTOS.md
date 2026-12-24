@@ -7,6 +7,8 @@ Dans `public/theatre` :
   - Source : https://www.theatredeparis.com/app/uploads/sites/5/2025/06/F6A9145-Modifier-copie2.jpg
   - Autorisation d'usage à obtenir auprès du théâtre : evenements@theatredeparis.com
 
+Dans `public/theatre/ombres` : les silhouettes des loges et des trois tableaux du thème, en tracés vectoriels. Elles ne représentent personne : ce sont des poses dessinées pour le site à partir du modèle humain de MakeHuman (licence CC0, libre de droits).
+
 Dans `public/equipe` : les portraits détourés (PNG à fond transparent). La liste de l'équipe, avec le nom de chaque fichier, est dans `src/lib/equipe.ts`.
 
 `src/app/opengraph-image.jpg` est l'image qui s'affiche quand on partage le lien.

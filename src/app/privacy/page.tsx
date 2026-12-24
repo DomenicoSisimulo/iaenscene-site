@@ -39,10 +39,10 @@ export default function PrivacyPolicy() {
                 <p>
                   For any privacy-related request, you can reach us at:{' '}
                   <a
-                    href="mailto:tedximtparis@gmail.com"
+                    href="mailto:tedx.imt2026@gmail.com"
                     className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                   >
-                    tedximtparis@gmail.com
+                    tedx.imt2026@gmail.com
                   </a>
                 </p>
               </div>
@@ -328,10 +328,10 @@ export default function PrivacyPolicy() {
                   <p className="text-white/75">
                     Send your request to{' '}
                     <a
-                      href="mailto:tedximtparis@gmail.com"
+                      href="mailto:tedx.imt2026@gmail.com"
                       className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                     >
-                      tedximtparis@gmail.com
+                      tedx.imt2026@gmail.com
                     </a>
                     . We will respond within 30 days. You may also lodge a complaint with the French
                     data protection authority:{' '}

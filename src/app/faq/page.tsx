@@ -15,7 +15,7 @@ const FALLBACK_FAQS: Omit<FaqItem, 'id' | 'created_at' | 'updated_at'>[] = [
   { question: 'Comment obtenir un billet ?', answer: 'Remplissez le formulaire de la page Réserver. Les places sont limitées : nous confirmons chaque inscription par e-mail.', display_order: 2, is_published: true, category: null },
   { question: 'En quelle langue sont les talks ?', answer: 'La langue des talks et les modalités de sous-titrage seront confirmées prochainement.', display_order: 3, is_published: true, category: null },
   { question: 'Combien de temps dure l’événement ?', answer: 'La soirée se tient de 19 h à 22 h, avec un entracte et un temps d’échange à la fin.', display_order: 4, is_published: true, category: null },
-  { question: 'Puis-je proposer un intervenant ?', answer: 'La programmation 2027 est en cours de finalisation. Écrivez-nous à contact@tedximtparis.com pour une prochaine édition.', display_order: 5, is_published: true, category: null },
+  { question: 'Puis-je proposer un intervenant ?', answer: 'La programmation 2027 est en cours de finalisation. Écrivez-nous à tedx.imt2026@gmail.com pour une prochaine édition.', display_order: 5, is_published: true, category: null },
   { question: 'Les talks seront-ils enregistrés ?', answer: 'Oui. Les talks sont filmés et proposés à la publication sur la chaîne YouTube officielle TEDx.', display_order: 6, is_published: true, category: null },
 ];
 

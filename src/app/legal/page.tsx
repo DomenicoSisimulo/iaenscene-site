@@ -53,10 +53,10 @@ export default function LegalNotices() {
                   </dt>
                   <dd className="text-base">
                     <a
-                      href="mailto:contact@tedximtparis.com"
+                      href="mailto:tedx.imt2026@gmail.com"
                       className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                     >
-                      contact@tedximtparis.com
+                      tedx.imt2026@gmail.com
                     </a>
                   </dd>
                 </div>
@@ -219,10 +219,10 @@ export default function LegalNotices() {
             <p className="text-white/35 text-sm">
               Last updated: December 2026 — For any question, contact us at{' '}
               <a
-                href="mailto:contact@tedximtparis.com"
+                href="mailto:tedx.imt2026@gmail.com"
                 className="text-[#e62b1e] hover:text-white transition-colors duration-200"
               >
-                contact@tedximtparis.com
+                tedx.imt2026@gmail.com
               </a>
             </p>
             <div className="mt-6 flex flex-wrap gap-4 justify-center text-sm text-white/45">

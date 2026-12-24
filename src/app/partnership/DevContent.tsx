@@ -498,11 +498,11 @@ export default function DevContent() {
               <div className="p-6" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
                 <span className="font-label text-[0.55rem] tracking-[0.2em] uppercase block mb-2" style={{ color: 'var(--grey-700)' }}>{t('Contact', 'Contact')}</span>
                 <p className="text-xs mb-3" style={{ color: 'var(--grey-600)' }}>{t('Équipe TEDxIMT Paris', 'TEDxIMT Paris team')}</p>
-                <a href="mailto:contact@tedximtparis.com" className="text-sm block mb-1 transition-opacity hover:opacity-70" style={{ color: 'var(--ted-red)' }}>contact@tedximtparis.com</a>
+                <a href="mailto:contact@union-eleves-imt.org" className="text-sm block mb-1 transition-opacity hover:opacity-70" style={{ color: 'var(--ted-red)' }}>contact@union-eleves-imt.org</a>
               </div>
 
               <a
-                href="mailto:contact@tedximtparis.com?subject=Partenariat TEDxIMT Paris 2027 — Journée IA %26 Innovation"
+                href="mailto:contact@union-eleves-imt.org?subject=Partenariat TEDxIMT Paris 2027 — Journée IA %26 Innovation"
                 className="inline-flex items-center justify-center gap-2 py-4 font-label text-sm tracking-wide uppercase transition-all"
                 style={{ background: 'var(--ted-red)', color: '#fff', letterSpacing: '0.08em' }}
               >

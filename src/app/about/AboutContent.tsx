@@ -2,12 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
-import PlanSalle from '@/components/PlanSalle';
+import Tableau from '@/components/Tableau';
 
 const PILIERS = [
-  { fil: 'inspirer', mot: 'Inspirer', texte: 'Une idée part de la scène et touche toute la salle.' },
-  { fil: 'connecter', mot: 'Connecter', texte: 'Elle passe d’une loge à l’autre, entre élèves, chercheurs et professionnels.' },
-  { fil: 'collaborer', mot: 'Collaborer', texte: 'Elle revient en projets communs, portés par des élèves d’écoles différentes.' },
+  { scene: 'inspirer', mot: 'Inspirer', texte: 'Une idée part de la scène et touche toute la salle.' },
+  { scene: 'connecter', mot: 'Connecter', texte: 'Elle passe de l’un à l’autre, entre élèves, chercheurs et professionnels.' },
+  { scene: 'collaborer', mot: 'Collaborer', texte: 'Elle devient un projet, construit par des élèves d’écoles différentes.' },
 ] as const;
 
 export default function AboutContent() {
@@ -42,13 +42,13 @@ export default function AboutContent() {
         <section className="theme">
           <h2>What Connects Us</h2>
           <p>
-            Notre thème explore les fils invisibles qui nous relient. Vue de dessus, la salle montre le chemin que nous
+            Notre thème explore les fils invisibles qui nous relient. Suivez le fil rouge : c&rsquo;est le chemin que nous
             voulons faire suivre aux idées.
           </p>
           <ol>
-            {PILIERS.map(({ fil, mot, texte }) => (
-              <li key={fil}>
-                <PlanSalle fil={fil} />
+            {PILIERS.map(({ scene, mot, texte }) => (
+              <li key={scene}>
+                <Tableau scene={scene} />
                 <h3>{mot}</h3>
                 <p>{texte}</p>
               </li>
