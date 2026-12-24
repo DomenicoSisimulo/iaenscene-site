@@ -1,9 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Le site tourne sur le serveur de Clovis (voir maj-auto.sh), pas sur GitHub Pages.
+# Lancement manuel seulement. Pour revenir à l'envoi automatique, remettre
+# « push: branches: [main] » sous « on: ».
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
