@@ -4,7 +4,7 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const FROM = process.env.EMAIL_FROM ?? 'Journée IA & Innovation <noreply@tedximtparis.com>';
-const ADMIN = process.env.EMAIL_ADMIN ?? 'tedx.imt2026@gmail.com';
+const ADMIN = process.env.EMAIL_ADMIN ?? 'contact@union-eleves-imt.org';
 
 export interface ContactData {
   nom: string;

@@ -5,15 +5,14 @@ type Props = {
   taille: [largeur: number, hauteur: number]; // dimensions réelles du fichier
   zone: [x: number, y: number, largeur: number, hauteur: number]; // en pixels du fichier
   alt?: string; // absent = image décorative
-  calage?: 'milieu' | 'haut';
 };
 
-export default function Cadrage({ src, taille, zone, alt, calage = 'milieu' }: Props) {
+export default function Cadrage({ src, taille, zone, alt }: Props) {
   return (
     <svg
       className="cadrage"
       viewBox={zone.join(' ')}
-      preserveAspectRatio={calage === 'haut' ? 'xMidYMin slice' : 'xMidYMid slice'}
+      preserveAspectRatio="xMidYMid slice"
       focusable="false"
       {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}
     >

@@ -12,3 +12,8 @@ node_modules/
 public/*.jpg
 public/*.png
 public/*.webp
+
+# Mise en ligne automatique (maj-auto.sh)
+.maj-auto.*
+maj-auto.log
+.next.avant/
