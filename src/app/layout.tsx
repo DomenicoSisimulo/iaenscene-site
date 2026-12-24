@@ -20,6 +20,17 @@ const texte = localFont({
   weight: "100 900",
 });
 
+// Les lettres accentuées hors du français (le Ş de Şerîfî, par exemple), dans la même police. Téléchargées seulement si la page en contient.
+const texteExt = localFont({
+  src: "./polices/libre-franklin-ext.woff2",
+  variable: "--font-texte-ext",
+  display: "swap",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF" }],
+});
+
 const TITRE = "TEDxIMT Paris 2027 | What Connects Us";
 
 export const metadata: Metadata = {
@@ -103,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${titres.variable} ${texte.variable}`}>
+    <html lang="fr" className={`${titres.variable} ${texte.variable} ${texteExt.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
         <link rel="apple-touch-icon" href="/favicon.png" />

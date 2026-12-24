@@ -1,0 +1,133 @@
+{
+ "/theatre/scene-face.jpg": [
+  640,
+  1080,
+  1600,
+  2496
+ ],
+ "/theatre/scene-cote.jpg": [
+  640,
+  1080,
+  1600,
+  2496
+ ],
+ "/theatre/scene-rond.jpg": [
+  640,
+  1080,
+  1160
+ ],
+ "/theatre/balcon-arche.jpg": [
+  640,
+  934
+ ],
+ "/theatre/fauteuils.jpg": [
+  640,
+  1080,
+  1600,
+  2460
+ ],
+ "/theatre/salle-nuit.jpg": [
+  640,
+  1080,
+  1600,
+  2560
+ ],
+ "/theatre/salle-nuit-mobile.jpg": [
+  640,
+  1040
+ ],
+ "/theatre/cordon.webp": [
+  640,
+  1080,
+  1600,
+  2560
+ ],
+ "/theatre/cordon-mobile.webp": [
+  640,
+  1040
+ ],
+ "/theatre/masque.webp": [
+  384,
+  640,
+  900
+ ],
+ "/equipe/antoine-boissel.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/charles-husson.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/clarissa.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/clovis.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/daner.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/eunice-mboutchouang.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/ichrak-abbadi.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/konogan-godefroy.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/nicolas-de-oliveira-neige.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/oscar-hu.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/raphael-le-corvic.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/theo-menoux.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/theo-pereira.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/thi-binh-minh-le.png": [
+  256,
+  384,
+  640
+ ],
+ "/equipe/tiago.png": [
+  256,
+  384,
+  640
+ ],
+ "/logo-tedximtparis.png": [
+  256,
+  604
+ ]
+}

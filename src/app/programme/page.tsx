@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import DateFr from '@/components/DateFr';
 import Footer from '@/components/Footer';
@@ -44,36 +45,54 @@ export default async function ProgrammePage() {
     <>
       <Navigation />
       <main className="fond-velours">
-        <article className="affiche">
-          <p className="affiche-lieu">{lieu}</p>
-          <h1>Programme</h1>
-          <hr />
-          <p className="affiche-nom">{EVENEMENT.nom}</p>
-          <p className="affiche-theme">What Connects Us</p>
-          <p className="affiche-date">
-            {EVENEMENT.jour} <DateFr>{date}</DateFr>
-          </p>
-          <p className="affiche-heure">{EVENEMENT.horaires}</p>
-          <hr />
-          {sessions.length > 0 ? (
-            <ol className="affiche-deroule">
-              {sessions.map((s) => (
-                <li key={s.id}>
-                  <span>{s.time}</span>
-                  <div>
-                    <strong>{s.title}</strong>
-                    {s.description && <p>{s.description}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="affiche-texte">
-              Huit talks, dont un en duo, un entracte et un temps d&rsquo;échange à la fin. Les noms des conférenciers et les
-              titres des talks seront annoncés en janvier 2027.
+        <article className="affiche livret">
+          <div className="feuillet">
+            <p className="affiche-lieu">{lieu}</p>
+            <h1>Programme</h1>
+            <hr />
+            <p className="affiche-nom">{EVENEMENT.nom}</p>
+            <p className="affiche-theme">What Connects Us</p>
+            <p className="affiche-date">
+              {EVENEMENT.jour} <DateFr>{date}</DateFr>
             </p>
-          )}
-          <Link href="/register" className="bouton">Réserver ma place</Link>
+            <p className="affiche-heure">{EVENEMENT.horaires}</p>
+            <hr />
+            <Link href="/register" className="bouton">Réserver ma place</Link>
+          </div>
+          <div className="feuillet">
+            {sessions.length > 0 ? (
+              <ol className="affiche-deroule">
+                {sessions.map((s) => (
+                  <li key={s.id}>
+                    <span>{s.time}</span>
+                    <div>
+                      <strong>{s.title}</strong>
+                      {s.description && <p>{s.description}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <>
+                <Image
+                  src="/theatre/masque.webp"
+                  alt="Un masque de théâtre au visage calme, son ruban rouge dénoué."
+                  width={900}
+                  height={839}
+                  sizes="17rem"
+                  className="affiche-masque"
+                  priority
+                />
+                <h2>Huit talks</h2>
+                <p>dont un en duo</p>
+                <p className="affiche-question">Qui montera sur scène, et dans quel ordre&nbsp;?</p>
+                <p className="affiche-reponse">Les masques tombent en janvier&nbsp;2027</p>
+                <Link href="/contact#annonces" className="lien">Être prévenu de l&rsquo;annonce</Link>
+                <hr />
+                <p>Avec un entracte, et un temps d&rsquo;échange pour finir la soirée.</p>
+              </>
+            )}
+          </div>
         </article>
       </main>
       <Footer />

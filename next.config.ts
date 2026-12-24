@@ -41,22 +41,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Les photos sont préparées d'avance (npm run images) : pas d'optimiseur au vol sur le serveur.
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 88],
-    minimumCacheTTL: 86400,
-    remotePatterns: [
-      { protocol: "https", hostname: "landing-pages.ted.com" },
-      { protocol: "https", hostname: "eulist.university" },
-      { protocol: "https", hostname: "www.imt-atlantique.fr" },
-      { protocol: "https", hostname: "www.fondation-mines-telecom.org" },
-      { protocol: "https", hostname: "i.imgur.com" },
-      { protocol: "https", hostname: "imgur.com" },
-      { protocol: "https", hostname: "upload.wikimedia.org" },
-      { protocol: "https", hostname: "www.union-eleves-imt.org" },
-      { protocol: "https", hostname: "ui-avatars.com" },
-      { protocol: "https", hostname: "encrypted-tbn0.gstatic.com" },
-    ],
+    loader: "custom",
+    loaderFile: "./src/lib/chargeur-images.ts",
+    deviceSizes: [640, 1080, 1600, 2560],
+    imageSizes: [256, 384],
   },
 };
 

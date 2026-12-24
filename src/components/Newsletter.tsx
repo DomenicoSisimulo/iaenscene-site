@@ -19,7 +19,7 @@ export default function Newsletter() {
   };
 
   return (
-    <div className="newsletter">
+    <div className="newsletter" id="annonces">
       <h2>Recevoir les annonces</h2>
       <p>Les conférenciers et le programme, par e-mail.</p>
       {etat === 'fait' ? (

@@ -8,7 +8,7 @@ import { TEDX } from '@/lib/evenement';
 const PILIERS = [
   { scene: 'inspirer', mot: 'Inspirer', texte: 'Une idée part de la scène et touche toute la salle.' },
   { scene: 'connecter', mot: 'Connecter', texte: 'Elle passe de l’un à l’autre, entre élèves, chercheurs et professionnels.' },
-  { scene: 'collaborer', mot: 'Collaborer', texte: 'Elle devient un projet, construit par des élèves d’écoles différentes.' },
+  { scene: 'collaborer', mot: 'Coopérer', texte: 'Elle devient un projet, construit par des élèves d’écoles différentes.' },
 ] as const;
 
 export default function AboutContent() {
