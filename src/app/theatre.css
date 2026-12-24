@@ -234,29 +234,36 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .lever h1 { font-size: clamp(4.25rem, min(15vw, 19.5vh), 13rem); line-height: 0.86; letter-spacing: -0.025em; }
 .lever-titre p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.45; }
 
-.fils { max-width: 72rem; margin: 0 auto; padding: clamp(5rem, 10vw, 9rem) 1.25rem 0; text-align: center; }
-.fils-question { display: block; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.15; }
-.fils-cadre { position: relative; display: block; height: clamp(23rem, 42vw, 36rem); margin-top: 0.75rem; }
-.fils-cadre svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.fils-cadre path { fill: none; stroke: url(#fil); stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
-.fils-mot {
-  position: absolute;
-  translate: -50% -50%;
-  padding: 0.05em 0.3em 0.15em;
-  background: var(--noir);
-  box-shadow: 0 0 0.7em 0.35em var(--noir);
-  font-size: clamp(1.375rem, 4vw, 3.5rem);
-  line-height: 1.05;
-  white-space: nowrap;
-}
-.fils-rond { width: clamp(6rem, 11vw, 10rem); aspect-ratio: 5; margin: -0.6rem auto 0; border-radius: 50%; background: var(--rouge); box-shadow: 0 0 4.5rem 0.5rem rgb(235 0 40 / 0.4); }
-.fils p { max-width: 34rem; margin: 2.75rem auto 0; color: var(--cendre); text-wrap: balance; }
+.fils { padding: clamp(5rem, 10vw, 9rem) 0 0; text-align: center; }
+.fils-question { position: relative; z-index: 1; display: block; padding: 0 1.25rem; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.15; }
+/* La photo est noire sur ses bords : elle se fond dans la page, sans cadre. */
+.fils-salle { position: relative; display: block; max-width: 112rem; margin: -0.5rem auto 0; }
+.fils-cadre { position: relative; display: block; }
+.fils-cadre img { display: block; width: 100%; height: auto; }
+.fils-cadre .fils-cordon { position: absolute; inset: 0; height: 100%; }
+.fils-haut { display: none; }
+.fils-mot { position: absolute; font-size: clamp(1.375rem, 2.9vw, 2.75rem); line-height: 1.05; white-space: nowrap; text-shadow: 0 0 0.6em var(--noir), 0 0 0.25em var(--noir); }
+.fils-mot:nth-of-type(3) { left: 48.6%; top: 11%; translate: -50% 0; }
+.fils-mot:nth-of-type(4) { left: 31%; top: 80%; }
+.fils-mot:nth-of-type(5) { left: 78%; top: 87%; translate: -50% 0; }
+.fils p { max-width: 34rem; margin: 1.75rem auto 0; padding: 0 1.25rem; color: var(--cendre); text-wrap: balance; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .fils-cadre svg { animation: fils linear both; animation-timeline: view(); animation-range: entry 15% cover 40%; }
+    .fils-cordon { animation: cordon linear both; animation-timeline: view(); animation-range: entry 45% cover 52%; }
+    .fils-haut .fils-cordon { animation-name: cordon-haut; }
   }
 }
-@keyframes fils { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -1% 0); } }
+@keyframes cordon { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cordon-haut { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Ce que TED demande sur la page d'accueil : la définition de TEDx et le lien vers le programme. Repliée, elle tient sur une ligne. */
+.quest-ce { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.75rem 2.5rem; max-width: 60rem; margin: 0 auto; padding: clamp(5rem, 9vw, 8rem) var(--marge) 0; font-size: 1rem; }
+.quest-ce details { max-width: 38rem; }
+.quest-ce summary { list-style: none; cursor: pointer; color: var(--ivoire); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.quest-ce summary::-webkit-details-marker { display: none; }
+.quest-ce summary h2 { display: inline; font: inherit; letter-spacing: 0; }
+.quest-ce details[open] { flex-basis: 100%; text-align: center; }
+.quest-ce p { margin-top: 1rem; color: var(--cendre); text-wrap: pretty; }
 
 /* ── Sections ── */
 .bloc { max-width: 76rem; margin: 0 auto; padding: clamp(5rem, 10vw, 9rem) var(--marge) 0; text-align: center; }
@@ -525,7 +532,8 @@ body:has(.fond-velours-plein) .pan { display: none; }
 .pied a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .pied-contact, .pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
 .pied .pied-liens a { color: var(--cendre); }
-.pied-licence { max-width: 44rem; font-size: 0.8125rem; line-height: 1.5; }
+.pied-licence { font-size: 0.8125rem; line-height: 1.5; }
+.pied .pied-liens { font-size: 0.8125rem; }
 
 /* ── Écrans étroits ── */
 @media (max-width: 62rem) {
@@ -556,7 +564,13 @@ body:has(.fond-velours-plein) .pan { display: none; }
   .equipe h3 { font-size: 0.9375rem; }
   .ouverture, .vis-a-vis, .vis-a-vis-remonte, .partage, .deux { grid-template-columns: 1fr; }
   .ouverture .arche { max-width: 24rem; margin: 1rem auto 0; }
-  .fils-question { max-width: 13em; margin-inline: auto; }
+  .fils-question { max-width: 14em; margin-inline: auto; }
+  .fils-large { display: none; }
+  .fils-haut { display: block; }
+  .fils-salle { margin-top: 0; }
+  .fils-mot:nth-of-type(3) { left: auto; right: 34%; top: 10%; translate: none; }
+  .fils-mot:nth-of-type(4) { left: 43%; top: 36%; }
+  .fils-mot:nth-of-type(5) { left: auto; right: 3%; top: 57%; translate: none; }
   .moulure { margin-inline: calc(var(--marge) * -0.35); }
   .partage .arche { width: 100%; margin-top: 2.5rem; aspect-ratio: 5 / 3.4; --arc: 50% 50% 0 0 / 42% 42% 0 0; }
   .formulaire { grid-template-columns: 1fr; }

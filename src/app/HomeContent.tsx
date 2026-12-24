@@ -5,8 +5,7 @@ import Fils from '@/components/Fils';
 import LeverDeRideau from '@/components/LeverDeRideau';
 import Loges from '@/components/Loges';
 import Navigation from '@/components/Navigation';
-import Newsletter from '@/components/Newsletter';
-import { EVENEMENT } from '@/lib/evenement';
+import { EVENEMENT, TEDX } from '@/lib/evenement';
 import type { Speaker } from '@/types/database';
 
 type Props = {
@@ -57,21 +56,14 @@ export default function HomeContent({ settings, speakers }: Props) {
           </div>
         </section>
 
-        <section className="deux">
-          <div>
-            <h2>Qu&rsquo;est-ce que TEDx&nbsp;?</h2>
-            <p>
-              Dans l&rsquo;esprit des idées qui méritent d&rsquo;être partagées, TEDxIMT Paris est un événement TEDx organisé
-              de manière indépendante. Lors de cet événement, des intervenants partageront des idées qui vous inspireront,
-              vous feront réfléchir et vous connecteront à une communauté d&rsquo;esprits curieux.
-            </p>
-            <p>
-              <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" className="lien">
-                Le programme TEDx sur ted.com
-              </a>
-            </p>
-          </div>
-          <Newsletter />
+        <section className="quest-ce">
+          <details>
+            <summary><h2>Qu&rsquo;est-ce que TEDx&nbsp;?</h2></summary>
+            <p>{TEDX}</p>
+          </details>
+          <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" className="lien">
+            Le programme TEDx sur ted.com
+          </a>
         </section>
       </main>
     </>
