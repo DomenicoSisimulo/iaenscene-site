@@ -23,7 +23,7 @@ export default function LeverDeRideau({ date, lieu }: { date: string; lieu: stri
       const course = el.offsetHeight - window.innerHeight;
       const o = course > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / course)) : 0;
       el.style.setProperty('--o', o.toFixed(4));
-      el.dataset.ouvert = o > 0.4 ? 'oui' : 'non';
+      el.dataset.ouvert = o === 1 ? 'fini' : o > 0.4 ? 'oui' : 'non';
     };
     const demander = () => { if (!image) image = requestAnimationFrame(mesurer); };
     mesurer();

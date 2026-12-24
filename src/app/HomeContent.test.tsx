@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import HomeContent from './HomeContent';
 
-vi.mock('@/app/actions/newsletter', () => ({ subscribeNewsletter: vi.fn() }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 
 describe('Accueil', () => {
@@ -17,6 +16,12 @@ describe('Accueil', () => {
     const { container } = render(<HomeContent settings={{}} speakers={[]} />);
     expect(container.querySelectorAll('.elevation clipPath[id^="loge"]')).toHaveLength(8);
     expect(screen.queryByRole('link', { name: 'Tous les conférenciers' })).toBeNull();
+  });
+
+  it('garde la définition de TEDx et le lien vers le programme, demandés par TED', () => {
+    const { container } = render(<HomeContent settings={{}} speakers={[]} />);
+    expect(container.querySelector('details')).toHaveTextContent(/événement TEDx organisé de manière indépendante/);
+    expect(screen.getByRole('link', { name: 'Le programme TEDx sur ted.com' })).toHaveAttribute('href', 'https://www.ted.com/tedx');
   });
 
   it('mène à la réservation', () => {

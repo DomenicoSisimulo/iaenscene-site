@@ -3,7 +3,8 @@
 Dans `public/theatre` :
 
 - `scene-face.jpg`, `scene-rond.jpg`, `scene-cote.jpg` et `balcon-arche.jpg` : visuels de la scène fournis par Théo, générés par IA à partir du Théâtre de Paris (lettres TEDxIMT Paris et rond rouge ajoutés). Ce ne sont pas des photos de l'événement.
-- `rideau.webp`, `velours.jpg`, `fauteuils.jpg` : recadrages d'une même photo de la grande salle, prise sur le site du Théâtre de Paris. `rideau.webp` est le rideau redressé de face, avec un motif qui se répète.
+- `rideau.webp`, `velours.jpg`, `fauteuils.jpg`, `salle-nuit.jpg`, `salle-nuit-mobile.jpg` : recadrages d'une même photo de la grande salle, prise sur le site du Théâtre de Paris. `rideau.webp` est le rideau redressé de face, avec un motif qui se répète.
+  `salle-nuit*.jpg` : la salle assombrie, avec trois fauteuils éclairés. `cordon*.webp` : le cordon qui les relie, dessiné pour le site.
   - Source : https://www.theatredeparis.com/app/uploads/sites/5/2025/06/F6A9145-Modifier-copie2.jpg
   - Autorisation d'usage à obtenir auprès du théâtre : evenements@theatredeparis.com
 

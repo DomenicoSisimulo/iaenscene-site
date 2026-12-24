@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
 import Tableau from '@/components/Tableau';
+import { TEDX } from '@/lib/evenement';
 
 const PILIERS = [
   { scene: 'inspirer', mot: 'Inspirer', texte: 'Une idée part de la scène et touche toute la salle.' },
@@ -77,6 +78,26 @@ export default function AboutContent() {
               <Link href="/register" className="bouton">Réserver ma place</Link>
               <Link href="/contact" className="lien">Nous écrire</Link>
             </div>
+          </div>
+        </section>
+
+        <section className="deux">
+          <div>
+            <h2>Qu&rsquo;est-ce que TEDx&nbsp;?</h2>
+            <p>{TEDX}</p>
+            <p>
+              <a href="https://www.ted.com/tedx" target="_blank" rel="noopener noreferrer" className="lien">
+                Le programme TEDx sur ted.com
+              </a>
+            </p>
+          </div>
+          <div>
+            <h2>Et TED&nbsp;?</h2>
+            <p>
+              Une organisation à but non lucratif qui fait circuler les idées, le plus souvent en talks de moins de
+              18&nbsp;minutes. TEDx est son programme d&rsquo;événements locaux&nbsp;: chaque équipe organise le sien, sous
+              licence de TED.
+            </p>
           </div>
         </section>
       </main>

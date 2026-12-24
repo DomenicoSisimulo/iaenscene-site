@@ -5,14 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { EVENEMENT } from '@/lib/evenement';
 
+// Le menu est déjà en haut de chaque page : le pied ne garde que les pages légales.
 const liens = [
-  { nom: 'Accueil', href: '/' },
-  { nom: 'À propos', href: '/about' },
-  { nom: 'Conférenciers', href: '/speakers' },
-  { nom: 'Programme', href: '/programme' },
-  { nom: 'Équipe', href: '/team' },
-  { nom: 'FAQ', href: '/faq' },
-  { nom: 'Contact', href: '/contact' },
   { nom: 'Mentions légales', href: '/legal' },
   { nom: 'Confidentialité', href: '/privacy' },
 ];
@@ -60,14 +54,13 @@ export default function Footer() {
           <a key={r.cle} href={reglages[r.cle]} target="_blank" rel="noopener noreferrer">{r.nom}</a>
         ))}
       </p>
-      <nav className="pied-liens" aria-label="Liens du pied de page">
+      {/* Phrase exigée par TED, à garder telle quelle en bas du site. */}
+      <p className="pied-licence">This independent TEDx event is operated under license from TED.</p>
+      <nav className="pied-liens" aria-label="Pages légales">
         {liens.map(({ nom, href }) => (
           <Link key={href} href={href}>{nom}</Link>
         ))}
       </nav>
-      <p className="pied-licence">
-        This independent TEDx event is operated under license from TED. Cet événement TEDx indépendant est organisé sous licence de TED.
-      </p>
     </footer>
   );
 }

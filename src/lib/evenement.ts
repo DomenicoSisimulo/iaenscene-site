@@ -10,3 +10,7 @@ export const EVENEMENT = {
   talks: 8, // dont un en duo
   email: 'tedx.imt2026@gmail.com',
 } as const;
+
+/** « What is TEDx? » : TED demande ce texte sur la page d'accueil. Il est repris sur la page À propos. */
+export const TEDX =
+  'Dans l’esprit des idées qui méritent d’être partagées, TEDxIMT Paris est un événement TEDx organisé de manière indépendante. Lors de cet événement, des intervenants partageront des idées qui vous inspireront, vous feront réfléchir et vous connecteront à une communauté d’esprits curieux.';
