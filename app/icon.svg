@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Fond sombre -->
-  <rect width="32" height="32" fill="#141110"/>
-  <!-- Rideau gauche -->
-  <path d="M0 0 L14 0 Q10 9 12 32 L0 32 Z" fill="#8E1B1B"/>
-  <!-- Rideau droit -->
-  <path d="M32 0 L18 0 Q22 9 20 32 L32 32 Z" fill="#8E1B1B"/>
-  <!-- Liseré doré en haut (valance) -->
-  <rect x="0" y="0" width="32" height="3.5" fill="#B8924A"/>
-  <!-- Reflet subtil sur rideau gauche -->
-  <path d="M2 4 L8 4 Q6 11 7 22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#0F1A30"/><clipPath id="a"><path d="M8 86V46A40 40 0 0 1 88 46V86Z"/></clipPath><g clip-path="url(#a)"><path d="M0 0H48C46 22 32 38 17 44C15 58 13 70 14 86H0Z" fill="#A3141F"/><path d="M96 0H48C50 22 64 38 79 44C81 58 83 70 82 86H96Z" fill="#A3141F"/></g><path d="M8 86V46A40 40 0 0 1 88 46V86" fill="none" stroke="#D9A441" stroke-width="4.5"/><rect y="84" width="96" height="12" fill="#D9A441"/><g fill="#F7F1E6"><path transform="translate(15.83 84.00) scale(0.02533 -0.02533)" d="M43.5443115234375 0V72.26800537109375H265.27630615234375V1427.7319946289062H43.5443115234375V1500H870.68701171875V1427.7319946289062H630.68701171875V72.26800537109375H870.68701171875V0Z"/><path transform="translate(38.48 84.00) scale(0.02533 -0.02533)" d="M394.38848876953125 442.02008056640625V514.2880859375H1052.9244995117188V442.02008056640625ZM930.7874145507812 1528.2680053710938 1435.7874145507812 72.26800537109375H1601.8594360351562V0H850.5726928710938V72.26800537109375H1012.2929077148438L670.5526123046875 1124.240966796875L302.00830078125 72.26800537109375H486.4722900390625V0H43.5443115234375V72.26800537109375H219.22365422228606L735.00830078125 1528.2680053710938Z"/></g></svg>
