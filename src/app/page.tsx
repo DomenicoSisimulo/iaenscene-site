@@ -1,6 +1,6 @@
 import { query } from '@/lib/db';
 import Footer from '@/components/Footer';
-import HomeClient from './HomeClient';
+import HomeContent from './HomeContent';
 import type { Speaker } from '@/types/database';
 
 export const revalidate = 60;
@@ -24,7 +24,7 @@ export default async function HomePage() {
   const { settings, speakers } = await getPageData();
   return (
     <>
-      <HomeClient settings={settings} speakers={speakers} />
+      <HomeContent settings={settings} speakers={speakers} />
       <Footer />
     </>
   );

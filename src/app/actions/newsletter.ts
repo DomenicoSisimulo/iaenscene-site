@@ -13,7 +13,7 @@ export async function subscribeNewsletter(email: string): Promise<Result> {
     const ip = await getClientIp();
 
     if (!rateLimit(`newsletter:${ip}`, 3, 300_000).success) {
-      return { success: false, error: 'Too many attempts. Please try again later.' };
+      return { success: false, error: 'Trop d’essais à la suite. Réessayez plus tard.' };
     }
 
     const parsed = newsletterSchema.safeParse({ email });
@@ -30,7 +30,7 @@ export async function subscribeNewsletter(email: string): Promise<Result> {
     // Unique constraint means duplicate email → treat as success (silent dedup)
     if (error && error.code !== '23505') {
       console.error('newsletter insert error:', error.message);
-      return { success: false, error: 'Could not subscribe. Please try again.' };
+      return { success: false, error: 'L’inscription n’est pas passée. Réessayez.' };
     }
 
     // Notification admin
@@ -44,6 +44,6 @@ export async function subscribeNewsletter(email: string): Promise<Result> {
     return { success: true };
   } catch (err) {
     console.error('subscribeNewsletter error:', err);
-    return { success: false, error: 'An unexpected error occurred.' };
+    return { success: false, error: 'Un problème est survenu. Réessayez dans un instant.' };
   }
 }

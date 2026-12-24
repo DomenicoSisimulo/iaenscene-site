@@ -1,21 +1,24 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import Navigation from './Navigation';
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/programme' }));
+
 describe('Navigation', () => {
-  it('renders nav with home link', () => {
+  it('mène à toutes les pages et signale la page ouverte', () => {
     render(<Navigation />);
-    const homeLink = screen.getByRole('link', { name: /TEDx/ });
-    expect(homeLink).toHaveAttribute('href', '/');
+    const menu = screen.getByRole('navigation', { name: 'Menu principal' });
+    const liens = [...menu.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(liens).toEqual(['/', '/about', '/speakers', '/programme', '/team', '/faq', '/contact']);
+    expect(menu.querySelector('[aria-current="page"]')).toHaveTextContent('Programme');
   });
 
-  it('renders main nav links', () => {
+  it('ouvre et ferme le menu du téléphone', () => {
     render(<Navigation />);
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Team' })).toHaveAttribute('href', '/team');
-    expect(screen.getByRole('link', { name: 'Speakers' })).toHaveAttribute('href', '/speakers');
-    expect(screen.getByRole('link', { name: 'Info' })).toHaveAttribute('href', '/practical-info');
-    expect(screen.getByRole('link', { name: 'EULiST mobility' })).toHaveAttribute('href', '/eulist-mobility');
-    expect(screen.getByRole('link', { name: 'Partners' })).toHaveAttribute('href', '/partners');
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
+    const bouton = screen.getByRole('button', { name: 'Menu' });
+    fireEvent.click(bouton);
+    expect(bouton).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(bouton).toHaveAttribute('aria-expanded', 'false');
   });
 });

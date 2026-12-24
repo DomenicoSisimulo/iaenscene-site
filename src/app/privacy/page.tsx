@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowLeft, Lock, Database, UserCheck, Cookie, Mail } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { ScrollReveal } from '@/components/MotionElements';
@@ -9,14 +8,8 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen relative overflow-hidden font-inter">
       <Navigation />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6">
-      </div>
-
-      <main className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 pb-20">
+      <main className="page texte-legal">
         <div className="text-center mb-16">
-          <ScrollReveal>
-            <p className="page-eyebrow mb-4">RGPD / GDPR</p>
-          </ScrollReveal>
           <ScrollReveal delay={0.1}>
             <h1 className="font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-6 tracking-tight">
               Privacy Policy
@@ -35,7 +28,6 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <UserCheck className="w-7 h-7 text-[#e62b1e] shrink-0" />
                 Data Controller
               </h2>
               <div className="space-y-3 text-white/80 leading-relaxed">
@@ -47,10 +39,10 @@ export default function PrivacyPolicy() {
                 <p>
                   For any privacy-related request, you can reach us at:{' '}
                   <a
-                    href="mailto:tedximtparis@gmail.com"
+                    href="mailto:tedx.imt2026@gmail.com"
                     className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                   >
-                    tedximtparis@gmail.com
+                    tedx.imt2026@gmail.com
                   </a>
                 </p>
               </div>
@@ -63,7 +55,6 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <Database className="w-7 h-7 text-[#e62b1e] shrink-0" />
                 Data We Collect
               </h2>
               <div className="space-y-6 text-white/80">
@@ -122,7 +113,6 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <Lock className="w-7 h-7 text-[#e62b1e] shrink-0" />
                 Purpose &amp; Legal Basis
               </h2>
               <div className="space-y-5 text-white/80 leading-relaxed">
@@ -242,7 +232,6 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <Cookie className="w-7 h-7 text-[#e62b1e] shrink-0" />
                 Cookies
               </h2>
               <div className="space-y-4 text-white/80 leading-relaxed">
@@ -288,7 +277,6 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <div className="nuclear-card rounded-3xl p-8 md:p-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                <Mail className="w-7 h-7 text-[#e62b1e] shrink-0" />
                 Your Rights (GDPR / RGPD)
               </h2>
               <div className="space-y-4 text-white/80 leading-relaxed">
@@ -340,10 +328,10 @@ export default function PrivacyPolicy() {
                   <p className="text-white/75">
                     Send your request to{' '}
                     <a
-                      href="mailto:tedximtparis@gmail.com"
+                      href="mailto:tedx.imt2026@gmail.com"
                       className="text-[#e62b1e] hover:text-white transition-colors duration-200 underline underline-offset-4"
                     >
-                      tedximtparis@gmail.com
+                      tedx.imt2026@gmail.com
                     </a>
                     . We will respond within 30 days. You may also lodge a complaint with the French
                     data protection authority:{' '}

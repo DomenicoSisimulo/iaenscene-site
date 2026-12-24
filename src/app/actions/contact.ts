@@ -20,7 +20,7 @@ export async function submitContact(data: {
     const ip = await getClientIp();
 
     if (!rateLimit(`contact:${ip}`, 3, 60_000).success) {
-      return { success: false, error: 'Too many submissions — please wait a minute and try again.' };
+      return { success: false, error: 'Trop d’envois à la suite. Patientez une minute avant de réessayer.' };
     }
 
     const parsed = contactSchema.safeParse(data);
@@ -36,7 +36,7 @@ export async function submitContact(data: {
 
     if (error) {
       console.error('contact insert error:', error.message);
-      return { success: false, error: 'Could not save your message. Please try again.' };
+      return { success: false, error: 'Votre message n’a pas pu être enregistré. Réessayez.' };
     }
 
     await Promise.allSettled([
@@ -58,6 +58,6 @@ export async function submitContact(data: {
     return { success: true };
   } catch (err) {
     console.error('submitContact error:', err);
-    return { success: false, error: 'An unexpected error occurred.' };
+    return { success: false, error: 'Un problème est survenu. Réessayez dans un instant.' };
   }
 }

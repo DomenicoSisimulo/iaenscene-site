@@ -132,6 +132,18 @@ netlify deploy --prod
 2. Run `npm run build`
 3. Deploy the `out` directory
 
+## Mise en ligne automatique
+
+`maj-auto.sh` met le site en ligne tout seul quand sa branche change sur GitHub (vérification toutes les 5 minutes). Si la construction échoue, le site garde la version d'avant.
+
+À lancer une seule fois, sur le serveur, dans le dossier du site :
+
+```bash
+git pull && bash maj-auto.sh installer
+```
+
+Une fois installé, tout ce qui arrive sur la branche passe en ligne sans autre validation : seules les personnes qui ont le droit d'écrire sur le dépôt peuvent donc modifier le site. Pour arrêter : `bash maj-auto.sh retirer`.
+
 ## 🔒 Environment Variables
 
 Create a `.env.local` file for sensitive data:
