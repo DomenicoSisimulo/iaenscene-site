@@ -23,24 +23,25 @@ const HACKATHON: Lettre[] = [
 ];
 
 // Table ronde. À chaque intervenant confirmé : ajouter une ligne ici (photo carrée, au moins 480 px de côté).
+// Le nom est toujours affiché avec la fonction, et renvoie vers le profil LinkedIn.
 const INTERVENANTS = [
-  { nom: 'Didier Gaultier', fonction: 'Head of Innovation & AI, Orange', photo: '/didier-gaultier.jpg' },
+  { nom: 'Didier Gaultier', fonction: 'Head of Innovation & AI, Orange', photo: '/didier-gaultier.jpg', linkedin: 'https://www.linkedin.com/in/didiergaultier' },
 ];
 // Fauteuil éteint, à côté des intervenants. Mettre '' quand tout le monde est annoncé.
-const A_ANNONCER = 'D’autres intervenants annoncés en janvier';
+const A_ANNONCER = 'Dirigeants et responsables IA, annoncés en janvier';
 
-// Programme : trois actes. L'Acte III, vendu aux entreprises (siège au jury), a la scène éclairée et un bouton.
-const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; jury?: boolean; image: { src: string; taille: Taille; zone: Zone } }[] = [
+// Le programme : trois actes, et les Coulisses toute la journée. « place » dit au décideur ce qu'il y fait ; « lien » mène au détail plus bas.
+const PROGRAMME: { heure: string; nom: string; titre: string; detail: string; place: string; lien: string; image: { src: string; taille: Taille; zone: Zone } }[] = [
   {
-    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Un prototype en six heures. Les Coulisses B2B en parallèle.',
+    heure: '9h00 à 15h00', nom: 'Acte I', titre: 'Le hackathon', detail: 'Des étudiants construisent un prototype d’IA en six heures.', place: 'Coach d’une équipe', lien: 'acte-1',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [60, 1690, 760, 720] },
   },
   {
-    heure: '15h00 à 17h00', nom: 'Acte II', titre: 'La table ronde', detail: 'Deux heures de débat sur la grande scène.',
+    heure: '15h00 à 17h00', nom: 'Acte II', titre: 'La table ronde', detail: 'Deux heures de débat sur l’IA en entreprise.', place: 'Sur scène ou dans la salle', lien: 'acte-2',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [560, 1690, 700, 720] },
   },
   {
-    heure: '17h00 à 18h30', nom: 'Acte III', titre: 'La finale du hackathon', detail: 'Les finalistes sur la grande scène, vos experts au jury, puis la remise des prix.', jury: true,
+    heure: '17h00 à 18h30', nom: 'Acte III', titre: 'La finale du hackathon', detail: 'Les meilleures équipes présentent leur prototype à toute la salle.', place: 'Membre du jury', lien: 'acte-3',
     image: { src: '/salle-variante.jpg', taille: [1280, 720], zone: [385, 205, 510, 500] },
   },
 ];
@@ -53,26 +54,37 @@ const PACKS: {
   {
     nom: 'Le fauteuil',
     offre: 'Venir à titre individuel',
-    points: ['Journée complète', 'Table ronde sur grande scène', 'Rencontres B2B', 'Temps d’échange en fin de journée'],
+    points: ['Vos rendez-vous dans les Coulisses', 'Votre place à la table ronde', 'Votre place à la finale', 'Un temps d’échange en fin de journée'],
     pied: 'Facture à votre nom',
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [3900, 2987, 1280, 853], alt: 'Les fauteuils rouges de la Grande Salle' },
   },
   {
     nom: 'Le foyer',
     offre: 'Venir avec son équipe',
-    points: ['Rotation libre selon vos agendas', 'Table ronde et Coulisses B2B', 'Rendez-vous ciblés avec les élèves', 'Tarif dégressif par personne'],
+    points: ['Vos collaborateurs se relaient selon leur agenda', 'Vos rendez-vous ciblés avec les étudiants', 'Vos places à la table ronde et à la finale', 'Un tarif dégressif par personne'],
     pied: 'Facture au nom de votre entreprise',
     image: { src: '/foyer.jpg', taille: [1024, 683], zone: [52, 0, 847, 683], alt: 'Le Grand Foyer, ses lustres et ses tables' },
   },
   {
     nom: 'La scène',
     offre: "Venir et s'impliquer",
-    points: ['Tout ce qui précède', 'Siège au jury du hackathon', 'Coaching des équipes', 'Prise de parole sur scène'],
+    points: ['Tout ce qui précède', 'Votre siège au jury du hackathon', 'Vos experts auprès des équipes', 'Votre prise de parole sur scène', 'Votre logo parmi les entreprises présentes'],
     pied: 'Places limitées, sur validation',
     vedette: true,
     image: { src: SALLE, taille: TAILLE_SALLE, zone: [536, 1152, 2041, 2136], alt: 'Le bord de scène, le rideau rouge et sa frange dorée' },
   },
 ];
+
+// Le même repère dans chaque acte : ce qui se passe, ce que le décideur y fait, ce qu'il en retire.
+function Reperes({ passe, role, gain }: { passe: string; role: string; gain: string }) {
+  return (
+    <dl className="reperes">
+      <div><dt>Ce qui se passe</dt><dd>{passe}</dd></div>
+      <div><dt>Votre rôle</dt><dd>{role}</dd></div>
+      <div><dt>Vous y gagnez</dt><dd>{gain}</dd></div>
+    </dl>
+  );
+}
 
 export default function Home() {
   const [form, setForm] = useState({ nom: '', entreprise: '', nombre: '', offre: '', message: '' });
@@ -112,7 +124,8 @@ export default function Home() {
           <div className="carton">
             <h1>Journée de&nbsp;l&rsquo;IA<br />et de l&rsquo;innovation</h1>
             <p>Lundi 1<sup>er</sup>&nbsp;mars&nbsp;2027, Théâtre&nbsp;de&nbsp;Paris</p>
-            <a href="#offres" className="btn btn-fill">Voir les offres</a>
+            <p className="carton-promesse">Rencontrez d&rsquo;autres décideurs, repérez de futurs ingénieurs, débattez de l&rsquo;IA sur&nbsp;scène.</p>
+            <a href="#programme" className="btn btn-fill">Voir plus</a>
           </div>
         </div>
       </section>
@@ -120,22 +133,83 @@ export default function Home() {
       {/* TICKER */}
       <SchoolTicker />
 
-      {/* LA JOURNÉE */}
-      <section className="jour">
+      {/* PROGRAMME : la journée d'un coup d'œil, avant le détail */}
+      <section id="programme" className="programme">
         <div className="wrap">
-          <h2 className="titre">La journée</h2>
-        </div>
-        <div className="jour-coulisses">
-          <div className="jour-photo">
-            <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
+          <h2 className="titre">Votre journée en trois actes</h2>
+          <ol className="frise">
+            {PROGRAMME.map(({ heure, nom, titre, detail, place, lien, image }) => (
+              <li key={nom} className={lien === 'acte-3' ? 'acte acte-jury' : 'acte'}>
+                <Cadrage {...image} />
+                <p className="acte-heure">{heure}</p>
+                <h3>{nom}</h3>
+                <p className="acte-titre">{titre}</p>
+                <p className="acte-detail">{detail}</p>
+                <p className="acte-place"><span>Votre place</span> {place}</p>
+                <a href={`#${lien}`} className="acte-lien" aria-label={`Voir plus : ${titre}`}>Voir plus</a>
+              </li>
+            ))}
+          </ol>
+          <div className="fil">
+            <div className="fil-photo">
+              <Cadrage src="/foyer.jpg" taille={[1024, 683]} zone={[52, 60, 847, 420]} />
+            </div>
+            <div className="fil-nom">
+              <p className="acte-heure">Toute la journée</p>
+              <h3>Les Coulisses</h3>
+            </div>
+            <p className="acte-detail">Des rencontres au Grand Foyer et à la Mezzanine, en parallèle des trois actes.</p>
+            <div>
+              <p className="acte-place"><span>Votre place</span> En rendez-vous</p>
+              <a href="#coulisses" className="acte-lien" aria-label="Voir plus : les Coulisses">Voir plus</a>
+            </div>
           </div>
-          <div className="jour-texte">
-            <p className="moment">Toute la journée</p>
-            <h3>Les Coulisses</h3>
-            <p>Au Grand Foyer et à la Mezzanine, sous les lustres, les décideurs rencontrent des experts et des élèves ingénieurs, sur rendez-vous ciblés.</p>
+        </div>
+      </section>
+
+      {/* LES COULISSES : le réseau, et qui on y rencontre */}
+      <section id="coulisses" className="coulisses">
+        <div className="coulisses-scene">
+          <Cadrage src="/photos/rencontres.jpg" taille={[2372, 1252]} zone={[0, 40, 2372, 1060]} alt="Des professionnels en tenue de soirée rient ensemble lors d’une réception" />
+          <div className="coulisses-texte">
+            <p className="moment">Toute la journée, les Coulisses</p>
+            <h2>Vous élargissez votre&nbsp;réseau</h2>
+            <p>Sous les lustres du Grand Foyer et à la Mezzanine, des rendez-vous ciblés avec les personnes que vous voulez rencontrer, selon votre agenda.</p>
           </div>
         </div>
-        <div className="wrap jour-duo">
+        <div className="wrap distribution">
+          <h3>Qui vous rencontrez</h3>
+          <dl>
+            <div>
+              <dt>D&rsquo;autres décideurs</dt>
+              <dd>Nous invitons des directions innovation, IA, data et numérique, de grands groupes, d&rsquo;ETI et de start-up.</dd>
+              <dd className="gain">Pour ouvrir des portes</dd>
+            </div>
+            <div>
+              <dt>Des experts de l&rsquo;IA</dt>
+              <dd>
+                {INTERVENANTS.map(({ nom, fonction, linkedin }) => (
+                  <span key={nom}><a href={linkedin} target="_blank" rel="noopener noreferrer">{nom}</a>, {fonction}, </span>
+                ))}
+                et d&rsquo;autres dirigeants tech annoncés en janvier.
+              </dd>
+              <dd className="gain">Pour comparer vos projets</dd>
+            </div>
+            <div>
+              <dt>De futurs ingénieurs</dt>
+              <dd>
+                En priorité des élèves des Mines, des Télécoms et d&rsquo;IP Paris, formés à l&rsquo;IA, à la data, à la cybersécurité et à l&rsquo;industrie. Parmi les employeurs des diplômés 2025 de Télécom Paris&nbsp;: Google, Microsoft, Mistral AI et Thales
+                {' '}(<a href="https://www.telecom-paris.fr/wp-content-EvDsK19/uploads/2026/07/Emploi-Employment-2026.pdf" target="_blank" rel="noopener noreferrer">enquête 2026 de l&rsquo;école</a>).
+              </dd>
+              <dd className="gain">Pour recruter</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* ACTE I : l'avant-goût du hackathon à gauche, la place du décideur à droite */}
+      <section id="acte-1" className="detail">
+        <div className="wrap detail-grille">
           <div className={`jour-hackathon ${archivo.variable}`}>
             <div className="jour-photo">
               <Cadrage src="/mezzanine.jpg" taille={[5760, 3840]} zone={[2350, 650, 2500, 3050]} alt="Le Grand Foyer du Théâtre de Paris vu de la mezzanine" />
@@ -145,79 +219,93 @@ export default function Home() {
               <Decoupe lettres={HACKATHON} />
             </h3>
             <div className="jour-papier">
-              <p className="moment">Matin</p>
-              <p>Des équipes d&rsquo;étudiants construisent un prototype en six heures. Vos experts les coachent et siègent au jury.</p>
-              <Link href="/hackathon" className="lien-etudiant">Étudiant à Paris ? Le hackathon est ouvert à tous.</Link>
+              <p>Étudiant à Paris&nbsp;? <Link href="/hackathon">Le hackathon est ouvert à tous.</Link></p>
             </div>
           </div>
-          <div className="jour-table">
-            <div className="jour-photo">
+          <div className="detail-texte">
+            <p className="moment">Acte I, de 9h00 à 15h00</p>
+            <h2>Vous coachez une équipe</h2>
+            <Reperes
+              passe="Des équipes de 3 à 5 étudiants reçoivent un défi IA. Elles ont six heures pour construire un prototype."
+              role="Vous, ou l’un de vos experts, passez d’une équipe à l’autre. Vous débloquez une question technique, vous racontez comment ça se passe chez vous."
+              gain="Vous repérez des talents en les voyant travailler, bien mieux que sur un CV."
+            />
+            <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill">Devenir coach</button>
+          </div>
+        </div>
+      </section>
+
+      {/* ACTE II : la table ronde */}
+      <section id="acte-2" className="tr">
+        <div className="wrap">
+          <div className="detail-grille detail-inverse">
+            <div className="tr-photo">
               <Cadrage src="/scene-table-ronde.jpg" taille={[8192, 5464]} zone={[1632, 2445, 3392, 2544]} alt="Quatre intervenants en table ronde sur la scène du Théâtre de Paris, lors du Tech.Rocks Summit 2024" />
               <span className="credit">Photo : Tech.Rocks Summit 2024</span>
             </div>
-            <p className="moment">Après-midi</p>
-            <h3>La table ronde</h3>
-            <p>Un débat sur l&rsquo;IA en entreprise sur la grande scène, avec Didier Gaultier (Orange) et d&rsquo;autres intervenants annoncés en janvier.</p>
+            <div className="detail-texte">
+              <p className="moment">Acte II, de 15h00 à 17h00</p>
+              <h2>Vous débattez sur&nbsp;scène</h2>
+              <Reperes
+                passe="Une table ronde sur la grande scène, « L’IA en entreprise : entre ambition et terrain »."
+                role="Sur scène, si vous menez un projet d’IA. Dans la salle, si vous venez écouter."
+                gain="Des retours d’expérience concrets et, sur scène, de la visibilité pour votre entreprise."
+              />
+              <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">Demander un siège sur scène</button>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* PROGRAMME */}
-      <section className="programme">
-        <div className="wrap">
-          <h2 className="titre">Le programme en trois actes</h2>
-          <ol className="frise">
-            {PROGRAMME.map(({ heure, nom, titre, detail, jury, image }) => (
-              <li key={nom} className={jury ? 'acte acte-jury' : 'acte'}>
-                <Cadrage {...image} />
-                <p className="acte-heure">{heure}</p>
-                <h3>{nom}</h3>
-                <p className="acte-titre">{titre}</p>
-                <p className="acte-detail">{detail}</p>
-                {jury && <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">Rejoindre le jury</button>}
-              </li>
-            ))}
-          </ol>
-          <p className="soir">
-            <strong>Le soir, au même endroit</strong>
-            <span>TEDxIMT Paris, événement indépendant, billetterie séparée.</span>
-            <a href="https://tedximtparis.com">tedximtparis.com</a>
-          </p>
-        </div>
-      </section>
-
-      {/* TABLE RONDE */}
-      <section id="table-ronde" className="tr">
-        <div className="wrap tr-grille">
-          <div className="tr-texte">
-            <h2>L&rsquo;IA en entreprise&nbsp;: entre ambition et terrain</h2>
-            <p>
-              Deux heures de débat sur la grande scène, de&nbsp;15h&nbsp;à&nbsp;17h. Vous menez un projet d&rsquo;IA dans votre entreprise&nbsp;? Venez en débattre sur scène.
-            </p>
-            <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-clair">
-              Demander un siège sur scène
-            </button>
-          </div>
+          <h3 className="plateau-titre">Sur scène, à vos côtés</h3>
           <ul className="plateau">
-            {INTERVENANTS.map(({ nom, fonction, photo }) => (
+            {INTERVENANTS.map(({ nom, fonction, photo, linkedin }) => (
               <li key={nom} className="intervenant">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={photo} alt={`Portrait de ${nom}`} />
-                <h3>{nom}</h3>
-                <p>{fonction}</p>
+                <div>
+                  <h4>{nom}</h4>
+                  <p>{fonction}</p>
+                  <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Profil LinkedIn de ${nom}`}>Voir son profil LinkedIn</a>
+                </div>
               </li>
             ))}
             {A_ANNONCER && (
               <li className="siege siege-eteint">
                 <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4270, 3050, 290, 560]} />
+                <h4>Les autres intervenants</h4>
                 <p>{A_ANNONCER}</p>
               </li>
             )}
             <li className="siege">
               <Cadrage src={SALLE} taille={TAILLE_SALLE} zone={[4610, 3110, 290, 560]} />
-              <p>Et pourquoi pas&nbsp;vous&nbsp;?</p>
+              <h4>Et pourquoi pas&nbsp;vous&nbsp;?</h4>
+              <p>Si vous menez un projet d&rsquo;IA dans votre entreprise</p>
             </li>
           </ul>
+        </div>
+      </section>
+
+      {/* ACTE III : la finale, puis la soirée */}
+      <section id="acte-3" className="detail">
+        <div className="wrap">
+          <div className="detail-grille">
+            <div className="finale-photo">
+              <Cadrage src="/salle-variante.jpg" taille={[1280, 720]} zone={[230, 40, 820, 660]} alt="La grande scène du Théâtre de Paris, rideau rouge éclairé" />
+            </div>
+            <div className="detail-texte">
+              <p className="moment">Acte III, de 17h00 à 18h30</p>
+              <h2>Vous siégez au jury</h2>
+              <Reperes
+                passe="Les meilleures équipes du hackathon présentent leur prototype devant toute la salle."
+                role="Vous regardez les démonstrations, vous délibérez, vous choisissez les gagnants."
+                gain="Votre entreprise sur la grande scène, et votre logo parmi les entreprises présentes."
+              />
+              <button onClick={() => goContact("Venir et s'impliquer")} className="btn btn-fill">Rejoindre le jury</button>
+            </div>
+          </div>
+          <p className="soir">
+            <strong>Le soir, au même endroit</strong>
+            <span>TEDxIMT Paris, événement indépendant, billetterie séparée.</span>
+            <a href="https://tedximtparis.com">tedximtparis.com</a>
+          </p>
         </div>
       </section>
 
@@ -227,7 +315,7 @@ export default function Home() {
           <div className="packs-grille">
             <div className="packs-tete">
               <h2 className="titre">Trois façons de venir</h2>
-              <p>Tarifs communiqués sous 48 h. Une participation réglée sur budget événement ou formation.</p>
+              <p>Vous réglez une participation, sur budget événement ou formation. Tarifs envoyés sous&nbsp;48&nbsp;h.</p>
             </div>
             {PACKS.map(({ nom, offre, points, pied, vedette, image }) => (
               <article key={nom} className={vedette ? 'pack pack-vedette' : 'pack'}>

@@ -9,11 +9,11 @@ const jost = localFont({ src: "./fontes/jost.woff2", weight: "100 900", display:
 
 export const metadata: Metadata = {
   title: "Journée de l'IA et de l'innovation · 1er mars 2027 · Théâtre de Paris",
-  description: "Hackathon, rencontres B2B et table ronde IA au Théâtre de Paris, le lundi 1er mars 2027. Une journée où entreprises et élèves ingénieurs se rencontrent.",
+  description: "Rencontrez d'autres décideurs, repérez de futurs ingénieurs et débattez de l'IA sur scène, le lundi 1er mars 2027 au Théâtre de Paris.",
   metadataBase: new URL("https://iaenscene.com"),
   openGraph: {
     title: "Journée de l'IA et de l'innovation · 1er mars 2027 · Théâtre de Paris",
-    description: "Hackathon, rencontres B2B et table ronde IA au Théâtre de Paris, le lundi 1er mars 2027. Une journée où entreprises et élèves ingénieurs se rencontrent.",
+    description: "Rencontrez d'autres décideurs, repérez de futurs ingénieurs et débattez de l'IA sur scène, le lundi 1er mars 2027 au Théâtre de Paris.",
     locale: "fr_FR",
     type: "website",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Journée de l'IA et de l'innovation 2027" }],

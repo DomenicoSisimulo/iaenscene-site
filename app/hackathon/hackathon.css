@@ -1,6 +1,6 @@
 /* Page hackathon : une affiche punk collée sur le théâtre. Jaune, rose et noir en aplats, papier déchiré,
    photocopie ; les photos de la salle et le Playfair des titres d'étapes gardent la tenue du lieu. */
-.hk { --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --ink: #0B0709; --bg-dark: #0B0709; background: var(--noir); }
+.hk { --serif: var(--font-playfair), Georgia, serif; --sans: var(--font-inter), system-ui, sans-serif; --ink: #0B0709; --bg-dark: #0B0709; background: var(--noir); }
 .hk h2, .hk dt, .hk .hk-heure { font-family: var(--large); font-stretch: 125%; }
 .hk h2 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; }
 .hk a:focus-visible, .hk button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
